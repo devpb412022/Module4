@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 2 — ทรานซิสเตอร์และวงจรขยาย | Module 4</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="dot"></span>MOD.4 <small>DAY 2 / 5</small></div>
+    <div class="nav-links">
+      <a href="../index.html">HOME</a>
+      <a href="../exam/mocktest.html">MOCK TEST</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="page-head">
+    <div class="eyebrow">4.1.3.1 – 4.1.3.12 · หน้า 53–101</div>
+    <h1>ทรานซิสเตอร์ <span class="th">และวงจรขยาย</span></h1>
+    <p class="subtitle">Transistors &amp; Amplifiers — NPN/PNP, Gain, DC Bias, Load-Line, การขยายสัญญาณ AC, Common-E/C/B, Darlington, Amplifier Classes A/B/C, Feedback</p>
+  </div>
+
+  <div class="daypath">
+    <a class="done" href="day1.html">DAY 1<small>สารกึ่งตัวนำ/ไดโอด</small></a>
+    <a class="active" href="day2.html">DAY 2<small>ทรานซิสเตอร์</small></a>
+    <a href="day3.html">DAY 3<small>Oscillator/FET</small></a>
+    <a href="day4.html">DAY 4<small>Op-Amp</small></a>
+    <a href="day5.html">DAY 5<small>PCB/Servo</small></a>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">// สารบัญวันนี้ (12 หัวข้อ)</div>
+    <ol>
+      <li><a href="#s1">4.1.3.1 NPN Transistor</a></li>
+      <li><a href="#s2">4.1.3.2 PNP Transistor</a></li>
+      <li><a href="#s3">4.1.3.3 Gain (อัตราขยาย และหน่วย dB)</a></li>
+      <li><a href="#s4">4.1.3.4 ทรานซิสเตอร์เป็นวงจรขยายแรงดัน (DC Bias, Load-Line, Q-Point, AC)</a></li>
+      <li><a href="#s5">4.1.3.5 ทรานซิสเตอร์เป็นสวิตช์</a></li>
+      <li><a href="#s6">4.1.3.6 Coupled Amplifiers (บทนำ)</a></li>
+      <li><a href="#s7">4.1.3.7 Common-Emitter Amplifier</a></li>
+      <li><a href="#s8">4.1.3.8 Common-Collector Amplifier (Emitter-Follower)</a></li>
+      <li><a href="#s9">4.1.3.9 Darlington Pair</a></li>
+      <li><a href="#s10">4.1.3.10 Common-Base Amplifier</a></li>
+      <li><a href="#s11">4.1.3.11 เปรียบเทียบ Coupled Amplifier + Multi-Stage</a></li>
+      <li><a href="#s12">4.1.3.12 Amplifier Classes (A/B/C) + Feedback</a></li>
+    </ol>
+  </div>
+
+  <!-- ================= S1 ================= -->
+  <h2 class="sec" id="s1"><span class="num">4.1.3.1</span> ทรานซิสเตอร์ NPN</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>ทรานซิสเตอร์คืออุปกรณ์สารกึ่งตัวนำใช้สำหรับ<strong>ขยายสัญญาณ</strong>และ<strong>สวิตช์ดิจิทัล</strong> ทรานซิสเตอร์แบบ Bi-polar สร้างจากรอยต่อ P-N สองรอยต่อ ทรานซิสเตอร์ NPN มีอิเล็กตรอนเป็นพาหะส่วนใหญ่ ชั้น "P" ตรงกลาง (เรียกว่า <strong>Base</strong>) บางและโดปเบาบาง เมื่อเทียบกับชั้น "N" ทั้งสองข้าง (<strong>Emitter</strong> และ <strong>Collector</strong>) ลูกศรที่ขา Emitter บนสัญลักษณ์วงจรบอกทิศทางกระแสตามแบบแผน</p>
+    <p><strong>เงื่อนไขการทำงาน:</strong> รอยต่อ Base-Emitter (B-E) ต้องเป็น Forward Bias อย่างน้อย 0.7V (สำหรับ Silicon) ทรานซิสเตอร์จึงจะ "เปิด" ทำงานได้ กระแสเล็กน้อยที่ไหลผ่าน B-E จะ "ดึง" กระแสก้อนใหญ่จาก Collector ผ่าน Emitter เพราะชั้น Base บางมากจนอิเล็กตรอนส่วนใหญ่จาก Emitter ทะลุผ่านไปยัง Collector แทนที่จะรวมตัวกับโฮลใน Base</p>
+  </div>
+
+  <div class="grid">
+    <figure><img src="../images/day2/fig45-npn-construction.png" alt="NPN construction"><figcaption>Fig.45 — โครงสร้าง NPN Transistor</figcaption></figure>
+    <figure><img src="../images/day2/fig46-npn-electron-flow.png" alt="NPN electron flow"><figcaption>Fig.46 — การไหลของอิเล็กตรอนใน NPN</figcaption></figure>
+    <figure><img src="../images/day2/fig47-npn-conventional-flow.png" alt="NPN conventional current"><figcaption>Fig.47 — กระแสตามแบบแผนใน NPN</figcaption></figure>
+    <figure><img src="../images/day2/fig48-npn-bias.png" alt="NPN bias"><figcaption>Fig.48 — B-E Forward / B-C Reverse Bias</figcaption></figure>
+  </div>
+
+  <div class="formula">B (หรือ h<sub>FE</sub>) = I<sub>C</sub> / I<sub>B</sub> &nbsp;&nbsp;→&nbsp;&nbsp; I<sub>C</sub> = B × I<sub>B</sub> &nbsp;&nbsp;|&nbsp;&nbsp; I<sub>E</sub> = I<sub>C</sub> + I<sub>B</sub></div>
+
+  <div class="card card-note">
+    <div class="card-title">💡 เพิ่มเติม</div>
+    <p>ค่า B (บางตำราเรียก h<sub>FE</sub>) ไวต่ออุณหภูมิ — ยิ่งอุณหภูมิสูง ค่า B ยิ่งเพิ่ม เพราะกระแส I<sub>C</sub> สัมพันธ์โดยตรงกับอุณหภูมิที่คงที่ กระแสเอาต์พุตจริงของทรานซิสเตอร์คือ I<sub>E</sub> ซึ่งเป็นผลรวมของ I<sub>C</sub> และ I<sub>B</sub></p>
+  </div>
+
+  <details class="eng">
+    <summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>The NPN transistor is built from two P-N junctions with a thin, lightly-doped P-type base sandwiched between two N-type regions. Forward-biasing the base-emitter junction (≥0.7V for silicon) turns the device on: a small base current controls a much larger collector current, with the ratio IC/IB defined as B (or hFE). Emitter current equals the sum of base and collector currents.</p></div>
+  </details>
+
+  <!-- ================= S2 ================= -->
+  <h2 class="sec" id="s2"><span class="num">4.1.3.2</span> ทรานซิสเตอร์ PNP</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>โครงสร้างสลับกับ NPN คือ N ตรงกลาง (Base) ประกบด้วย P สองข้าง (Emitter, Collector) — <strong>โฮลเป็นพาหะส่วนใหญ่</strong> เงื่อนไขการทำงานคล้าย NPN คือ B-E ต้อง Forward Bias ≥0.7V (Silicon) แต่ขั้วไฟกลับด้าน: <strong>Emitter ต้องมีแรงดันสูงกว่า Base</strong> (NPN คือ Base สูงกว่า Emitter) และ <strong>Collector ต้องมีแรงดันต่ำกว่า Base</strong> สมการกระแสเหมือนเดิม: I<sub>E</sub> = I<sub>C</sub> + I<sub>B</sub></p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day2/fig49-pnp-construction.png" alt="PNP construction"><figcaption>Fig.49 — โครงสร้าง PNP Transistor</figcaption></figure>
+    <figure><img src="../images/day2/fig50-pnp-conventional-flow.png" alt="PNP conventional current"><figcaption>Fig.50 — กระแสตามแบบแผนใน PNP</figcaption></figure>
+    <figure><img src="../images/day2/fig51-pnp-bias.png" alt="PNP bias"><figcaption>Fig.51 — PNP Bias เทียบกับ Base</figcaption></figure>
+  </div>
+  <div class="card card-note">
+    <div class="card-title">💡 เพิ่มเติม</div>
+    <p>วิธีจำง่ายๆ: <strong>NPN → ลูกศรชี้ออก (Not Pointing iN), กระแสไหลเข้า Collector</strong> ส่วน <strong>PNP → ลูกศรชี้เข้า, กระแสไหลออกจาก Emitter</strong> ข้อสอบมักถามเปรียบเทียบขั้วไฟระหว่างสองชนิด</p>
+  </div>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>The PNP transistor has an N-type base sandwiched between two P-type regions, with holes as the majority carrier. Like the NPN, the base-emitter junction must be forward biased (≥0.7V silicon) — but polarities are reversed: the emitter must be at a higher potential than the base, and the collector at a lower potential than the base.</p></div>
+  </details>
+
+  <!-- ================= S3 ================= -->
+  <h2 class="sec" id="s3"><span class="num">4.1.3.3</span> Gain (อัตราขยาย)</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p><strong>Gain</strong> คืออัตราส่วนของสัญญาณเอาต์พุตต่ออินพุต ใช้วัดระดับการขยายสัญญาณ ถ้าอัตราส่วนน้อยกว่า 1 เรียกว่า <strong>Attenuation</strong> (การลดทอน) หน่วยที่ใช้ในเชิงพาณิชย์คือ <strong>เดซิเบล (dB)</strong></p>
+  </div>
+  <div class="formula">Gain = V<sub>OUT</sub> / V<sub>IN</sub> &nbsp;&nbsp;|&nbsp;&nbsp; A<sub>V</sub>(dB) = 20 log<sub>10</sub>(Gain)</div>
+  <div class="card card-th">
+    <p><strong>ตัวอย่าง:</strong> วงจรขยายมี V<sub>IN</sub>=0.2V, V<sub>OUT</sub>=5V → Gain = 5/0.2 = 25 → A<sub>V</sub> = 20log₁₀(25) = <strong>27.95dB</strong></p>
+    <p><strong>วงจรขยายหลายชั้น (Multi-Stage):</strong> Gain รวมคือผลคูณของแต่ละชั้น แต่ถ้าคิดเป็น dB จะเป็นผลบวก (เพราะ log ของผลคูณ = ผลรวมของ log)</p>
+  </div>
+  <div class="formula">G<sub>TOTAL</sub> = G₁ × G₂ × G₃ ×...  &nbsp;&nbsp;|&nbsp;&nbsp; A<sub>V(TOTAL)</sub>(dB) = A<sub>V1</sub>(dB) + A<sub>V2</sub>(dB) + ...</div>
+  <div class="card card-th">
+    <p><strong>จุด 3dB (Half-Power Point):</strong> ขอบเขตความถี่ที่ยังถือว่าวงจรขยายทำงานได้ดี วัดที่จุดซึ่งค่า Gain ลดลง 3dB จากค่าสูงสุด — เป็นจุดที่กำลังไฟฟ้าเหลือครึ่งหนึ่งของค่าสูงสุด ใช้คำนวณ Bandwidth ของวงจร</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day2/fig52-amplifier-symbol.png" alt="Amplifier symbol"><figcaption>Fig.52 — สัญลักษณ์วงจรขยาย</figcaption></figure>
+    <figure><img src="../images/day2/fig53-multistage-amp.png" alt="Multi-stage amplifier"><figcaption>Fig.53 — วงจรขยายหลายชั้น</figcaption></figure>
+    <figure><img src="../images/day2/fig54-3db-halfpower.png" alt="3dB half-power point"><figcaption>Fig.54 — จุด 3dB Half-Power</figcaption></figure>
+  </div>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>Gain is the output-to-input ratio of a signal, expressed commercially in decibels: AV(dB) = 20log10(Vout/Vin). For cascaded (multi-stage) amplifiers, overall gain ratio is the product of each stage's gain, while dB values simply add. The 3dB down-point marks the half-power bandwidth limits of an amplifier.</p></div>
+  </details>
+
+  <!-- ================= S4 ================= -->
+  <h2 class="sec" id="s4"><span class="num">4.1.3.4</span> ทรานซิสเตอร์เป็นวงจรขยายแรงดัน</h2>
+  <div class="card card-th">
+    <div class="card-title">การแปลงเป็นวงจรขยายแรงดัน</div>
+    <p>เมื่อเติมตัวต้านทานโหลด (R<sub>L</sub>) อนุกรมกับ Collector วงจรขยายกระแสจะกลายเป็นวงจรขยาย<strong>แรงดัน</strong> — เอาต์พุต V<sub>OUT</sub> จะมีเฟสตรงข้ามกับ V<sub>IN</sub> (Anti-phase) และมีขนาดใหญ่กว่ามากตามอัตราขยาย</p>
+    <div class="formula">V<sub>RL</sub> = I<sub>C</sub> × R<sub>L</sub></div>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day2/fig55-simple-voltage-amp.png" alt="Simple voltage amplifier"><figcaption>Fig.55 — วงจรขยายแรงดันอย่างง่าย</figcaption></figure>
+    <figure><img src="../images/day2/fig56-vout-vs-vin.png" alt="Vout vs Vin"><figcaption>Fig.56 — V<sub>OUT</sub> เทียบกับ V<sub>IN</sub></figcaption></figure>
+  </div>
+
+  <h3 class="sub">DC Bias ด้วย Potential Divider Network</h3>
+  <div class="card card-th">
+    <p>ใช้ตัวต้านทาน R1, R2 แบ่งแรงดันจากแหล่งจ่ายเดียว เพื่อสร้างไบอัสให้ Base โดยไม่ต้องใช้แหล่งจ่ายแยกสองชุด — เหมาะกับวงจรที่มีทรานซิสเตอร์หลายตัว</p>
+    <div class="formula">V<sub>B</sub> = [R2 / (R1+R2)] × V<sub>CC</sub></div>
+    <p>ตัวอย่าง: R1=80kΩ, R2=20kΩ, V<sub>CC</sub>=10V → V<sub>B</sub> = 2V<br>ถ้าเปลี่ยนเป็น R1=60kΩ, R2=40kΩ → V<sub>B</sub> = 4V (สัดส่วนตัวต้านทานเป็นตัวกำหนด V<sub>B</sub>)</p>
+    <p><strong>ตัวต้านทาน Emitter (R<sub>E</sub>)</strong> ช่วยป้องกัน Thermal Runaway (ความร้อนสะสมจนทรานซิสเตอร์เสียหาย):</p>
+    <div class="formula">V<sub>RE</sub> = V<sub>B</sub> − V<sub>BE</sub> &nbsp;&nbsp;|&nbsp;&nbsp; I<sub>E</sub> = V<sub>RE</sub>/R<sub>E</sub> &nbsp;&nbsp;|&nbsp;&nbsp; I<sub>E</sub> ≈ I<sub>C</sub> (เพราะ I<sub>B</sub> มีค่าน้อยมาก)</div>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day2/fig57-potential-divider.png" alt="Potential divider network"><figcaption>Fig.57 — วงจร Potential Divider</figcaption></figure>
+    <figure><img src="../images/day2/fig58a-pd-ratio-effect.png" alt="PD ratio effect"><figcaption>Fig.58 — ผลของสัดส่วน R ต่อ V<sub>B</sub></figcaption></figure>
+    <figure><img src="../images/day2/fig59-emitter-resistor.png" alt="Emitter resistor"><figcaption>Fig.59 — ตัวต้านทาน R<sub>E</sub></figcaption></figure>
+  </div>
+
+  <h3 class="sub">Collector Characteristics: Saturation / Active / Cut-off / Breakdown</h3>
+  <div class="card card-th">
+    <ul>
+      <li><strong>Cut-off:</strong> I<sub>B</sub>=0, ทั้งสองรอยต่อ (B-E, B-C) เป็น Reverse Bias — ทรานซิสเตอร์ "ดับ" มีเพียงกระแสรั่วเล็กน้อย (I<sub>CE(0)</sub>) จากความร้อน</li>
+      <li><strong>Saturation:</strong> ทั้งสองรอยต่อ Forward Bias — I<sub>C</sub> ถึงค่าสูงสุดแล้ว ไม่เพิ่มอีกแม้เพิ่ม I<sub>B</sub> ค่า V<sub>CE(SAT)</sub> ต่ำมาก (ถือเป็น 0V)</li>
+      <li><strong>Active (Linear):</strong> B-E Forward, B-C Reverse — โซนที่ใช้ขยายสัญญาณ I<sub>C</sub> ค่อนข้างคงที่ตาม I<sub>B</sub> แม้ V<sub>CE</sub> เปลี่ยน</li>
+      <li><strong>Breakdown:</strong> V<sub>CE</sub> สูงเกินจน B-C junction พัง กระแสพุ่งควบคุมไม่ได้ — ทำลายทรานซิสเตอร์</li>
+    </ul>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day2/fig60-fixed-base-current.png" alt="Fixed base current test"><figcaption>Fig.60 — วงจรทดสอบด้วย I<sub>B</sub> คงที่</figcaption></figure>
+    <figure><img src="../images/day2/fig61-ic-vce-single-ib.png" alt="IC vs VCE single IB"><figcaption>Fig.61 — I<sub>C</sub> vs V<sub>CE</sub> (I<sub>B</sub> ค่าเดียว)</figcaption></figure>
+    <figure><img src="../images/day2/fig62-ic-vce-multi-ib.png" alt="IC vs VCE multiple IB"><figcaption>Fig.62 — เส้นโค้งหลายค่า I<sub>B</sub></figcaption></figure>
+  </div>
+
+  <h3 class="sub">Q-Point และ DC Load-Line</h3>
+  <div class="card card-th">
+    <p><strong>Q-Point (Quiescent Point)</strong> คือจุดทำงานคงที่ (I<sub>C</sub>, V<sub>CE</sub>) ที่กำหนดโดยไบอัส DC — หาได้จากจุดตัดระหว่างเส้น <strong>DC Load-Line</strong> กับเส้นโค้ง I<sub>B</sub> ที่เลือก เส้น Load-Line ถูกกำหนดโดย R<sub>L</sub> และ V<sub>CC</sub> เท่านั้น (ไม่ขึ้นกับทรานซิสเตอร์)</p>
+    <div class="formula">ปลาย Cut-off: V<sub>CE</sub> = V<sub>CC</sub> &nbsp;&nbsp;|&nbsp;&nbsp; ปลาย Saturation: I<sub>C(SAT)</sub> = V<sub>CC</sub>/(R<sub>L</sub>+R<sub>E</sub>)</div>
+    <p><strong>ตัวอย่าง:</strong> V<sub>CC</sub>=30V, R<sub>L</sub>=220Ω, R<sub>E</sub>=100Ω → I<sub>C(SAT)</sub> = 30/(220+100) = <strong>93.8mA</strong> ลากเส้นตรงระหว่างจุด (30V, 0mA) กับ (0V, 93.8mA) จุดตัดกับเส้น I<sub>B</sub> ที่เลือกคือ Q-Point</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day2/fig63-qpoint-loadline.png" alt="Q-point loadline"><figcaption>Fig.63 — Q-Point บน Load-Line</figcaption></figure>
+    <figure><img src="../images/day2/fig64-example-qpoint.png" alt="Example Q-point"><figcaption>Fig.64 — ตัวอย่าง Q-Point</figcaption></figure>
+  </div>
+
+  <h3 class="sub">การขยายสัญญาณ AC</h3>
+  <div class="card card-th">
+    <p>ต้องตั้งไบอัส DC ให้เรียบร้อยก่อนป้อนสัญญาณ AC — ใช้ตัวพิมพ์เล็กแทนค่า AC (เช่น i<sub>c</sub>) เติม <strong>Coupling Capacitor</strong> (C1, C<sub>OUT</sub>) กันไบอัส DC รบกวนวงจรข้างเคียง และ <strong>Bypass Capacitor</strong> (C<sub>E</sub>) คร่อม R<sub>E</sub> เพื่อให้สัญญาณ AC ผ่านได้ ไม่กระทบไบอัส DC</p>
+    <div class="formula">β<sub>ac</sub> (h<sub>fe</sub>) = i<sub>c</sub> / i<sub>b</sub> &nbsp;&nbsp;|&nbsp;&nbsp; Gain (ไม่มี R<sub>E</sub>ในสมการ เพราะ Bypass) = R<sub>L</sub>/R<sub>E</sub></div>
+    <p>เมื่อ I<sub>C</sub> เพิ่ม แรงดันตกคร่อม R<sub>L</sub> เพิ่ม ทำให้ V<sub>C</sub> (เอาต์พุต) ลดลง — เกิด <strong>เฟสกลับ 180° (Anti-phase)</strong> ระหว่างอินพุตกับเอาต์พุต ซึ่งเป็นลักษณะเฉพาะของวงจร Common-Emitter</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day2/fig66-ac-voltage-amp.png" alt="AC voltage amplifier"><figcaption>Fig.66 — วงจรขยายสัญญาณ AC</figcaption></figure>
+    <figure><img src="../images/day2/fig67-vout-vin-ac.png" alt="Vout Vin AC comparison"><figcaption>Fig.67 — V<sub>OUT</sub> เทียบ V<sub>IN</sub> (AC)</figcaption></figure>
+  </div>
+
+  <div class="card card-note">
+    <div class="card-title">💡 เพิ่มเติม — Clipping</div>
+    <p>ถ้าสัญญาณ AC แกว่งจน Q-Point เข้าใกล้ Saturation หรือ Cut-off มากเกินไป สัญญาณเอาต์พุตจะถูก "ตัดปลาย" เรียกว่า <strong>Clipping</strong> — ข้อสอบมักให้ดูรูปคลื่นที่ถูกตัดแล้วถามว่าเกิดจากอะไร (Q-Point เยื้องไปทาง Cut-off หรือ Saturation)</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day2/fig70-transistor-clipping.png" alt="Transistor clipping"><figcaption>Fig.70 — สัญญาณถูก Clipping</figcaption></figure>
+    <figure><img src="../images/day2/fig71-clipping-sat-cutoff.png" alt="Clipping at saturation and cutoff"><figcaption>Fig.71 — Clipping ที่ Saturation/Cut-off</figcaption></figure>
+  </div>
+
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>Adding a collector load resistor converts a current amplifier into a voltage amplifier with 180° phase inversion. A potential-divider network sets base bias without needing separate supplies; an emitter resistor prevents thermal runaway. The Q-point (IC, VCE) sits at the intersection of the DC load-line and the chosen IB curve. For AC operation, coupling and bypass capacitors isolate DC bias from the AC signal path, and excessive signal swing toward saturation or cut-off causes output clipping.</p></div>
+  </details>
+
+  <!-- ================= S5 ================= -->
+  <h2 class="sec" id="s5"><span class="num">4.1.3.5</span> ทรานซิสเตอร์เป็นสวิตช์</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>โซน Saturation กับ Cut-off ถูกใช้ประโยชน์เมื่อทรานซิสเตอร์ทำหน้าที่เป็น<strong>สวิตช์อิเล็กทรอนิกส์</strong>:</p>
+    <ul>
+      <li><strong>Cut-off = สวิตช์ "OFF":</strong> B-E ไม่ Forward Bias (V<sub>BE</sub>&lt;0.7V) — เสมือนวงจรเปิดระหว่าง C-E, กระแสเกือบเป็นศูนย์, V<sub>CE</sub> ≈ V<sub>CC</sub></li>
+      <li><strong>Saturation = สวิตช์ "ON":</strong> ทั้งสองรอยต่อ Forward Bias, I<sub>B</sub> มากพอให้ I<sub>C</sub> ถึงจุดอิ่มตัว — เสมือนวงจรลัดวงจรระหว่าง C-E (มีแรงดันตกเล็กน้อย V<sub>CE(SAT)</sub> ≈ 0V)</li>
+    </ul>
+    <div class="formula">I<sub>C(SAT)</sub> = V<sub>CC</sub>/R<sub>L</sub> &nbsp;&nbsp;|&nbsp;&nbsp; I<sub>B(MIN)</sub> = I<sub>C</sub>/B &nbsp;(กระแส Base ขั้นต่ำให้เข้า Saturation)</div>
+    <p><strong>ตัวอย่าง:</strong> V<sub>CC</sub>=5V, R<sub>L</sub>=1kΩ, B=200, ป้อน V<sub>IN</sub>=5V ผ่าน R=50kΩ → I<sub>B</sub>=100μA → ถ้าใช้สูตร I<sub>C</sub>=B×I<sub>B</sub>=20mA จะได้ V<sub>OUT</sub>=20V ซึ่งเป็นไปไม่ได้ (เกิน V<sub>CC</sub>) เพราะทรานซิสเตอร์เข้าสู่ <strong>Saturation</strong> แล้ว สูตร I<sub>C</sub>=B×I<sub>B</sub> ใช้ไม่ได้อีกต่อไป ต้องใช้ I<sub>C(SAT)</sub>=V<sub>CC</sub>/R<sub>L</sub>=5mA แทน — V<sub>OUT</sub>≈0V (ใช้เป็นตัวกลับสัญญาณดิจิทัล/Inverter ได้)</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day2/fig72-transistor-cutoff.png" alt="Transistor in cutoff"><figcaption>Fig.72 — ทรานซิสเตอร์ที่ Cut-off</figcaption></figure>
+    <figure><img src="../images/day2/fig73-transistor-saturation.png" alt="Transistor in saturation"><figcaption>Fig.73 — ทรานซิสเตอร์ที่ Saturation</figcaption></figure>
+  </div>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>In cut-off the transistor behaves as an open switch (VCE ≈ VCC); in saturation it behaves as a closed switch (VCE(SAT) ≈ 0V). Once saturated, IC = B×IB is no longer valid — the collector current is capped at IC(SAT) = VCC/RL regardless of further base current increases, a property exploited in digital logic inverters.</p></div>
+  </details>
+
+  <!-- ================= S6 ================= -->
+  <h2 class="sec" id="s6"><span class="num">4.1.3.6</span> Coupled Amplifiers (บทนำ)</h2>
+  <div class="card card-th">
+    <p>วงจรขยายแบบ Bi-polar Junction Transistor (BJT) มี 3 รูปแบบหลักตามขาที่ใช้ร่วม (Common):</p>
+    <ul>
+      <li><strong>Common-Emitter (CE)</strong> — Emitter เป็นขาร่วม</li>
+      <li><strong>Common-Collector (CC)</strong> — Collector เป็นขาร่วม (Emitter-Follower)</li>
+      <li><strong>Common-Base (CB)</strong> — Base เป็นขาร่วม</li>
+    </ul>
+    <p>เปรียบเทียบกันด้วย: Voltage Gain, Current Gain, Power Gain, เฟสเอาต์พุต, และ Input Resistance</p>
+  </div>
+
+  <!-- ================= S7 ================= -->
+  <h2 class="sec" id="s7"><span class="num">4.1.3.7</span> Common-Emitter Amplifier</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>อินพุตต่อระหว่าง Base-Emitter, เอาต์พุตต่อระหว่าง Collector-Emitter — Emitter ใช้ร่วมทั้งสองด้าน <strong>C<sub>E</sub> (Bypass Capacitor)</strong> คร่อม R<sub>E</sub> ทำให้สัญญาณ AC "มองเห็น" ทางลัดลงกราวด์ (AC Ground) แต่ไม่กระทบ DC Bias</p>
+    <div class="formula">ไม่มี C<sub>E</sub>: Gain = R<sub>L</sub>/(r<sub>e</sub>+R<sub>E</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; มี C<sub>E</sub>: Gain = R<sub>L</sub>/r<sub>e</sub> &nbsp;&nbsp;|&nbsp;&nbsp; r<sub>e</sub> = 25mV/I<sub>E</sub></div>
+    <p><strong>ตัวอย่าง:</strong> V<sub>B</sub>=2V, V<sub>BE</sub>=0.7V → V<sub>E</sub>=1.3V, R<sub>E</sub>=1kΩ → I<sub>E</sub>=1.3mA → r<sub>e</sub>=25mV/1.3mA=19.23Ω<br>
+    ไม่มี C<sub>E</sub> (R<sub>L</sub>=4.7kΩ): Gain=4.7k/(19.23+1000)=4.61 → 13.28dB<br>
+    มี C<sub>E</sub>: Gain=4.7k/19.23=244 → 47.8dB → <strong>เพิ่มขึ้น 34.5dB</strong> เมื่อเติม Bypass Capacitor</p>
+    <p>คุณสมบัติเด่น: ขยายทั้งแรงดันและกระแส (A<sub>P</sub>=A<sub>V</sub>×A<sub>I</sub>), <strong>เฟสกลับ 180°</strong>, Input Resistance ปานกลาง: R<sub>in</sub> = β<sub>ac</sub> × r<sub>e</sub>, R<sub>in(total)</sub> = R1‖R2‖R<sub>in</sub></p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day2/fig74-emitter-bypass-cap.png" alt="Emitter bypass capacitor"><figcaption>Fig.74 — Bypass Capacitor C<sub>E</sub></figcaption></figure>
+    <figure><img src="../images/day2/fig75-input-resistance-ac.png" alt="Input resistance AC equivalent"><figcaption>Fig.75 — วงจรสมมูล AC และ R<sub>in</sub></figcaption></figure>
+  </div>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>The Common-Emitter amplifier provides both voltage and current gain with 180° phase inversion. Adding a bypass capacitor across RE removes RE from the gain equation, dramatically boosting voltage gain (Gain = RL/re instead of RL/(re+RE)). Total input resistance is the parallel combination of the bias resistors and βac×re.</p></div>
+  </details>
+
+  <!-- ================= S8 ================= -->
+  <h2 class="sec" id="s8"><span class="num">4.1.3.8</span> Common-Collector Amplifier (Emitter-Follower)</h2>
+  <div class="card card-th">
+    <p>ไม่มี R<sub>L</sub> ที่ขา Collector — อินพุตต่อ Base-Collector, เอาต์พุตต่อ Collector-Emitter เรียกอีกชื่อว่า <strong>Emitter-Follower</strong> เพราะเอาต์พุตที่ Emitter "ตาม" อินพุตที่ Base แทบทุกประการ (เฟสตรงกัน, Gain≈1)</p>
+    <div class="formula">A<sub>V</sub> = R<sub>E</sub>/(r<sub>e</sub>+R<sub>E</sub>) ≈ 1 &nbsp;&nbsp;|&nbsp;&nbsp; A<sub>P</sub> ≈ A<sub>I</sub> &nbsp;&nbsp;|&nbsp;&nbsp; R<sub>in</sub> = β<sub>ac</sub>×(r<sub>e</sub>+R<sub>E</sub>) ≈ β<sub>ac</sub>×R<sub>E</sub></div>
+    <p>จุดเด่นคือ <strong>Input Resistance สูงมาก</strong> (ไม่มี Bypass Capacitor คร่อม R<sub>E</sub> จึงต้องนับ R<sub>E</sub> เข้าไปในสมการ) ทำให้เหมาะใช้เป็น <strong>Buffer</strong> ลดการโหลดวงจรก่อนหน้า</p>
+  </div>
+  <figure><img src="../images/day2/fig76-common-collector.png" alt="Common collector amplifier"><figcaption>Fig.76 — วงจร Common-Collector (Emitter-Follower)</figcaption></figure>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>The emitter-follower has no collector load resistor; output (taken from the emitter) is in phase with the input and has a voltage gain of approximately 1. Its high input resistance (βac×RE) makes it ideal as a buffer stage between circuits.</p></div>
+  </details>
+
+  <!-- ================= S9 ================= -->
+  <h2 class="sec" id="s9"><span class="num">4.1.3.9</span> Darlington Pair</h2>
+  <div class="card card-th">
+    <p>ทรานซิสเตอร์สองตัวต่อแบบ Emitter-Follower ซ้อนกัน — Collector ทั้งคู่ต่อร่วมกัน, Emitter ตัวแรกขับ Base ตัวที่สอง เพื่อ<strong>เพิ่ม Input Resistance</strong> ให้สูงกว่า Emitter-Follower ตัวเดียวมาก</p>
+    <div class="formula">I<sub>e1</sub> ≈ β1×I<sub>b1</sub> &nbsp;&nbsp;|&nbsp;&nbsp; I<sub>e2</sub> ≈ β2×β1×I<sub>b1</sub> &nbsp;&nbsp;|&nbsp;&nbsp; R<sub>in</sub> = β1 × β2 × R<sub>E</sub></div>
+  </div>
+  <figure><img src="../images/day2/fig77-darlington-pair.png" alt="Darlington pair"><figcaption>Fig.77 — วงจร Darlington Pair</figcaption></figure>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>The Darlington pair cascades two emitter-followers to multiply the effective current gain (β1×β2), dramatically boosting input resistance beyond what a single transistor emitter-follower can achieve.</p></div>
+  </details>
+
+  <!-- ================= S10 ================= -->
+  <h2 class="sec" id="s10"><span class="num">4.1.3.10</span> Common-Base Amplifier</h2>
+  <div class="card card-th">
+    <p>Base เป็นขาร่วม (อยู่ที่ AC Ground) — อินพุตต่อ Emitter-Base, เอาต์พุตต่อ Base-Collector ให้ <strong>Voltage Gain สูง</strong> แต่ <strong>Current Gain = 1 (Unity)</strong> เหมาะกับสัญญาณความถี่สูง ที่ต้องการ Output Resistance ต่ำ</p>
+    <div class="formula">A<sub>V</sub> = R<sub>L</sub>/r<sub>e</sub> &nbsp;&nbsp;|&nbsp;&nbsp; A<sub>I</sub> ≈ 1 &nbsp;&nbsp;|&nbsp;&nbsp; A<sub>P</sub> ≈ A<sub>V</sub> &nbsp;&nbsp;|&nbsp;&nbsp; R<sub>in</sub> ≈ r<sub>e</sub> (ต่ำมาก)</div>
+    <p>เอาต์พุต<strong>เฟสตรงกับอินพุต</strong> (ต่างจาก Common-Emitter ที่กลับเฟส)</p>
+  </div>
+  <figure><img src="../images/day2/fig78-common-base-amp.png" alt="Common base amplifier"><figcaption>Fig.78 — วงจร Common-Base</figcaption></figure>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>The Common-Base amplifier offers high voltage gain (RL/re) with unity current gain, in-phase output, and low input resistance — suited to high-frequency, low-output-resistance sources.</p></div>
+  </details>
+
+  <!-- ================= S11 ================= -->
+  <h2 class="sec" id="s11"><span class="num">4.1.3.11</span> เปรียบเทียบ Coupled Amplifier + Multi-Stage</h2>
+  <div class="card card-th">
+    <table style="width:100%; border-collapse:collapse; font-size:13px;">
+      <tr style="border-bottom:1px solid var(--border); color:var(--amber);"><td style="padding:6px 4px;"></td><td style="padding:6px 4px;">Common-Emitter</td><td style="padding:6px 4px;">Common-Collector</td><td style="padding:6px 4px;">Common-Base</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 4px;">Voltage Gain</td><td>สูง</td><td>≈1</td><td>สูง</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 4px;">Current Gain</td><td>สูง</td><td>สูง</td><td>≈1</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 4px;">Input Resistance</td><td>ปานกลาง</td><td>สูงมาก</td><td>ต่ำมาก</td></tr>
+      <tr><td style="padding:6px 4px;">เฟสเอาต์พุต</td><td>กลับ 180°</td><td>ตรงกัน</td><td>ตรงกัน</td></tr>
+    </table>
+  </div>
+  <figure><img src="../images/day2/fig79-comparison-table.png" alt="Comparison table"><figcaption>Fig.79 — ตารางเปรียบเทียบจากต้นฉบับ</figcaption></figure>
+
+  <div class="card card-th">
+    <div class="card-title">Multi-Stage Amplifier</div>
+    <p>วงจรขยาย 2 ชั้นแบบ Common-Emitter ต่ออนุกรมกันผ่าน Coupling Capacitor — ชั้นที่สอง (R3, R4, R<sub>in2</sub>) จะทำหน้าที่เป็น "โหลด AC" ของชั้นแรก (Loading Effect) ต้องคำนวณผลกระทบนี้เมื่อออกแบบวงจรหลายชั้น</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day2/fig80-two-stage-ce.png" alt="Two stage CE amplifier"><figcaption>Fig.80 — วงจรขยาย 2 ชั้น (CE-CE)</figcaption></figure>
+    <figure><img src="../images/day2/fig81-first-stage-ac-equiv.png" alt="First stage AC equivalent"><figcaption>Fig.81 — วงจรสมมูล AC ชั้นแรก</figcaption></figure>
+  </div>
+
+  <!-- ================= S12 ================= -->
+  <h2 class="sec" id="s12"><span class="num">4.1.3.12</span> Amplifier Classes (A/B/C) + Feedback</h2>
+
+  <h3 class="sub">Class A</h3>
+  <div class="card card-th">
+    <p>เอาต์พุตเป็นภาพขยายของอินพุตครบทั้งไซเคิล (360°) ไบอัสให้ทำงานในโซน Active เสมอ ถ้า Q-Point อยู่ตรงกลางพอดี (Centered) จะได้ช่วงแกว่งสัญญาณสูงสุดโดยไม่ Clip</p>
+    <div class="formula">P<sub>out(max)</sub> = (V<sub>CEQ</sub> × I<sub>CQ</sub>) / 2 &nbsp;&nbsp;|&nbsp;&nbsp; Efficiency<sub>max</sub> = 25%</div>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day2/fig82-classA-operation.png" alt="Class A operation"><figcaption>Fig.82 — Class A Operation</figcaption></figure>
+    <figure><img src="../images/day2/fig83-centered-qpoint.png" alt="Centered Q-point"><figcaption>Fig.83 — Q-Point ตรงกลาง (Centered)</figcaption></figure>
+    <figure><img src="../images/day2/fig84-qpoint-toward-cutoff.png" alt="Q-point toward cutoff"><figcaption>Fig.84 — Q-Point เยื้องไปทาง Cut-off</figcaption></figure>
+    <figure><img src="../images/day2/fig85-qpoint-toward-saturation.png" alt="Q-point toward saturation"><figcaption>Fig.85 — Q-Point เยื้องไปทาง Saturation</figcaption></figure>
+  </div>
+
+  <h3 class="sub">Class B (Push-Pull)</h3>
+  <div class="card card-th">
+    <p>ไบอัสให้ทำงานในโซน Active เพียง 180° (ครึ่งไซเคิล) ที่เหลืออีก 180° อยู่ที่ Cut-off — <strong>มีประสิทธิภาพสูงกว่า Class A</strong> ใช้ทรานซิสเตอร์ 2 ตัว (NPN+PNP) สลับกันนำกระแสคนละครึ่งไซเคิล เรียกว่า <strong>Complementary/Push-Pull</strong></p>
+    <p><strong>Crossover Distortion:</strong> เมื่อไม่มี DC Bias ที่ Base เลย (V<sub>B</sub>=0V) จะมีช่วงเวลาสั้นๆ ที่ทั้งสองทรานซิสเตอร์ดับพร้อมกัน (ระหว่าง -0.7V ถึง +0.7V) ทำให้สัญญาณเอาต์พุตบิดเบี้ยวตรงรอยต่อ แก้ได้ด้วยการไบอัสเบาๆ ด้วยไดโอด/ตัวต้านทานให้ทรานซิสเตอร์อยู่เหนือ Cut-off เล็กน้อยเสมอ</p>
+    <div class="formula">Efficiency<sub>max</sub> = 0.25π ≈ <strong>78.5%</strong></div>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day2/fig86-classB-amplifier.png" alt="Class B amplifier"><figcaption>Fig.86 — วงจร Class B</figcaption></figure>
+    <figure><img src="../images/day2/fig88a-pushpull-amp.png" alt="Push-pull amplifier"><figcaption>Fig.88 — วงจร Push-Pull (NPN+PNP)</figcaption></figure>
+    <figure><img src="../images/day2/fig89-crossover-distortion.png" alt="Crossover distortion"><figcaption>Fig.89 — Crossover Distortion</figcaption></figure>
+    <figure><img src="../images/day2/fig90-crossover-elimination.png" alt="Crossover elimination"><figcaption>Fig.90 — วงจรแก้ Crossover Distortion</figcaption></figure>
+  </div>
+
+  <h3 class="sub">Class C</h3>
+  <div class="card card-th">
+    <p>นำกระแสน้อยกว่า 180° ของไซเคิล — ให้ประสิทธิภาพสูงสุด (เข้าใกล้ 100%) แต่สัญญาณเอาต์พุตบิดเบี้ยวมาก จึงใช้ได้เฉพาะ<strong>วงจรจูนความถี่วิทยุ (RF Tuned Amplifier)</strong> ที่มี <strong>Tank Circuit</strong> (L ขนาน C) ทำหน้าที่ "เก็บพลังงาน" และสร้างคลื่นไซน์ต่อเนื่องจากพัลส์กระแสสั้นๆ ที่ป้อนเข้ามาแต่ละไซเคิล</p>
+    <div class="formula">f<sub>r</sub> = 1 / (2π√(LC)) &nbsp;&nbsp;(ความถี่เรโซแนนซ์ของ Tank Circuit)</div>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day2/fig93-classC-operation.png" alt="Class C operation"><figcaption>Fig.93 — Class C Operation</figcaption></figure>
+    <figure><img src="../images/day2/fig96-classC-tank-circuit.png" alt="Class C tank circuit"><figcaption>Fig.96 — Tank Circuit</figcaption></figure>
+    <figure><img src="../images/day2/fig97-transient-degradation.png" alt="Transient degradation"><figcaption>Fig.97 — คลื่นสลายตัวถ้าไม่มีพัลส์ป้อนซ้ำ</figcaption></figure>
+    <figure><img src="../images/day2/fig98-tank-tuned-frequency.png" alt="Tank tuned to frequency"><figcaption>Fig.98 — Tank จูนตรงความถี่อินพุต</figcaption></figure>
+  </div>
+
+  <h3 class="sub">Feedback (บทนำ)</h3>
+  <div class="card card-th">
+    <p><strong>Feedback</strong> คือการป้อนสัญญาณเอาต์พุตบางส่วนกลับเข้าอินพุต มี 2 แบบ:</p>
+    <ul>
+      <li><strong>Positive Feedback:</strong> ป้อนกลับแบบไม่มีดีเลย์/เฟสตรง (In-phase) — เสริมแรงสัญญาณตัวเอง เกิดเป็น<strong>การแกว่งกวัด (Oscillation)</strong> ต่อเนื่องได้โดยไม่ต้องมีอินพุต</li>
+      <li><strong>Negative Feedback:</strong> ป้อนกลับแบบเฟสตรงข้าม (Anti-phase, กลับ 180°) — ใช้<strong>รักษาเสถียรภาพ</strong>ของเอาต์พุต นิยมใช้มากใน Op-Amp (จะเรียนใน Day 4)</li>
+    </ul>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day2/fig100-feedback-construction.png" alt="Feedback construction"><figcaption>Fig.100 — โครงสร้างวงจร Feedback</figcaption></figure>
+    <figure><img src="../images/day2/fig101-positive-feedback.png" alt="Positive feedback"><figcaption>Fig.101 — Positive Feedback → Oscillation</figcaption></figure>
+    <figure><img src="../images/day2/fig102-negative-feedback.png" alt="Negative feedback"><figcaption>Fig.102 — Negative Feedback → เสถียรภาพ</figcaption></figure>
+  </div>
+
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>Class A conducts for the full input cycle (max 25% efficiency); Class B conducts for 180° using complementary push-pull transistors (max 78.5% efficiency, subject to crossover distortion unless slightly pre-biased); Class C conducts for less than 180°, achieving the highest efficiency but requiring a resonant tank circuit to reconstruct a sinusoidal output — limiting it to tuned RF applications. Positive feedback (in-phase) sustains oscillation; negative feedback (anti-phase) stabilises amplifier output and is heavily used in op-amp circuits.</p></div>
+  </details>
+
+  <div class="card card-note" style="margin-top:40px;">
+    <div class="card-title">✓ จบ Day 2</div>
+    <p>ครบ 12 หัวข้อของ 4.1.3.1–4.1.3.12 แล้ว เนื้อหาวันนี้หนักสูตรคำนวณมาก แนะนำลองทำโจทย์ Q-Point / Gain dB ซ้ำด้วยตัวเองก่อนไป Day 3 (Oscillator และ FET/MOSFET)</p>
+  </div>
+
+  <div class="daypath">
+    <a class="done" href="day1.html">DAY 1<small>✓ เสร็จแล้ว</small></a>
+    <a class="done" href="day2.html">DAY 2<small>✓ เสร็จแล้ว</small></a>
+    <a href="day3.html">DAY 3<small>ไปต่อ →</small></a>
+  </div>
+
+  <footer>MODULE 4 STUDY HUB · DAY 2/5 · SOURCE: AERO-BILDUNGS GMBH (ARR. APR 2021)</footer>
+</div>
+</body>
+</html>

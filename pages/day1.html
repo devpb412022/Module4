@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 1 — พื้นฐานสารกึ่งตัวนำและไดโอด | Module 4</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="dot"></span>MOD.4 <small>DAY 1 / 5</small></div>
+    <div class="nav-links">
+      <a href="../index.html">HOME</a>
+      <a href="../exam/mocktest.html">MOCK TEST</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="page-head">
+    <div class="eyebrow">4.1.1 – 4.1.2 · หน้า 9–47</div>
+    <h1>พื้นฐานสารกึ่งตัวนำ <span class="th">และไดโอด</span></h1>
+    <p class="subtitle">Semi-Conductors &amp; Diodes — โครงสร้างอะตอม, การโดป, P-N Junction, การเรียงกระแส, และไดโอดชนิดพิเศษทั้งหมด</p>
+  </div>
+
+  <div class="daypath">
+    <a class="active" href="day1.html">DAY 1<small>สารกึ่งตัวนำ/ไดโอด</small></a>
+    <a href="day2.html">DAY 2<small>ทรานซิสเตอร์</small></a>
+    <a href="day3.html">DAY 3<small>Oscillator/FET</small></a>
+    <a href="day4.html">DAY 4<small>Op-Amp</small></a>
+    <a href="day5.html">DAY 5<small>PCB/Servo</small></a>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">// สารบัญวันนี้ (18 หัวข้อ)</div>
+    <ol>
+      <li><a href="#s1">4.1.1.1 สารกึ่งตัวนำคืออะไร / ทิศทางกระแส</a></li>
+      <li><a href="#s2">โครงสร้างอะตอม, Valence Electron, พันธะโควาเลนต์</a></li>
+      <li><a href="#s3">4.1.1.2 การโดปสารกึ่งตัวนำ (N-Type / P-Type)</a></li>
+      <li><a href="#s4">4.1.2.1 P-N Junction</a></li>
+      <li><a href="#s5">4.1.2.2 ไดโอดเรียงกระแส (Rectifier Diode)</a></li>
+      <li><a href="#s6">4.1.2.3 การเรียงกระแสครึ่งคลื่น (Half Wave)</a></li>
+      <li><a href="#s7">4.1.2.4 การเรียงกระแสเต็มคลื่น (Full Wave)</a></li>
+      <li><a href="#s8">4.1.2.5 การทดสอบไดโอด</a></li>
+      <li><a href="#s9">4.1.2.6 LED</a></li>
+      <li><a href="#s10">4.1.2.7 Zener Diode</a></li>
+      <li><a href="#s11">4.1.2.8 Schottky Diode</a></li>
+      <li><a href="#s12">4.1.2.9 Varactor Diode</a></li>
+      <li><a href="#s13">4.1.2.10 Photo-Diode</a></li>
+      <li><a href="#s14">4.1.2.11 Varistor (VDR)</a></li>
+      <li><a href="#s15">4.1.2.12 Photo-Conductive Cell (LDR)</a></li>
+      <li><a href="#s16">4.1.2.13 Thyristor (SCR)</a></li>
+      <li><a href="#s17">4.1.2.14 Triac</a></li>
+      <li><a href="#s18">4.1.2.15 Diac</a></li>
+    </ol>
+  </div>
+
+  <!-- ================= S1 ================= -->
+  <h2 class="sec" id="s1"><span class="num">4.1.1.1</span> สารกึ่งตัวนำ และทิศทางกระแส</h2>
+
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>สารกึ่งตัวนำ (Semi-conductor) คือของแข็งที่มีสภาพนำไฟฟ้าอยู่ระหว่างตัวนำกับฉนวน สารกึ่งตัวนำบริสุทธิ์เรียกว่า <strong>Intrinsic Semiconductor</strong> เช่น ซิลิคอนบริสุทธิ์ 99.99% สารชนิดนี้นำไฟฟ้าได้ไม่ดีนักและไวต่ออุณหภูมิมาก — ยิ่งอุณหภูมิสูง ความต้านทานยิ่งลดลง เรียกคุณสมบัตินี้ว่า <strong>Negative Temperature Coefficient</strong> ตัวอย่างสารกึ่งตัวนำบริสุทธิ์ได้แก่ Silicon, Germanium และ Gallium Arsenide โดย <strong>Silicon</strong> เป็นตัวที่ใช้มากที่สุดในอุตสาหกรรมเพราะหาได้ง่ายจากทราย</p>
+    <p><strong>อิเล็กตรอน (Electron)</strong> เป็นอนุภาคจริงมีประจุลบ เมื่อต่อแบตเตอรี่เข้ากับตัวนำ อิเล็กตรอนจะถูกดึงดูดไปทางขั้วบวก ทิศทางนี้เรียกว่า <strong>กระแสไหลจริง (Actual/Electron Current Flow)</strong> ไหลจาก ลบ→บวก</p>
+    <p><strong>โฮล (Hole)</strong> ไม่ใช่อนุภาคจริง แต่คือ "ช่องว่าง" ที่เหลือจากอิเล็กตรอนหลุดออกไป ถือเป็นประจุบวกที่เคลื่อนที่สวนทางกับอิเล็กตรอน เมื่อต่อแบตเตอรี่ โฮลจะถูกดึงดูดไปทางขั้วลบ ทิศทางนี้เรียกว่า <strong>กระแสตามแบบแผน (Conventional Current Flow)</strong> ไหลจาก บวก→ลบ — <em>นี่คือทิศทางที่ใช้ในการวิเคราะห์วงจรทั่วไป</em></p>
+  </div>
+
+  <figure>
+    <img src="../images/day1/fig01-electron-flow.png" alt="Actual current flow">
+    <figcaption>Figure 1 — Actual (Electron) Current Flow: ลบ → บวก</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/day1/fig02-conventional-flow.png" alt="Conventional current flow">
+    <figcaption>Figure 2 — Conventional Current Flow: บวก → ลบ (ใช้วิเคราะห์วงจร)</figcaption>
+  </figure>
+
+  <details class="eng">
+    <summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card">
+      <p>A semi-conductor's conductivity lies between an insulator and a conductor. Intrinsic (pure) semi-conductors such as silicon exhibit a negative temperature coefficient — resistance falls as temperature rises. Electron flow (actual current) moves from negative to positive; hole flow (conventional current) moves from positive to negative and is the convention used for circuit analysis.</p>
+    </div>
+  </details>
+
+  <div class="card card-note">
+    <div class="card-title">💡 เพิ่มเติม / จุดที่ออกสอบบ่อย</div>
+    <p>ข้อสอบชอบถามสลับ "actual current" กับ "conventional current" — จำง่ายๆ: <strong>Conventional = ทิศทางที่ใช้เขียนวงจรเสมอ (บวก→ลบ)</strong> ส่วน Actual คือทิศทางที่อิเล็กตรอนเคลื่อนที่จริง (ลบ→บวก) ตรงข้ามกัน</p>
+  </div>
+
+  <h3 class="sub">โครงสร้างอะตอม · Valence Electron · พันธะโควาเลนต์</h3>
+  <div class="card card-th">
+    <p>Silicon และ Germanium เป็นธาตุ <strong>"Group 4"</strong> คือมีอิเล็กตรอนวงนอกสุด (Valence Electron) 4 ตัว อิเล็กตรอนวงนอกอยู่ไกลจากนิวเคลียสที่สุด จึงถูกยึดเหนี่ยวหลวมที่สุด เคลื่อนย้ายระหว่างอะตอมได้ง่าย การเคลื่อนที่ของ Valence Electron นี้คือกลไกหลักของการนำไฟฟ้า</p>
+    <p>เมื่ออิเล็กตรอนวงนอกของอะตอมข้างเคียงมายึดเหนี่ยวกัน เรียกว่า <strong>พันธะโควาเลนต์ (Covalent Bond)</strong> ทำให้แต่ละอะตอมมีส่วนแบ่งอิเล็กตรอนรวม 8 ตัว เกิดเป็นโครงผลึก (Crystal Lattice) ที่เสถียร</p>
+  </div>
+  <figure>
+    <img src="../images/day1/fig05-covalent-bond.png" alt="Covalent bond silicon lattice">
+    <figcaption>Figure 5 — พันธะโควาเลนต์ในโครงผลึกซิลิคอน (2D)</figcaption>
+  </figure>
+
+  <!-- ================= S3 ================= -->
+  <h2 class="sec" id="s3"><span class="num">4.1.1.2</span> การโดปสารกึ่งตัวนำ (Doping)</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p><strong>Doping</strong> คือการเติมสารเจือปน (Impurity) ปริมาณเล็กน้อย (~1 ใน 10<sup>6</sup>) ลงในสารกึ่งตัวนำบริสุทธิ์ เพื่อเพิ่ม/ลดค่าการนำไฟฟ้า สารกึ่งตัวนำที่ผ่านการโดปแล้วเรียกว่า <strong>Extrinsic Semiconductor</strong> มี 2 ชนิด:</p>
+    <ul>
+      <li><strong>N-Type:</strong> โดปด้วยธาตุ Group 5 (มี 5 valence electron เช่น Phosphorus, Arsenic) ทำให้เหลืออิเล็กตรอนอิสระ 1 ตัวต่ออะตอม เรียกว่า <strong>Donor Electron</strong> — พาหะส่วนใหญ่ (Majority Carrier) คือ<strong>อิเล็กตรอน</strong></li>
+      <li><strong>P-Type:</strong> โดปด้วยธาตุ Group 3 (มี 3 valence electron เช่น Indium, Aluminum, Boron) ทำให้เกิดช่องว่างอิเล็กตรอนเพิ่ม เรียกว่า <strong>Acceptor</strong> — พาหะส่วนใหญ่คือ<strong>โฮล</strong></li>
+    </ul>
+    <p>ทั้งสองชนิดยังมี <strong>Minority Carrier</strong> จากการรั่วไหลภายใน (Intrinsic Leakage) แต่มีปริมาณน้อยมากเมื่อเทียบกับกระแสหลัก</p>
+  </div>
+
+  <div class="grid">
+    <figure><img src="../images/day1/fig06-ntype-doping.png" alt="N-type doping"><figcaption>Fig.6 — โครงสร้างอะตอมหลังโดป Group 5</figcaption></figure>
+    <figure><img src="../images/day1/fig08-ptype-doping.png" alt="P-type doping"><figcaption>Fig.8 — โครงสร้างอะตอมหลังโดป Group 3</figcaption></figure>
+    <figure><img src="../images/day1/fig07-ntype-currentflow.png" alt="N-type current flow"><figcaption>Fig.7 — กระแสใน N-Type</figcaption></figure>
+    <figure><img src="../images/day1/fig09-ptype-currentflow.png" alt="P-type current flow"><figcaption>Fig.9 — กระแสใน P-Type</figcaption></figure>
+  </div>
+
+  <details class="eng">
+    <summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>Doping adds trace impurity atoms to an intrinsic semiconductor. Group 5 elements (5 valence electrons) create N-type material with electrons as majority carriers (donor electrons). Group 3 elements (3 valence electrons) create P-type material with holes as majority carriers (acceptors). Both types retain a small minority-carrier leakage current from intrinsic conduction.</p></div>
+  </details>
+
+  <div class="card card-note">
+    <div class="card-title">💡 เพิ่มเติม</div>
+    <p>วิธีจำ: <strong>N = Negative = อิเล็กตรอนเยอะ (Group 5)</strong>, <strong>P = Positive = โฮลเยอะ (Group 3)</strong>. ข้อสอบมักถามหาตัวอย่างธาตุ — จำ Phosphorus/Arsenic = N-type, Indium/Aluminum/Boron = P-type</p>
+  </div>
+
+  <!-- ================= S4 ================= -->
+  <h2 class="sec" id="s4"><span class="num">4.1.2.1</span> P-N Junction</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p><strong>ไม่มีไฟเลี้ยง (Static):</strong> เมื่อนำ P-type กับ N-type มาต่อกัน บริเวณรอยต่อจะเกิดการรวมตัวของอิเล็กตรอน-โฮลบางส่วน ทำให้เกิด <strong>Depletion Region</strong> (แถบพร่องพาหะ) หรือ "กำแพงศักย์ (Barrier)" ที่ปิดกั้นกระแสส่วนใหญ่ ยอมให้ไหลผ่านได้แค่กระแสรั่วไหลน้อยมากจาก Minority Carrier</p>
+    <p><strong>Forward Bias:</strong> ต่อขั้วบวกเข้า P-type, ขั้วลบเข้า N-type — ถ้าแรงดันมากพอเอาชนะกำแพงศักย์ อิเล็กตรอนและโฮลจะไหลข้ามรอยต่อได้ กระแสไหลมาก แรงดันกำแพงศักย์: <strong>Germanium ≈ 0.2–0.3V, Silicon ≈ 0.6–0.7V</strong></p>
+    <p><strong>Reverse Bias:</strong> ต่อกลับขั้ว — Depletion Region จะกว้างขึ้น แทบไม่มีกระแสไหล (ยกเว้นรั่วไหลเล็กน้อย) หากใส่แรงดัน Reverse Bias สูงเกินไปจะทำลายไดโอด</p>
+  </div>
+
+  <div class="grid">
+    <figure><img src="../images/day1/fig10-pn-static.png" alt="PN static"><figcaption>Fig.10 — P-N Junction สภาวะ Static</figcaption></figure>
+    <figure><img src="../images/day1/fig11-depletion-region.png" alt="Depletion region"><figcaption>Fig.11 — Depletion Region</figcaption></figure>
+    <figure><img src="../images/day1/fig12-forward-bias.png" alt="Forward bias"><figcaption>Fig.12 — Forward Bias</figcaption></figure>
+    <figure><img src="../images/day1/fig13-reverse-bias.png" alt="Reverse bias"><figcaption>Fig.13 — Reverse Bias</figcaption></figure>
+  </div>
+
+  <details class="eng">
+    <summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>Under static conditions a depletion (barrier) region forms at the P-N junction, blocking majority-carrier flow. Forward bias (positive to P-type) overcomes the barrier potential — roughly 0.2–0.3V for germanium and 0.6–0.7V for silicon — allowing large current flow. Reverse bias widens the depletion region, permitting only negligible leakage current; excessive reverse bias destroys the junction.</p></div>
+  </details>
+
+  <div class="card card-note">
+    <div class="card-title">💡 เพิ่มเติม</div>
+    <p>ค่า barrier voltage 0.7V (Si) / 0.3V (Ge) เป็นค่าที่ต้องจำขึ้นใจ เพราะใช้คำนวณแทบทุกโจทย์เรื่องไดโอดในโมดูลนี้</p>
+  </div>
+
+  <!-- ================= S5 ================= -->
+  <h2 class="sec" id="s5"><span class="num">4.1.2.2</span> ไดโอดเรียงกระแส (Rectifier / Normal Diode)</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>ขาเข้าฝั่ง P-type เรียกว่า <strong>Anode</strong> ขาออกฝั่ง N-type เรียกว่า <strong>Cathode</strong> (สังเกตแถบสีดำ/สีบนตัวถังไดโอดคือฝั่ง Cathode) ไดโอดยอมให้กระแสไหลทางเดียวคือ Anode→Cathode เท่านั้น ใช้งานหลักคือ (1) แปลงไฟ AC เป็น DC เรียกว่า <strong>Rectification</strong> และ (2) กันกระแสไหลย้อนกลับเข้าวงจรดิจิทัล</p>
+    <p><strong>กราฟคุณสมบัติ (Characteristic Curve):</strong> ฝั่ง Forward กระแสเพิ่มแบบ exponential หลังข้ามกำแพงศักย์ ฝั่ง Reverse มีกระแสรั่วน้อยมาก (มักไม่เกิน 100μA) จนกว่าจะถึง <strong>Avalanche Breakdown</strong> — เมื่อ Reverse Voltage เกินขีดจำกัด อิเล็กตรอนตัวเดียวจะชนอะตอมจนหลุดอิเล็กตรอนเพิ่ม เกิดปฏิกิริยาลูกโซ่เพิ่มจำนวนทวีคูณ ทำให้กระแสย้อนพุ่งสูงทันที</p>
+    <p><strong>ไดโอดต่ออนุกรม:</strong> กระแสเท่ากันทุกตัว แต่ละตัวกินแรงดันตกคร่อม 0.7V (Si) ตามกฎแรงดันของ Kirchhoff แรงดันที่เหลือจะตกคร่อมโหลด</p>
+  </div>
+
+  <div class="grid">
+    <figure><img src="../images/day1/fig14-standard-diode.png" alt="Standard PN diode"><figcaption>Fig.14 — สัญลักษณ์และโครงสร้างไดโอด</figcaption></figure>
+    <figure><img src="../images/day1/fig15-diode-curve.png" alt="Diode characteristic curve"><figcaption>Fig.15 — กราฟคุณสมบัติไดโอดซิลิคอน</figcaption></figure>
+    <figure><img src="../images/day1/fig16-diodes-series.png" alt="Diodes in series"><figcaption>Fig.16 — ไดโอดต่ออนุกรม</figcaption></figure>
+  </div>
+
+  <details class="eng">
+    <summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>The diode's P-region terminal is the anode; the N-region terminal is the cathode. Current flows only anode-to-cathode under sufficient forward bias. Beyond the reverse-voltage rating, avalanche breakdown occurs as accelerated carriers ionise the lattice, causing a runaway rise in reverse current. Series-connected diodes each drop the barrier voltage, with the remainder appearing across the load per Kirchhoff's voltage law.</p></div>
+  </details>
+
+  <div class="card card-note">
+    <div class="card-title">💡 เพิ่มเติม</div>
+    <p>โจทย์คำนวณยอดฮิต: ไดโอด Silicon 3 ตัวต่ออนุกรมกับ Vs=10V, R=10kΩ → แรงดันตกแต่ละตัว 0.7V, รวม 3 ตัว = 2.1V เหลือตกคร่อม R = 7.9V → กระแส I = 7.9V/10kΩ = 0.79mA</p>
+  </div>
+
+  <!-- ================= S6 ================= -->
+  <h2 class="sec" id="s6"><span class="num">4.1.2.3</span> การเรียงกระแสครึ่งคลื่น (Half Wave Rectification)</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>วงจร Half-Wave Rectifier แปลงไฟ AC เป็น DC แบบพัลส์ โดยยอมให้กระแสไหลผ่านเฉพาะครึ่งไซเคิลบวกเท่านั้น (Forward Bias) ส่วนครึ่งไซเคิลลบจะถูกบล็อก (Reverse Bias) เอาต์พุตที่ได้จึงเป็น DC ที่ยังคง "กระเพื่อม" (Pulsating) แต่ความถี่เท่าเดิมกับไฟเข้า</p>
+    <div class="formula">V<sub>AV</sub> = V<sub>max</sub> / π &nbsp;&nbsp;≈&nbsp;&nbsp; V<sub>AV</sub> = 0.318 × V<sub>max</sub></div>
+    <p>เมื่อคิดผลของกำแพงศักย์ไดโอด (Barrier Voltage) ด้วย:</p>
+    <div class="formula">V<sub>OUT</sub> = V<sub>IN</sub> − 0.7V</div>
+    <p>ต้องพิจารณา <strong>Peak Inverse Voltage (PIV)</strong> ด้วย — ค่าแรงดันย้อนกลับสูงสุดที่ไดโอดต้องทนได้ในช่วงครึ่งไซเคิลลบ</p>
+  </div>
+
+  <figure><img src="../images/day1/fig17-halfwave-circuit.png" alt="Half wave rectifier"><figcaption>Fig.17 — วงจร Half-Wave Rectifier</figcaption></figure>
+
+  <details class="eng">
+    <summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>A half-wave rectifier passes only the positive half-cycle of an AC input, blocking the negative half-cycle. Average output voltage equals Vmax/π (≈0.318·Vmax), reduced further by the diode's barrier drop (Vout = Vin − 0.7V for silicon). The diode must withstand the peak inverse voltage occurring at the negative peak of each cycle.</p></div>
+  </details>
+
+  <div class="card card-note">
+    <div class="card-title">💡 เพิ่มเติม</div>
+    <p>สูตร 0.318×Vmax ใช้บ่อยมากในข้อสอบคำนวณ — อย่าสับสนกับสูตร Full-Wave ที่ใช้ 0.636×Vmax (สองเท่า)</p>
+  </div>
+
+  <!-- ================= S7 ================= -->
+  <h2 class="sec" id="s7"><span class="num">4.1.2.4</span> การเรียงกระแสเต็มคลื่น (Full Wave Rectification)</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>วงจร Full-Wave Bridge Rectifier ใช้ไดโอด 4 ตัวจัดเรียงให้กระแสไหลผ่านโหลดในทิศทางเดียวกันเสมอ ไม่ว่าไซเคิลอินพุตจะเป็นบวกหรือลบ — จึงมีประสิทธิภาพสูงกว่า Half-Wave เพราะใช้พลังงานครบทั้งไซเคิล แต่เอาต์พุตยังคงกระเพื่อมอยู่</p>
+    <p>การเติม <strong>ตัวเก็บประจุ (Capacitor)</strong> คร่อมโหลดช่วยลดการกระเพื่อม (Ripple) — คาปาซิเตอร์จะชาร์จตอนแรงดันขึ้นสูงสุด แล้วค่อยๆ คายประจุช่วงแรงดันตก ก่อนจะถูกชาร์จใหม่จากไซเคิลถัดไป ค่าตัวเก็บประจุยิ่งมาก ริปเปิลยิ่งน้อย</p>
+    <div class="formula">มีโหลด: V<sub>OUT</sub> = 0.707 × V<sub>P</sub> &nbsp;&nbsp;|&nbsp;&nbsp; ไม่มีโหลด: V<sub>OUT</sub> = 1.41 × V<sub>rms</sub></div>
+  </div>
+
+  <div class="grid">
+    <figure><img src="../images/day1/fig18-fullwave-positive.png" alt="Full wave positive path"><figcaption>Fig.18 — เส้นทางกระแสครึ่งไซเคิลบวก</figcaption></figure>
+    <figure><img src="../images/day1/fig19-fullwave-negative.png" alt="Full wave negative path"><figcaption>Fig.19 — เส้นทางกระแสครึ่งไซเคิลลบ</figcaption></figure>
+    <figure><img src="../images/day1/fig20-cap-bridge.png" alt="Capacitor bridge"><figcaption>Fig.20 — เติมตัวเก็บประจุคร่อมโหลด</figcaption></figure>
+    <figure><img src="../images/day1/fig21-ripple-dc.png" alt="Ripple to stable DC"><figcaption>Fig.21 — จาก DC กระเพื่อม → DC เสถียร</figcaption></figure>
+  </div>
+
+  <details class="eng">
+    <summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>A four-diode bridge rectifier routes both AC half-cycles through the load in the same direction, giving higher efficiency than half-wave rectification, though the DC output still ripples. Adding a smoothing capacitor across the load reduces ripple: it charges to the peak voltage and discharges between peaks, being recharged before fully depleting. Larger capacitance yields lower ripple.</p></div>
+  </details>
+
+  <div class="card card-note">
+    <div class="card-title">💡 เพิ่มเติม</div>
+    <p>Bridge Rectifier ใช้ไดโอด 4 ตัว vs Center-Tap ใช้ 2 ตัว (ต้องมีหม้อแปลง center-tap) — ข้อสอบชอบให้ดูรูปวงจรแล้วถามว่าเป็นแบบไหน</p>
+  </div>
+
+  <!-- ================= S8 ================= -->
+  <h2 class="sec" id="s8"><span class="num">4.1.2.5</span> การทดสอบไดโอด (Diode Testing)</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>ไดโอดปกติ: ความต้านทานต่ำมากเมื่อ Forward Bias, ความต้านทานสูงมากเมื่อ Reverse Bias</p>
+    <ul>
+      <li><strong>ขาด (Open):</strong> ความต้านทานสูงมากทั้งสองทิศทาง — ฟอลต์ที่พบบ่อยที่สุด</li>
+      <li><strong>ช็อต (Short):</strong> ความต้านทานเกือบศูนย์ทั้งสองทิศทาง</li>
+    </ul>
+    <p><strong>ทดสอบด้วย DMM (โหมด Diode Test):</strong> จ่ายไฟทดสอบ 2–3V ให้ตัวไดโอด — สายแดง (บวก) ต่อ Anode, สายดำ ต่อ Cathode → ควรอ่านได้ 0.6–0.9V (ปกติ 0.7V สำหรับ Si) และมักมีเสียงบี๊บ กลับขั้ว (Reverse) ควรอ่าน 'OL' หรือใกล้แรงดันจ่ายของมิเตอร์ (เช่น 2.5V)</p>
+    <p><strong>ทดสอบด้วยโอห์มมิเตอร์:</strong> วัดค่าความต้านทาน Forward กับ Reverse — ถ้าอัตราส่วน Reverse:Forward > 10:1 ถือว่าไดโอดยังใช้งานได้ปกติ (วิธีนี้มีข้อจำกัด ไม่ครอบคลุมพฤติกรรมที่แรงดัน/ความถี่ต่างๆ)</p>
+  </div>
+
+  <div class="grid">
+    <figure><img src="../images/day1/fig22-dmm-functional.png" alt="DMM functional diode"><figcaption>Fig.22 — DMM ทดสอบไดโอดปกติ</figcaption></figure>
+    <figure><img src="../images/day1/fig23-dmm-faulty.png" alt="DMM faulty diode"><figcaption>Fig.23 — DMM ทดสอบไดโอดเสีย</figcaption></figure>
+    <figure><img src="../images/day1/fig24-ohm-forward.png" alt="Ohmmeter forward"><figcaption>Fig.24 — วัด Forward Resistance</figcaption></figure>
+    <figure><img src="../images/day1/fig25-ohm-reverse.png" alt="Ohmmeter reverse"><figcaption>Fig.25 — วัด Reverse Resistance</figcaption></figure>
+  </div>
+
+  <details class="eng">
+    <summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>A DMM diode-test function applies a small bias (2–3V); a healthy silicon diode reads about 0.6–0.9V forward and 'OL'/near-supply reverse. An open-circuit fault reads high resistance both ways; a short-circuit fault reads near 0V both ways. Ohmmeter checks compare forward vs reverse resistance — a ratio above roughly 10:1 indicates a functional rectifier, though this test is limited.</p></div>
+  </details>
+
+  <!-- ================= S9 ================= -->
+  <h2 class="sec" id="s9"><span class="num">4.1.2.6</span> LED (Light Emitting Diode)</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>LED ไม่ใช้ Silicon/Germanium เพราะสองตัวนี้ปล่อยพลังงานออกมาเป็นความร้อนเป็นหลัก แต่ใช้ <strong>Gallium Arsenide (GaAs)</strong> → ปล่อยรังสีอินฟราเรด, <strong>Gallium Arsenide Phosphide (GaAsP)</strong> → แสงแดง/เหลือง, <strong>Gallium Phosphide (GaP)</strong> → แสงแดง/เขียว ปริมาณแสงที่ปล่อยแปรผันตรงกับกระแส Forward — ค่ากระแสใช้งานทั่วไปประมาณ <strong>30mA</strong> นิยมใช้ในจอแสดงผล 7-Segment</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day1/fig26-led-symbol.png" alt="LED symbol"><figcaption>Fig.26 — สัญลักษณ์และโครงสร้าง LED</figcaption></figure>
+    <figure><img src="../images/day1/fig27-led-electrolum.png" alt="LED electroluminescence"><figcaption>Fig.27 — Electro-Luminescence ใน LED</figcaption></figure>
+  </div>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>LEDs use GaAs, GaAsP, or GaP rather than silicon/germanium, since the latter dissipate energy mainly as heat. Light output is proportional to forward current, with a typical operating point around 30mA. Common application: seven-segment and readout displays.</p></div>
+  </details>
+
+  <!-- ================= S10 ================= -->
+  <h2 class="sec" id="s10"><span class="num">4.1.2.7</span> Zener Diode</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>Zener Diode ถูกออกแบบให้ใช้งานใน <strong>Reverse Bias</strong> โดยเจตนา (ต่างจากไดโอดปกติที่ Reverse Bias คือสภาวะห้าม) เมื่อแรงดันย้อนถึงจุด <strong>Zener Breakdown</strong> (ออกแบบไว้ล่วงหน้าตั้งแต่ 3V–100V) ไดโอดจะยอม "พัง" ควบคุมแรงดันคงที่ได้โดยไม่เสียหาย (อาศัย Avalanche Effect) — ใช้เป็น <strong>ตัวรักษาระดับแรงดัน (Voltage Stabiliser/Regulator)</strong></p>
+    <p>ค่าสำคัญ: <strong>I<sub>ZK</sub></strong> = กระแสขั้นต่ำที่ต้องรักษาไว้ให้ไดโอดยังอยู่ในสภาวะควบคุมแรงดัน, <strong>I<sub>ZM</sub></strong> = กระแสสูงสุดก่อนไดโอดเสียหาย</p>
+  </div>
+
+  <div class="formula">ตัวอย่างคำนวณ R<sub>S</sub>: ต้องการ 20V จากแหล่งจ่าย 50V (กระจายกำลัง 4W)<br>
+  I<sub>Z</sub> = P/V<sub>Z</sub> = 4W/20V = 0.2A &nbsp;→&nbsp; R<sub>S</sub> = V<sub>drop</sub>/I<sub>Z</sub> = 30V/0.2A = <strong>150Ω</strong></div>
+
+  <div class="formula">I<sub>RL</sub> = V<sub>Z</sub> / R<sub>L</sub> &nbsp;&nbsp;(กระแสผ่านโหลด)<br>I<sub>Z</sub> = I<sub>S</sub> − I<sub>RL</sub> &nbsp;&nbsp;(กระแสผ่าน Zener)</div>
+
+  <div class="grid">
+    <figure><img src="../images/day1/fig28-zener-symbol.png" alt="Zener symbol"><figcaption>Fig.28 — สัญลักษณ์ Zener Diode</figcaption></figure>
+    <figure><img src="../images/day1/fig29-zener-operating.png" alt="Zener operating conditions"><figcaption>Fig.29 — สภาวะการทำงาน</figcaption></figure>
+    <figure><img src="../images/day1/fig30-zener-stabiliser.png" alt="Zener stabiliser circuit"><figcaption>Fig.30 — วงจร Voltage Stabiliser</figcaption></figure>
+    <figure><img src="../images/day1/fig31-zener-load-effect.png" alt="Load resistance effect"><figcaption>Fig.31 — ผลของการลด R<sub>L</sub></figcaption></figure>
+  </div>
+
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>A Zener diode is intentionally operated in reverse breakdown (typically 3–100V) to hold a fixed output voltage, exploiting the avalanche effect without damage. IZK is the minimum current needed to maintain regulation; IZM is the maximum before damage. As supply or load varies, the series resistor absorbs the difference so the Zener voltage stays constant, provided the load current stays within the diode's regulating range.</p></div>
+  </details>
+
+  <div class="card card-note">
+    <div class="card-title">💡 เพิ่มเติม</div>
+    <p>ถ้า R<sub>L</sub> ต่ำเกินไป กระแสจะไหลผ่านโหลดมากขึ้นจนกระแสผ่าน Zener ต่ำกว่า I<sub>ZK</sub> → Zener หลุดจากสภาวะควบคุม แรงดันเอาต์พุตจะไม่คงที่อีกต่อไป เป็นจุดที่ข้อสอบชอบถามเชิงวิเคราะห์</p>
+  </div>
+
+  <!-- ================= S11 ================= -->
+  <h2 class="sec" id="s11"><span class="num">4.1.2.8</span> Schottky Diode</h2>
+  <div class="card card-th">
+    <p>Schottky Diode เชื่อมโลหะ (มักเป็น Aluminum) เข้ากับสารกึ่งตัวนำชนิด N-type โดยตรง (ไม่ใช่รอยต่อ P-N ปกติ) ทำให้พาหะเกือบทั้งหมดเป็นอิเล็กตรอน (Majority Carrier เท่านั้น ไม่มี Minority Carrier มาช้าการสวิตช์) จึงมี <strong>Depletion Region เล็กกว่า, ความจุต่ำกว่า, สวิตช์เร็วกว่า</strong> ไดโอดปกติมาก แรงดัน Forward ต่ำเพียง <strong>0.2–0.4V</strong> — เหมาะกับวงจรลอจิกความเร็วสูง</p>
+  </div>
+  <figure><img src="../images/day1/fig32-schottky.png" alt="Schottky diode"><figcaption>Fig.32 — วงจร Schottky Diode</figcaption></figure>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>A Schottky diode fuses metal to N-type semiconductor, giving majority-carrier-only conduction, a smaller depletion region, lower capacitance, and a lower forward drop (0.2–0.4V) — ideal for high-speed switching in logic circuits.</p></div>
+  </details>
+
+  <!-- ================= S12 ================= -->
+  <h2 class="sec" id="s12"><span class="num">4.1.2.9</span> Varactor Diode</h2>
+  <div class="card card-th">
+    <p>Varactor Diode (Variable Capacitor Diode) ทำงานใน Reverse Bias และอาศัยหลักที่ว่าความจุของรอยต่อ P-N แปรผันตามความกว้างของ Depletion Region — ยิ่ง Reverse Bias มาก Depletion Region ยิ่งกว้าง (เหมือนแผ่นคาปาซิเตอร์ห่างกันมากขึ้น) ความจุยิ่งลดลง ใช้ในวงจรจูนความถี่ เช่น วิทยุ/ทีวี ค่าความจุทั่วไปอยู่ในระดับ pico-farad</p>
+    <div class="formula">C = ε<sub>O</sub> ε<sub>R</sub> A / D</div>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day1/fig33-varactor.png" alt="Varactor diode"><figcaption>Fig.33 — วงจร Varactor Diode</figcaption></figure>
+    <figure><img src="../images/day1/fig34-varactor-depletion.png" alt="Varactor depletion region"><figcaption>Fig.34 — Depletion Region เปลี่ยนตามแรงดัน</figcaption></figure>
+  </div>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>A varactor's P-N junction capacitance varies with applied reverse bias, since the depletion region acts as the dielectric between the P and N "plates." Increasing reverse bias widens the depletion region and lowers capacitance. Used mainly in electronic tuning circuits such as radios and TVs.</p></div>
+  </details>
+
+  <!-- ================= S13 ================= -->
+  <h2 class="sec" id="s13"><span class="num">4.1.2.10</span> Photo-Diode</h2>
+  <div class="card card-th">
+    <p>Photo-Diode คือรอยต่อ P-N ที่ทำงานใน Reverse Bias และมีช่องโปร่งแสงให้แสงตกกระทบรอยต่อได้ ต่างจากไดโอดปกติที่กระแสรั่วไหล (Reverse Leakage) เกิดจากความร้อน — ของ Photo-Diode กระแสรั่วไหลนี้จะเพิ่มตามความเข้มแสง (วัดเป็น Irradiance, mW/cm²) เมื่อไม่มีแสงจะมีกระแสน้อยมากเรียกว่า <strong>Dark Current</strong></p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day1/fig35-photodiode-symbol.png" alt="Photodiode symbol"><figcaption>Fig.35 — สัญลักษณ์ Photo-Diode</figcaption></figure>
+    <figure><img src="../images/day1/fig36a-photodiode-light.png" alt="Photodiode light response"><figcaption>Fig.36 — กระแสตอบสนองต่อความเข้มแสง</figcaption></figure>
+  </div>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>A photo-diode operates in reverse bias with a transparent window over the junction. Reverse (leakage) current increases with light intensity (irradiance, mW/cm²) rather than temperature alone; with no light present, only a small "dark current" flows.</p></div>
+  </details>
+
+  <!-- ================= S14 ================= -->
+  <h2 class="sec" id="s14"><span class="num">4.1.2.11</span> Varistor / Voltage-Dependent Resistor (VDR)</h2>
+  <div class="card card-th">
+    <p>Varistor คือตัวต้านทานที่ค่าความต้านทานเปลี่ยนตามแรงดันที่ตกคร่อม — แรงดันสูง ความต้านทานต่ำ, แรงดันต่ำ ความต้านทานสูง ทำจากวัสดุกึ่งตัวนำ เช่น Silicon Carbide (SiC), Selenium (Se), Zinc Oxide (ZnO) คุณสมบัตินี้ทำให้เหมาะใช้เป็น<strong>ตัวดูดซับแรงดันไฟกระชาก (Transient Voltage Suppressor)</strong> ในวงจร — ที่แรงดันต่ำ ฉนวนระหว่างเกรนวัสดุยังคงอยู่ แต่เมื่อแรงดันเกินค่ากำหนด ฉนวนจะถูกทำลาย เกิดกระแสไหลสูง (ความต้านทานลดฮวบ) และจะกลับคืนสภาพเมื่อแรงดันลดลง</p>
+  </div>
+  <figure><img src="../images/day1/fig37a-varistor-symbol.png" alt="Varistor"><figcaption>Fig.37 — Varistor (ZnO)</figcaption></figure>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>A varistor (voltage-dependent resistor) is a solid-state device — typically SiC, Se, or ZnO — whose resistance falls as applied voltage rises. Below the rated varistor voltage, inter-grain insulation is maintained; above it, insulation breaks down and conducts heavily, making the varistor useful for suppressing transient voltage spikes.</p></div>
+  </details>
+
+  <!-- ================= S15 ================= -->
+  <h2 class="sec" id="s15"><span class="num">4.1.2.12</span> Photo-Conductive Cell (LDR)</h2>
+  <div class="card card-th">
+    <p>Photo-Conductive Cell หรือ <strong>Light-Dependent Resistor (LDR)</strong> เป็นอุปกรณ์ตรวจจับแสง ทำจากวัสดุ เช่น Cadmium Sulphide (CdS), Cadmium Selenide (CdSe), Lead Sulphide (PbS) ทำงานเป็นตัวต้านทานที่ค่าลดลงเมื่อแสงเข้มขึ้น (และเพิ่มขึ้นเมื่อแสงมืดลง) เนื่องจากไม่มีรอยต่อ P-N จึงใช้ได้ทั้งวงจร DC และ AC ไวต่อแสงตั้งแต่ช่วง UV ถึงอินฟราเรด — ทนทาน ราคาถูก ใช้งาน เช่น สวิตช์หรี่ไฟอัตโนมัติ, ระบบตรวจจับเปลวไฟ, ควบคุมแสงสว่าง, โฟโตมิเตอร์</p>
+  </div>
+  <figure><img src="../images/day1/fig39-photoconductive-cell.png" alt="Photoconductive cell LDR"><figcaption>Fig.39 — Photo-Conductive Cell (LDR)</figcaption></figure>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>A light-dependent resistor (LDR), made from CdS, CdSe, or PbS, changes resistance inversely with light intensity. Having no P-N junction, it works on both AC and DC. Typical uses: dimming switches, automatic flame guards, lighting control, photometers.</p></div>
+  </details>
+
+  <!-- ================= S16 ================= -->
+  <h2 class="sec" id="s16"><span class="num">4.1.2.13</span> Thyristor (Silicon Controlled Rectifier, SCR)</h2>
+  <div class="card card-th">
+    <p>Thyristor (SCR) สร้างจากสารกึ่งตัวนำ 4 ชั้นสลับ P-N-P-N มองเป็นทรานซิสเตอร์ NPN ต่อกับ PNP ประกบกัน มี 3 ขา: Anode, Cathode, และ <strong>Gate</strong> — เป็นอุปกรณ์ทิศทางเดียว (เหมือนไดโอด) ที่ควบคุมการนำกระแสด้วยพัลส์ที่ขา Gate เมื่อ Gate ได้รับพัลส์กระตุ้น SCR จะ "ล็อกตัวเอง" ให้นำกระแสต่อได้แม้ถอดสัญญาณ Gate ออกแล้ว จนกว่ากระแสหลัก (Anode-Cathode) จะต่ำกว่าค่า <strong>Holding Current</strong> จึงจะดับ</p>
+    <p>ใช้ควบคุมกำลังไฟเฉลี่ยที่จ่ายให้โหลด — ยิ่งกระตุ้น Gate เร็วในครึ่งไซเคิลบวก โหลดยิ่งได้รับพลังงานมาก (เหมือน Half-Wave ที่ปรับมุมกระตุ้นได้)</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day1/fig40-scr-thyristor.png" alt="SCR thyristor"><figcaption>Fig.40 — โครงสร้าง SCR</figcaption></figure>
+    <figure><img src="../images/day1/fig41-thyristor-power.png" alt="Thyristor power controller"><figcaption>Fig.41 — วงจรควบคุมกำลังไฟ</figcaption></figure>
+  </div>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>The SCR is a four-layer P-N-P-N device with anode, cathode, and gate terminals. A gate trigger pulse latches the device on; it continues conducting even after the gate signal is removed, until the anode-cathode current falls below the holding current. Triggering earlier in the positive half-cycle delivers more average power to the load.</p></div>
+  </details>
+
+  <div class="card card-note">
+    <div class="card-title">💡 เพิ่มเติม</div>
+    <p>SCR จะดับได้ 2 ทางเท่านั้น: (1) กระแสต่ำกว่า Holding Current หรือ (2) ใส่ Reverse Bias / ตัดไฟเลี้ยง — <strong>การถอด Gate อย่างเดียวไม่ทำให้ SCR ดับ</strong> เป็นจุดที่ข้อสอบชอบหลอกถาม</p>
+  </div>
+
+  <!-- ================= S17 ================= -->
+  <h2 class="sec" id="s17"><span class="num">4.1.2.14</span> Triac</h2>
+  <div class="card card-th">
+    <p>Triac คือ Thyristor สองตัวประกบกันแบบตรงข้ามขั้ว (Anti-parallel) ใช้ Gate ร่วมกัน ทำให้กระแสไหลได้ <strong>ทั้งสองทิศทาง (Bi-directional)</strong> — ขณะกระแสไหลทิศหนึ่ง Thyristor ตัวหนึ่งทำงาน (อีกตัว Reverse Bias ไม่ทำงาน) และสลับกันเมื่อกระแสไหลย้อนทิศ ใช้ควบคุมกำลังไฟทั้งสองครึ่งไซเคิล (บวก+ลบ) ด้วยมุมกระตุ้น (Delay Angle / Conduction Angle) เดียวกับหลักการของ SCR</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day1/fig42-triac.png" alt="Triac"><figcaption>Fig.42 — สัญลักษณ์ Triac</figcaption></figure>
+    <figure><img src="../images/day1/fig43-triac-controller.png" alt="Triac full wave controller"><figcaption>Fig.43 — วงจรควบคุมกำลังเต็มคลื่น</figcaption></figure>
+  </div>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>A triac combines two thyristors in anti-parallel sharing a common gate, allowing bidirectional current flow — one thyristor conducts on each half-cycle. Like the SCR, gate trigger timing (delay/conduction angle) controls average power delivered, but across both half-cycles.</p></div>
+  </details>
+
+  <!-- ================= S18 ================= -->
+  <h2 class="sec" id="s18"><span class="num">4.1.2.15</span> Diac</h2>
+  <div class="card card-th">
+    <p>Diac เป็นอุปกรณ์สองทิศทาง (Bi-directional) เช่นกัน แต่<strong>ไม่มีขา Gate</strong> — จะเริ่มนำกระแสเองเมื่อแรงดันคร่อมมันเกินค่าที่กำหนดไว้ เรียกว่า <strong>Break-over Potential</strong> มักใช้ร่วมกับ Triac เพื่อช่วยสร้างพัลส์กระตุ้น Gate ที่แม่นยำในวงจรหรี่ไฟ (Dimmer)</p>
+  </div>
+  <figure><img src="../images/day1/fig44-diac.png" alt="Diac"><figcaption>Fig.44 — สัญลักษณ์ Diac</figcaption></figure>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>The diac is a gateless bidirectional device that begins conducting once the voltage across it exceeds its break-over potential — commonly paired with a triac to generate a clean gate-triggering pulse in dimmer circuits.</p></div>
+  </details>
+
+  <div class="card card-note" style="margin-top:40px;">
+    <div class="card-title">✓ จบ Day 1</div>
+    <p>ครบ 18 หัวข้อของ 4.1.1–4.1.2 แล้ว ลองทำ <a href="../exam/mocktest.html">Mock Test</a> เพื่อเช็คความเข้าใจก่อนไป Day 2 (ทรานซิสเตอร์และวงจรขยาย)</p>
+  </div>
+
+  <div class="daypath">
+    <a class="done" href="day1.html">DAY 1<small>✓ เสร็จแล้ว</small></a>
+    <a href="day2.html">DAY 2<small>ไปต่อ →</small></a>
+  </div>
+
+  <footer>MODULE 4 STUDY HUB · DAY 1/5 · SOURCE: AERO-BILDUNGS GMBH (ARR. APR 2021)</footer>
+</div>
+</body>
+</html>

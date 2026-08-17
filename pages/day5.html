@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 5 — แผ่นวงจรพิมพ์และเซอร์โวกลไก | Module 4</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="dot"></span>MOD.4 <small>DAY 5 / 5</small></div>
+    <div class="nav-links">
+      <a href="../index.html">HOME</a>
+      <a href="../exam/mocktest.html">MOCK TEST</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="page-head">
+    <div class="eyebrow">4.2 – 4.3 · หน้า 193–260</div>
+    <h1>แผ่นวงจรพิมพ์ <span class="th">และเซอร์โวกลไก</span></h1>
+    <p class="subtitle">Circuit Boards &amp; Servomechanisms — PCB, Servo Loop, AC Servo Motor, Synchro Systems, Resolver, LVDT, Proximity Switch, Ratiometers</p>
+  </div>
+
+  <div class="daypath">
+    <a class="done" href="day1.html">DAY 1<small>สารกึ่งตัวนำ/ไดโอด</small></a>
+    <a class="done" href="day2.html">DAY 2<small>ทรานซิสเตอร์</small></a>
+    <a class="done" href="day3.html">DAY 3<small>Oscillator/FET</small></a>
+    <a class="done" href="day4.html">DAY 4<small>Op-Amp</small></a>
+    <a class="active" href="day5.html">DAY 5<small>PCB/Servo</small></a>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">// สารบัญวันนี้</div>
+    <ol>
+      <li><a href="#s1">4.2.1–4.2.2 ประเภทแผ่นวงจร (Conventional Boards)</a></li>
+      <li><a href="#s2">4.2.3 แผ่นวงจรพิมพ์ (Printed Circuit Board)</a></li>
+      <li><a href="#s3">4.3.1 บทนำ Servomechanism / Control Loop</a></li>
+      <li><a href="#s4">4.3.2 Open Loop / Closed Loop / Control Response</a></li>
+      <li><a href="#s5">4.3.3 AC Servo Motor</a></li>
+      <li><a href="#s6">4.3.4–4.3.5 Remote Indicating / DC Synchro (Desynn)</a></li>
+      <li><a href="#s7">4.3.6–4.3.7 AC Synchronous / Control Synchros</a></li>
+      <li><a href="#s8">4.3.8–4.3.11 Resolver / Standardisation / Synchrotel / Linvar</a></li>
+      <li><a href="#s9">4.3.12 Proximity Switch System</a></li>
+      <li><a href="#s10">4.3.13 LVDT / RVDT</a></li>
+      <li><a href="#s11">4.3.14 DC/AC Ratiometers + Pure R/L/C + Inductor Pressure</a></li>
+    </ol>
+  </div>
+
+  <!-- ================= S1 ================= -->
+  <h2 class="sec" id="s1"><span class="num">4.2.1–4.2.2</span> ประเภทแผ่นวงจร (Conventional Boards)</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>วงจรอิเล็กทรอนิกส์ต้องการโครงสร้างเชิงกลที่มั่นคง จึงประกอบลงบนแผ่นวงจรหลายประเภทตามลักษณะการใช้งาน:</p>
+    <ul>
+      <li><strong>Soldering Strips:</strong> แถบบัดกรีอย่างง่าย ใช้กับวงจรไฟต่ำ/แบตเตอรี่ ปัจจุบันไม่ใช้ในอุตสาหกรรมแล้ว เหลือแค่งานทดสอบ/งานอดิเรก</li>
+      <li><strong>Raster Board:</strong> แผ่นกระดาษแข็งไม่เคลือบทองแดง เจาะรูขนาด 1.3mm ระยะห่างมาตรฐาน 2.54mm หรือ 5.08mm ต่อขาอุปกรณ์ผ่านรูแล้วบัดกรีด้านหลัง</li>
+      <li><strong>Tag Raster Board:</strong> คล้าย Raster Board แต่มีทองแดงเคลือบรอบรู (หนา 35μm) — เปลี่ยนวงจรได้ง่าย ใช้ซ้ำได้ แต่ tag หลุดง่ายถ้าถอดอุปกรณ์แรงเกินไป</li>
+      <li><strong>Veroboard:</strong> มีแถบทองแดงขนานกันเคลือบด้านเดียว เจาะรูตามแนวแถบ — ใช้สร้างวงจรต้นแบบ (Prototype) ได้เร็ว ข้อเสียคือความมั่นคงเชิงกลต่ำและแถบทองแดงยึดเกาะไม่แน่น</li>
+    </ul>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day5/p193_0.png" alt="Soldering strips"><figcaption>Fig.218 — Soldering Strips</figcaption></figure>
+    <figure><img src="../images/day5/p194_0.png" alt="Raster board"><figcaption>Fig.219 — Raster Board</figcaption></figure>
+    <figure><img src="../images/day5/p195_0.png" alt="Tag raster board"><figcaption>Fig.220 — Tag Raster Board</figcaption></figure>
+    <figure><img src="../images/day5/p196_0.png" alt="Veroboard"><figcaption>Fig.221 — Veroboard</figcaption></figure>
+  </div>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>Conventional circuit-board types include soldering strips (simple, low-voltage, largely obsolete industrially), raster boards (uncoated perforated board, components hand-soldered), tag raster boards (copper-tagged holes, reusable but mechanically fragile), and veroboards (parallel copper strip tracks, quick prototyping but low mechanical stability).</p></div>
+  </details>
+
+  <!-- ================= S2 ================= -->
+  <h2 class="sec" id="s2"><span class="num">4.2.3</span> แผ่นวงจรพิมพ์ (Printed Circuit Board)</h2>
+  <div class="card card-th">
+    <div class="card-title">องค์ประกอบพื้นฐาน</div>
+    <p>PCB ประกอบด้วย 2 ส่วนหลัก: <strong>วัสดุฐาน (Substrate/Base Material)</strong> และ <strong>ลายวงจรตัวนำ (Conductive Foil)</strong> ที่ยึดติดบนฐาน วงจรประกอบด้วยเส้นลายวงจร (Runs), ขั้วต่อขอบ (Edge Connector), ระนาบกราวด์ (Ground Plane), แผ่นระบายความร้อน (Heat Sink) และแผ่นบัดกรี (Pads/Terminals) — ทองแดงบนแผ่นวงจรบางมาก จึงต้องระวังความร้อนขณะซ่อม ไม่ให้ทองแดงหลุดล่อน (Delamination)</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day5/p198_1.png" alt="Circuit board elements"><figcaption>Fig.223 — องค์ประกอบแผ่นวงจร</figcaption></figure>
+    <figure><img src="../images/day5/p199_1.png" alt="Etched conductive foil pattern"><figcaption>Fig.225 — ลายทองแดงที่ผ่านการกัดกรด</figcaption></figure>
+  </div>
+
+  <h3 class="sub">กระบวนการผลิต: Subtractive vs Additive</h3>
+  <div class="card card-th">
+    <p><strong>Subtractive Technique:</strong> เริ่มจากแผ่นที่เคลือบทองแดงเต็มแผ่น พิมพ์ลายวงจร (Photo/Screen/Offset Printing) ด้วยน้ำยาทนกรด แล้ว<strong>กัดกรด (Etch)</strong> เอาทองแดงส่วนที่ไม่ต้องการออก เหลือแต่ลายวงจรที่ต้องการ</p>
+    <p><strong>Additive Technique:</strong> เริ่มจากแผ่นฐานที่<strong>ไม่มี</strong>ทองแดงเลย บำบัดพื้นผิวทางเคมีแล้วพิมพ์ลายด้วยน้ำยาทนกรด จากนั้น<strong>ชุบทองแดง (Plate)</strong> เฉพาะจุดที่ไม่ถูกน้ำยาเคลือบ — ทองแดงจึงเกาะเฉพาะลายวงจรที่ต้องการเท่านั้น</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day5/p200_0.png" alt="Subtractive technique"><figcaption>Fig.228 — Subtractive Technique</figcaption></figure>
+    <figure><img src="../images/day5/p201_0.png" alt="Additive technique"><figcaption>Fig.229 — Additive Technique</figcaption></figure>
+  </div>
+
+  <h3 class="sub">รูเจาะ และรูปแบบแผ่นวงจร</h3>
+  <div class="card card-th">
+    <p><strong>Unsupported Hole:</strong> รูเจาะธรรมดา ไม่มีการเชื่อมต่อไฟฟ้าระหว่างสองด้าน<br>
+    <strong>Plated-Through Hole (Supported):</strong> ผนังรูเคลือบทองแดง เชื่อมวงจรทั้งสองด้านของแผ่นเป็นเส้นทางเดียวกัน (เรียกอีกชื่อว่า Reinforced Hole) — อาจเสริมด้วย Eyelet/Funnelet ทองแดงก็ได้</p>
+    <ul>
+      <li><strong>Single-Sided Board:</strong> มีลายวงจรด้านเดียว</li>
+      <li><strong>Double-Sided Board:</strong> มีลายวงจรสองด้าน เชื่อมกันผ่าน Plated-Through Hole</li>
+      <li><strong>Multi-Layer Board:</strong> ซ้อนชั้นวงจรภายในหลายชั้น (สูงสุดถึง 48 ชั้น) — ต้องระวังเป็นพิเศษตอนซ่อม เพราะชั้นในทำหน้าที่เป็น Heat Sink ดูดความร้อนจนบัดกรีไม่ละลายสนิท อาจเสียหายโดยไม่มีร่องรอยภายนอก</li>
+    </ul>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day5/p201_1.png" alt="Through holes"><figcaption>Fig.230 — Unsupported vs Plated-Through Hole</figcaption></figure>
+    <figure><img src="../images/day5/p202_0.png" alt="Single sided board"><figcaption>Fig.231 — Single-Sided Board</figcaption></figure>
+    <figure><img src="../images/day5/p202_1.png" alt="Double sided board"><figcaption>Fig.232 — Double-Sided Board</figcaption></figure>
+    <figure><img src="../images/day5/p203_0.png" alt="Multi-layer board"><figcaption>Fig.233 — Multi-Layer Board</figcaption></figure>
+  </div>
+
+  <div class="card card-note">
+    <div class="card-title">💡 เพิ่มเติม — Flexible Circuit / การเคลือบผิว (Coating)</div>
+    <p><strong>Flexible Circuit</strong> ใช้ตัวนำทองแดงบนฐานยืดหยุ่น (Mylar/Kapton) นิยมใช้ในงานอากาศยาน เช่น ควบคุมตำแหน่งเสาอากาศ, สายแพร (Flat Cable) เชื่อมชิ้นส่วนที่ต้องเลี้ยวมุมหรือกันการล้าจากแรงสั่นสะเทือน</p>
+    <p><strong>สารเคลือบผิว (Conformal Coating)</strong> ป้องกันไฟฟ้าลัดวงจร ความชื้น แรงกระแทก มีหลายชนิด: Varnish (แข็ง), Acrylic Lacquer (แข็ง ละลายด้วยทินเนอร์แล็กเกอร์), Epoxy (แข็ง ทนสารเคมี), Silicone Varnish (นิ่ม), Polyurethane, RTV Rubber (นิ่ม ทึบแสง), Parylene (บางสม่ำเสมอ ทนทานมาก พ่นด้วยไอระเหยในสุญญากาศ) — ต้องลอกออกบางส่วนก่อนซ่อม แล้วเคลือบใหม่หลังซ่อมเสร็จ</p>
+  </div>
+
+  <details class="eng">
+    <summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>PCBs are made via subtractive (etch away unwanted copper from a fully-coated blank) or additive (plate copper only onto exposed pattern areas of a bare substrate) techniques. Holes may be unsupported (no electrical connection) or plated-through (copper-lined, connecting both sides). Boards are classified single-sided, double-sided, or multi-layer (internal planes acting as heat sinks during repair). Flexible circuits and various conformal coatings (varnish, epoxy, silicone, parylene, etc.) protect assemblies against moisture, shock, and contamination.</p></div>
+  </details>
+
+  <!-- ================= S3 ================= -->
+  <h2 class="sec" id="s3"><span class="num">4.3.1</span> บทนำ Servomechanism / Control Loop</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p><strong>Servo System</strong> ใช้สัญญาณควบคุมกำลังต่ำ เพื่อขับเคลื่อนโหลดขนาดใหญ่ไปยังตำแหน่งที่ต้องการด้วย<strong>ความแม่นยำสูง</strong> — คำสำคัญคือ "เคลื่อนที่" และ "แม่นยำ" พบได้ทั้งแบบ Electro-Mechanical, Electro-Hydraulic, Hydraulic, Pneumatic</p>
+    <p>องค์ประกอบพื้นฐานของ Control Loop:</p>
+    <ul>
+      <li><strong>Controlled System (Process):</strong> ระบบ/กระบวนการที่ต้องการควบคุม</li>
+      <li><strong>Measuring Transducer (Sensor):</strong> ตรวจวัดค่าจริง</li>
+      <li><strong>Controlling System (Controller):</strong> เปรียบเทียบค่าที่วัดได้กับค่าที่ต้องการ</li>
+      <li><strong>Correcting Element (Actuator):</strong> ปรับแก้ระบบตามคำสั่งจาก Controller</li>
+    </ul>
+    <p><strong>ตัวแปร 5 ค่าของระบบควบคุม:</strong> w = Command Variable (ค่าที่ต้องการ), x = Controlled Variable (ค่าจริงที่วัดได้/ป้อนกลับ), x<sub>w</sub> = Deviation/Error (w−x), y = Correcting Variable (สัญญาณแก้ไข), z = Disturbance Variable (สิ่งรบกวนจากภายนอก)</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day5/p207_0.png" alt="Basic elements of closed loop control"><figcaption>Fig.236 — องค์ประกอบพื้นฐาน Closed-Loop</figcaption></figure>
+    <figure><img src="../images/day5/p208_0.png" alt="Closed loop control variables"><figcaption>Fig.237 — ตัวแปรของระบบควบคุม (w, x, xw, y, z)</figcaption></figure>
+  </div>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>A servo system uses a weak control signal to move heavy loads with great accuracy. A basic control loop comprises the controlled process, a measuring transducer (sensor), the controller, and a correcting actuator, described by five variables: command (w), controlled/feedback (x), deviation/error (xw), correcting (y), and disturbance (z).</p></div>
+  </details>
+
+  <!-- ================= S4 ================= -->
+  <h2 class="sec" id="s4"><span class="num">4.3.2</span> Open Loop / Closed Loop / Control Response</h2>
+  <div class="card card-th">
+    <div class="card-title">Open Loop System</div>
+    <p>ไม่มีการป้อนกลับ (Feedback) — แรงดันสั่งงาน (Demand Voltage) แปรผันตามปัจจัยที่ควบคุมไม่ได้หลายอย่าง: โหลดที่เปลี่ยนแปลง, แรงเสียดทานในมอเตอร์/เกียร์, ความผันผวนของแหล่งจ่ายไฟ, Gain ของวงจรขยายที่เปลี่ยนตามอุณหภูมิ — จึงไม่แม่นยำพอสำหรับงานที่ต้องการความละเอียดสูง</p>
+    <div class="card-title" style="margin-top:14px;">Closed Loop System (= Servo System ที่แท้จริง)</div>
+    <p>ต้องทำได้ 5 อย่าง: รับคำสั่ง → ตรวจวัดสภาพปัจจุบัน (Feedback) → เปรียบเทียบหาผลต่าง (Error Signal) → ออกคำสั่งแก้ไข → ปฏิบัติตามคำสั่งแก้ไข ตัวอย่างคลาสสิก: หมุน Synchro Transmitter (CX) ด้วยมือ → Control Transformer (CT) ตรวจจับผลต่างมุมเป็น Error Signal → ขยายสัญญาณ → ขับ Servo Motor หมุนโหลดและหมุน CT ตามไปด้วย จนกระทั่ง Error Signal เป็นศูนย์ (Null) มอเตอร์จึงหยุด</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day5/p209_0.png" alt="Open loop block diagram"><figcaption>Fig.238 — Open Loop System</figcaption></figure>
+    <figure><img src="../images/day5/p211_0.png" alt="Closed loop servo step"><figcaption>Fig.240 — Closed-Loop Servo: ตำแหน่งตรงกัน</figcaption></figure>
+    <figure><img src="../images/day5/p211_2.png" alt="Closed loop servo error"><figcaption>Fig.241 — เกิด Error Signal</figcaption></figure>
+    <figure><img src="../images/day5/p211_2.png" alt="Closed loop servo correcting"><figcaption>Fig.242 — มอเตอร์ขับแก้ไข Error</figcaption></figure>
+  </div>
+
+  <div class="card card-note">
+    <div class="card-title">💡 เพิ่มเติม</div>
+    <p>ศัพท์สำคัญ: <strong>CT = Error Detector</strong> (ตรวจจับผลต่างมุม), <strong>Servo Motor = Error Reducer</strong> (ลดผลต่างให้เป็นศูนย์) ประเภทของ Closed-Loop Servo: <strong>Positional</strong> (ควบคุมตำแหน่ง), <strong>Rate</strong> (ควบคุมอัตราเร็ว/ทิศทาง), <strong>Computing</strong> (คำนวณเอาต์พุตจากอินพุตหลายค่า)</p>
+  </div>
+
+  <h3 class="sub">Control Response / Damping</h3>
+  <div class="card card-th">
+    <p>เซอร์โวที่ไม่มีการหน่วง (Damping) จะ<strong>แกว่งเกินตำแหน่งเป้าหมาย (Overshoot)</strong> แล้วแกว่งกลับไปมาซ้ำๆ (Hunting) — Damping ช่วยลดการแกว่งนี้ให้สงบเร็วขึ้น</p>
+    <ul>
+      <li><strong>Coulomb Friction:</strong> แรงเสียดทานคงที่ ไม่ขึ้นกับความเร็ว — ทำให้เกิด Error ค้าง ไม่นิยมใช้จริง</li>
+      <li><strong>Viscous Friction:</strong> แรงเสียดทานแปรผันตามความเร็ว (เช่น จานทองแดงหมุนในสนามแม่เหล็ก) — ไม่ทิ้ง Error ค้าง แต่สิ้นเปลืองพลังงานเป็นความร้อน</li>
+      <li><strong>Velocity Feedback Damping (Electrical):</strong> ใช้ Tacho Generator สร้างสัญญาณตามความเร็วเพลาเอาต์พุต ป้อนกลับหักล้างสัญญาณควบคุม (Negative Feedback) ช่วยเบรกมอเตอร์ไม่ให้แกว่งเกิน</li>
+      <li><strong>Transient Velocity Feedback Damping:</strong> ใช้ตัวเก็บประจุ (C) ให้ Feedback ทำงานเฉพาะช่วง<strong>เปลี่ยนแปลงความเร็ว</strong> (Transient) เท่านั้น ไม่ลดสัญญาณตอนความเร็วคงที่ — แก้ปัญหาของ Velocity Feedback ธรรมดา</li>
+    </ul>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day5/p214_0.png" alt="Degrees of damping"><figcaption>Fig.246 — ระดับการหน่วง (Damping) ต่างๆ</figcaption></figure>
+    <figure><img src="../images/day5/p216_0.png" alt="Velocity feedback damping"><figcaption>Fig.247 — Velocity Feedback Damping</figcaption></figure>
+  </div>
+
+  <details class="eng">
+    <summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>Open-loop systems lack feedback and drift with load, friction, and supply variation. A true closed-loop servo accepts an order, senses feedback, compares to find an error signal, issues and obeys a correcting order. Damping (coulomb, viscous, or electrical velocity-feedback via a tach generator) reduces overshoot and hunting; transient velocity feedback damping (using a capacitor) applies feedback only during speed changes, avoiding steady-state signal loss.</p></div>
+  </details>
+
+  <div class="card card-note" style="margin-top:30px;">
+    <div class="card-title">📖 หมายเหตุความยาวเนื้อหา</div>
+    <p>Day 5 มีเนื้อหากว้างมาก (14+ หัวข้อย่อย ครอบคลุม 68 หน้า) — หัวข้อที่เหลือ (AC Servo Motor, Synchro Systems ทุกแบบ, Resolver, LVDT, Ratiometer) แสดงต่อด้านล่างในรูปแบบสรุปเข้มข้น (Condensed) เพื่อให้อ่านจบได้ในวันเดียว หากต้องการรายละเอียดเชิงลึกเพิ่มเติมของหัวข้อใด แจ้งได้เพื่อขยายเนื้อหาเฉพาะจุด</p>
+  </div>
+
+  <!-- ================= S5 ================= -->
+  <h2 class="sec" id="s5"><span class="num">4.3.3</span> AC Servo Motor</h2>
+  <div class="card card-th">
+    <p>มอเตอร์เซอร์โวต้องมี<strong>แรงบิดเริ่มหมุนดี กลับทิศทางง่าย และหยุดเร็ว</strong> — มอเตอร์เหนี่ยวนำ 2 เฟสทั่วไปจะหมุนต่อเนื่องได้แม้เหลือเฟสเดียว (คุณสมบัติ "Positive") ซึ่งไม่เหมาะกับงานเซอร์โว จึงออกแบบโรเตอร์ให้มีความต้านทานสูง เกิดคุณสมบัติ "Negative" คือเมื่อสัญญาณควบคุมลดเหลือศูนย์ ความเร็วที่เหลือจะสร้าง<strong>แรงบิดเบรก (Damping)</strong> ให้เองตามธรรมชาติ</p>
+    <p><strong>โครงสร้าง:</strong> สเตเตอร์มีขดลวด 2 เฟส, โรเตอร์แบบ Squirrel Cage ที่ร่องเอียง (Skewed) ลดอาการ Cogging (แรงต้านการหมุนจากร่องเรียงตรงกัน) — ใช้ตัวนำอะลูมิเนียม</p>
+    <p><strong>Tacho Generator:</strong> ต่อพ่วงกับมอเตอร์เพื่อสร้างแรงดัน AC ตามความเร็วเพลา (0.6-3V ต่อ 1000 รอบ/นาที ทั่วไป) ใช้ทำ Velocity Feedback Damping — ขณะโรเตอร์หยุดนิ่ง แรงดันเอาต์พุตต่ำสุด (Coupling น้อย); ขณะหมุน แรงดันขึ้นตามความเร็ว, เฟสขึ้นกับทิศทางหมุน</p>
+    <p><strong>Coarse/Fine System:</strong> เมื่อ Error มาก ใช้สัญญาณ Synchro แบบ "Coarse" (หยาบ) นำทาง เมื่อใกล้ตำแหน่งเป้าหมายแล้วสลับไปใช้สัญญาณ "Fine" (ละเอียด) เพื่อความแม่นยำสูงสุด</p>
+    <p><strong>Rate Servo:</strong> ขับมอเตอร์ให้หมุนด้วยความเร็วแปรผันตามแรงดันขาเข้า — วัดความเร็วจริงด้วย Tacho Generator แล้วลบออกจากแรงดันสั่งงาน</p>
+    <p><strong>Integrating Servo:</strong> ใช้ Rate Servo ที่นับจำนวนรอบสะสม แทนค่าอินทิกรัลของสัญญาณอินพุตตามเวลา — ใช้แก้ Error สะสมเล็กๆ น้อยๆ เช่น ปรับ Trim เครื่องบินอัตโนมัติเมื่อระดับความสูงค่อยๆ เพี้ยนไป</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day5/p218_0.png" alt="2 phase induction motor"><figcaption>Fig.250 — มอเตอร์เหนี่ยวนำ 2 เฟสทั่วไป</figcaption></figure>
+    <figure><img src="../images/day5/p219_0.png" alt="Servo motor construction"><figcaption>Fig.252 — โครงสร้างมอเตอร์เซอร์โว</figcaption></figure>
+    <figure><img src="../images/day5/p220_0.png" alt="Tacho generator assembly"><figcaption>Fig.254 — ชุดมอเตอร์เซอร์โว + Tacho Generator</figcaption></figure>
+    <figure><img src="../images/day5/p222_0.png" alt="Rate servo"><figcaption>Fig.258 — วงจร Rate Servo</figcaption></figure>
+  </div>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>AC servo motors use a high-resistance rotor to give a "negative" torque-speed characteristic, providing natural braking when control voltage drops. Skewed squirrel-cage rotor slots reduce cogging. A tach generator produces an AC voltage proportional to shaft speed for velocity feedback damping. Coarse/fine synchro switching improves final positioning accuracy. Rate servos control speed proportional to input voltage; integrating servos accumulate shaft revolutions to represent the time integral of an input signal.</p></div>
+  </details>
+
+  <!-- ================= S6 ================= -->
+  <h2 class="sec" id="s6"><span class="num">4.3.4–4.3.5</span> Remote Indicating Systems / DC Synchro (Desynn)</h2>
+  <div class="card card-th">
+    <p>เมื่อเครื่องบินใหญ่ขึ้น นักบินมองไม่เห็นพื้นผิวควบคุม/เครื่องยนต์โดยตรงอีกต่อไป จึงต้องมี<strong>ระบบแสดงผลระยะไกล (Remote Indicating System)</strong> ที่ตรวจจับค่าที่แหล่งกำเนิดแล้วส่งสัญญาณไฟฟ้าไปแสดงที่ห้องนักบิน</p>
+    <p><strong>Desynn System</strong> เป็นระบบ DC ยุคแรก (12V หรือ 24V DC) ใช้ตัวต้านทานวงแหวน (Toroidal Resistor) 3 จุดแตะเท่ากัน กับแขนปัด (Wiper) 2 แขนที่ตัวส่ง — ความแม่นยำประมาณ ±2.5% มี 3 รูปแบบ:</p>
+    <ul>
+      <li><strong>Basic/Toroidal Desynn:</strong> ใช้แขนปัดหมุนรอบ วัดตำแหน่งเชิงมุม</li>
+      <li><strong>Micro Desynn:</strong> แปลงการเคลื่อนที่เชิงเส้นขนาดเล็กให้เทียบเท่าการหมุน — ใช้วัดแรงดัน</li>
+      <li><strong>Slab Desynn:</strong> ให้เอาต์พุตรูปคลื่นไซน์ แม่นยำกว่าระบบพื้นฐาน แต่ไม่ interchange กับ Desynn ธรรมดา</li>
+    </ul>
+    <p><strong>ข้อดี:</strong> ไม่ต้องมีการเชื่อมต่อเชิงกลระหว่างจุดวัดกับจุดแสดงผล, วัดของไหล/แรงดันอันตรายจากระยะไกลได้ปลอดภัย<br><strong>ข้อเสีย:</strong> แรงเสียดทานจากแขนปัดสัมผัสตัวต้านทาน ทำให้สึกหรอ/ฝุ่นสะสมเปลี่ยนค่าความต้านทานได้</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day5/p225_0.png" alt="Desynn systems"><figcaption>Fig.262 — ระบบ Desynn ทั้ง 3 แบบ</figcaption></figure>
+    <figure><img src="../images/day5/p229_0.png" alt="Micro desynn transmitter"><figcaption>Fig.266 — Micro Desynn Transmitter</figcaption></figure>
+  </div>
+
+  <div class="card card-note">
+    <div class="card-title">💡 ตารางฟอลต์ Desynn (สรุปย่อ)</div>
+    <p>เข็มชี้ตกไปนอกสเกล = ไฟดับ/ฟิวส์ขาด | เข็มเบี่ยง 180° หมุนถูกทิศ = สลับขั้วไฟผิด | เข็มหมุนกลับทิศ = สลับสาย 2 เส้น | เข็มเบี่ยง 120°/240° หมุนถูกทิศ = สลับสาย 3 เส้น | เข็มขยับเป็นขั้นละ 180° = วงจรขาด/ช็อต</p>
+  </div>
+
+  <details class="eng">
+    <summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>The Desynn system is an early DC (12/24V) remote-indication system using a toroidal resistor and wiper arms, accurate to about ±2.5%, available in basic (rotary), micro (small linear motion, e.g. pressure), and slab (sine-wave output, higher accuracy) variants. No mechanical coupling is needed between source and indicator, though wiper wear and contamination degrade accuracy.</p></div>
+  </details>
+
+  <!-- ================= S7 ================= -->
+  <h2 class="sec" id="s7"><span class="num">4.3.6–4.3.7</span> AC Synchronous Systems / Control Synchros</h2>
+  <div class="card card-th">
+    <div class="card-title">AC Synchro — หลักการ</div>
+    <p>ทำงานตามหลักหม้อแปลง — โรเตอร์ (ขดลวด 1 เฟส) เป็น Primary, สเตเตอร์ (ขดลวด 3 เฟส 120° ห่างกัน) เป็น Secondary แรงดันเหนี่ยวนำใน Secondary ขึ้นกับมุมสัมพัทธ์ระหว่างโรเตอร์กับสเตเตอร์ — แรงดันแต่ละเฟสสเตเตอร์<strong>ไม่เท่ากัน</strong> (ต่างจากไฟ 3 เฟสทั่วไป) เมื่อโรเตอร์ตัวส่ง (Transmitter) กับตัวรับ (Receiver) อยู่มุมเดียวกัน กระแสในสเตเตอร์เป็นศูนย์ = ตำแหน่ง Null เมื่อหมุนตัวส่ง จะเกิดแรงดันไม่สมดุลในสเตเตอร์ ทำให้สนามแม่เหล็กตัวรับหมุนตาม จนกลับสู่ Null อีกครั้ง</p>
+    <p>ข้อดีเหนือ Desynn: เล็กกว่า, แม่นยำกว่า, สึกหรอน้อยกว่า, กินไฟน้อยกว่า, ต่อกันหลายตัวเพื่อบวก/ลบ/คูณมุมได้ (ใช้ใน Air Data Computer)</p>
+  </div>
+
+  <h3 class="sub">Torque Synchro</h3>
+  <div class="card card-th">
+    <p>ใช้ในระบบแสดงเข็มชี้โดยตรง — ไม่มีการขยายแรงบิด (Torque Amplification) จึงมี Error เพิ่มขึ้นตามโหลดที่ขับ (ทั่วไป ~1° ตอนไม่มีโหลด) รหัสเรียกชนิด: <strong>C</strong>=Control, <strong>T</strong>=Torque, <strong>D</strong>=Differential, <strong>R</strong>=Receiver, <strong>T(ตัวที่สอง)</strong>=Transformer, <strong>X</strong>=Transmitter เช่น TX=Torque Transmitter, CT=Control Transformer, TDX=Torque Differential Transmitter</p>
+    <p><strong>Differential Synchro (TDX/TDR):</strong> ใช้บวก/ลบมุม 2 ค่า — TDX รับอินพุตไฟฟ้า 1 ทาง + กลไก 1 ทาง ให้เอาต์พุตไฟฟ้า 1 ทาง; TDR รับอินพุตไฟฟ้า 2 ทาง ให้เอาต์พุตกลไก 1 ทาง (ผลบวกหรือผลต่างของสองมุม ขึ้นกับการต่อสาย)</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day5/p231_0.png" alt="Basic AC synchronous system"><figcaption>Fig.269 — ระบบ AC Synchronous พื้นฐาน</figcaption></figure>
+    <figure><img src="../images/day5/p232_0.png" alt="Torque synchro construction"><figcaption>Fig.271 — โครงสร้าง Torque Synchro</figcaption></figure>
+    <figure><img src="../images/day5/p235_0.png" alt="Differential action"><figcaption>Fig.275 — Differential Action (TDX)</figcaption></figure>
+  </div>
+
+  <h3 class="sub">Control Synchro</h3>
+  <div class="card card-th">
+    <p>ใช้ร่วมกับ Servo Amplifier + Servo Motor แทนที่จะขับเข็มโดยตรง — เป็น "อุปกรณ์แรงดัน" ล้วนๆ ไม่รับโหลดเชิงกล จึงมีขนาดเล็กกว่า Torque Synchro และมีความร้อนสะสมต่ำ ตัวรับ (CT) หมุนจนไม่มีสัญญาณเหนี่ยวนำ (Null) — ที่ตำแหน่ง Null จะมีมุมต่าง 90° ระหว่างโรเตอร์/สเตเตอร์ของตัวส่งกับ CT</p>
+  </div>
+  <figure><img src="../images/day5/p238_0.png" alt="Typical control synchro"><figcaption>Fig.280 — ระบบ Control Synchro ทั่วไป</figcaption></figure>
+
+  <details class="eng">
+    <summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>AC synchros work on the transformer principle between a single-phase rotor and three-phase stator; unbalanced stator voltages drive the receiver rotor to follow the transmitter to a null. Torque synchros directly drive indicator pointers (error increases with load, since there's no torque amplification); a lettered code (C/T, D, R, T, X) designates synchro type. Control synchros instead drive a servo amplifier/motor combination, carrying no mechanical load themselves.</p></div>
+  </details>
+
+  <!-- ================= S8 ================= -->
+  <h2 class="sec" id="s8"><span class="num">4.3.8–4.3.11</span> Resolver / Standardisation / Synchrotel / Linvar</h2>
+  <div class="card card-th">
+    <div class="card-title">Resolver Synchro</div>
+    <p>คอมพิวเตอร์วิเคราะห์ข้อมูลการบิน (Air Data) มักต้องการพิกัด<strong>คาร์ทีเซียน (X, Y)</strong> แทนที่จะเป็นพิกัดเชิงขั้ว (มุม θ) — Resolver แปลงมุม θ เป็นแรงดัน 2 ค่าตามฟังก์ชันตรีโกณมิติ:</p>
+    <div class="formula">X = 0P·sin θ &nbsp;&nbsp;|&nbsp;&nbsp; Y = 0P·cos θ</div>
+    <p>โครงสร้างคล้าย Control Synchro แต่โรเตอร์/สเตเตอร์เป็นขดลวด 2 เฟสตั้งฉากกัน (แทน 3 เฟส 120°) ใช้ไฟเลี้ยง 26V/115V 400Hz</p>
+  </div>
+  <figure><img src="../images/day5/p240_0.png" alt="Resolver trigonometric function"><figcaption>Fig.283 — ฟังก์ชันตรีโกณมิติของ Resolver</figcaption></figure>
+
+  <div class="card card-th">
+    <div class="card-title">Standardisation (มาตรฐานการเรียกชื่อ)</div>
+    <p>ผู้ผลิตต่างรายเคยใช้ชื่อระบบต่างกัน (Aysynn, Telesyn, Selsynn, Autosynn) — จึงมีรหัสมาตรฐาน: <strong>C</strong>=Control, <strong>T</strong>=Torque ตามด้วย <strong>D</strong>=Differential, <strong>R</strong>=Receiver, <strong>T</strong>=Transformer, <strong>X</strong>=Transmitter เช่น CX, CT, CDX, TX, TR, TDX, TDR — เติมตัวอักษร B ถ้าสเตเตอร์หมุนได้</p>
+
+    <div class="card-title" style="margin-top:14px;">Synchrotel</div>
+    <p>ใช้เป็น Synchro Transmitter/Transformer แบบไม่มีแปรงถ่าน/สลิปริง (Brushless) — แรงเฉื่อยต่ำมาก นิยมใช้เป็นเอาต์พุตของ Capsule Transducer โรเตอร์เป็นทรงกระบอกอะลูมิเนียมหมุนในช่องว่างอากาศระหว่างซี่ฟันสเตเตอร์กับแกนกลาง</p>
+
+    <div class="card-title" style="margin-top:14px;">Linvar (Linear Variometer)</div>
+    <p>Resolver รูปแบบพิเศษที่ให้เอาต์พุต AC แปรผันเชิงเส้นตรงกับมุมเพลา ในช่วง ±85° รอบตำแหน่ง Null (ที่ร่องโรเตอร์/สเตเตอร์ตั้งฉากกัน) — มี 2 ตำแหน่งศูนย์</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day5/p243_0.png" alt="Synchrotel principle"><figcaption>Fig.285 — หลักการ Synchrotel</figcaption></figure>
+    <figure><img src="../images/day5/p244_1.png" alt="Linear variometers"><figcaption>Fig.288 — Linear Variometer (Linvar)</figcaption></figure>
+  </div>
+
+  <details class="eng">
+    <summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>Resolvers convert angular position into Cartesian voltages (X=0P·sinθ, Y=0P·cosθ) using perpendicular two-phase windings. Standard synchro type codes use C/T (control/torque) plus D/R/T/X (differential/receiver/transformer/transmitter). Synchrotels are brushless, low-inertia synchro-equivalents used with capsule transducers. Linvars are specialised resolvers giving a linear AC output over ±85° about a null position.</p></div>
+  </details>
+
+  <!-- ================= S9 ================= -->
+  <h2 class="sec" id="s9"><span class="num">4.3.12</span> Proximity Switch System</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>เซนเซอร์เหนี่ยวนำ (Inductive) ที่ทำงานร่วมกับ<strong>เป้าเหล็ก (Steel Target)</strong> — เมื่อเป้าเข้าใกล้ ค่าความเหนี่ยวนำของเซนเซอร์เพิ่มขึ้น ทำให้ Inductive Reactance เพิ่มขึ้น กระแสไหลลดลง (ตามสูตร X<sub>L</sub>=2πfL) ระบบอิเล็กทรอนิกส์แปลงกระแสนี้เป็นแรงดันเอาต์พุต:</p>
+    <div class="formula">เป้าใกล้ (In Proximity) ≈ 0.3V &nbsp;&nbsp;|&nbsp;&nbsp; เป้าไกล (Out of Proximity) ≈ 13V</div>
+    <p>ตีความเป็น Logic 0/1 ได้ — เหนี่ยวนำช่วงเป้าใกล้ประมาณ 5-8 mH ช่วงเป้าไกลต่ำกว่านั้นหลาย mH</p>
+    <p><strong>การใช้งานบนเครื่องบิน:</strong> ตรวจจับสถานะประตู (เปิด/ปิด), ตำแหน่งล้อลงจอด (Up/Down), Thrust Reverser, Slat, Air/Ground Sensing — ระบบล้อลงจอดมักมี<strong>เซนเซอร์ 2 ชุดซ้ำซ้อน (Redundant)</strong> ต่อจุดตรวจ เพื่อความปลอดภัย (ไฟเขียว "Down and Locked" จะติดก็ต่อเมื่อทั้งสองเซนเซอร์ยืนยันตรงกัน)</p>
+    <p>ควบคุมโดยกล่อง <strong>PSEU (Proximity Switch Electronic Unit)</strong> ซึ่งเก็บบันทึกฟอลต์ไว้ในหน่วยความจำเพื่อช่วยช่างซ่อมบำรุงวินิจฉัยปัญหา</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day5/p246_0.png" alt="Proximity switch system"><figcaption>Fig.290 — หลักการ Proximity Switch</figcaption></figure>
+    <figure><img src="../images/day5/p247_0.png" alt="Proximity sensors"><figcaption>Fig.292 — เซนเซอร์ Proximity แบบต่างๆ</figcaption></figure>
+  </div>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>Proximity switches are inductive sensors that change inductance (and thus current) when a steel target approaches, converted to a voltage/logic output (~0.3V near, ~13V far). Used extensively for door, landing gear, thrust reverser, and slat position sensing, typically with redundant dual-sensor systems managed by a Proximity Switch Electronic Unit (PSEU) that logs faults for maintenance.</p></div>
+  </details>
+
+  <!-- ================= S10 ================= -->
+  <h2 class="sec" id="s10"><span class="num">4.3.13</span> LVDT / RVDT</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p><strong>Linear Variable Differential Transformer (LVDT)</strong> แปลงตำแหน่งเชิงกลเป็นสัญญาณไฟฟ้า — ประกอบด้วยขดลวด Primary (N1) และขดลวด Secondary 2 ชุด (N2, N3) ต่ออนุกรมกลับเฟสกัน แกนเหล็กเคลื่อนที่ได้ (Movable Iron Core) อยู่ตรงกลางระหว่าง N2/N3</p>
+    <ul>
+      <li><strong>แกนอยู่กึ่งกลางพอดี:</strong> N2 กับ N3 เหนี่ยวนำแรงดันเท่ากันแต่ตรงข้ามเฟส หักล้างกันหมด → U<sub>2</sub>=0V</li>
+      <li><strong>แกนเลื่อนไปทาง N2:</strong> เกิดคัปปลิ้งกับ N2 มากกว่า → เอาต์พุตมีเฟส<strong>ตรงกับ</strong>อินพุต</li>
+      <li><strong>แกนเลื่อนไปทาง N3:</strong> เอาต์พุตมีเฟส<strong>ตรงข้าม (180°)</strong> กับอินพุต</li>
+    </ul>
+    <p>ทั้งขนาดและเฟสของแรงดันเอาต์พุตจึงบอกทั้งขนาดและทิศทางของการกระจัด — ใช้วัดตำแหน่งแฟลป/หางเสือระยะไกลได้</p>
+    <p><strong>RVDT (Rotary Variable Differential Transformer):</strong> หลักการเดียวกันทุกประการ แต่แกนเหล็กหมุนรอบแกนแทนที่จะเลื่อนเป็นเส้นตรง — ใช้วัดมุมแทนระยะทาง</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day5/p249_0.png" alt="LVDT center position"><figcaption>Fig.296-297 — LVDT ตำแหน่งกึ่งกลาง (U2=0)</figcaption></figure>
+    <figure><img src="../images/day5/p250_0.png" alt="LVDT in phase position"><figcaption>Fig.298-299 — LVDT เฟสตรง/เฟสกลับ</figcaption></figure>
+    <figure><img src="../images/day5/p250_2.png" alt="RVDT"><figcaption>Fig.300 — RVDT (แบบหมุน)</figcaption></figure>
+  </div>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>An LVDT has one primary and two series-opposed secondary windings; a movable core determines coupling. At center, the two secondary voltages cancel (U2=0). Moving toward one secondary produces an in-phase output; moving toward the other produces a 180°-out-of-phase output — encoding both magnitude and direction of displacement. The RVDT operates identically but senses rotary rather than linear displacement.</p></div>
+  </details>
+
+  <!-- ================= S11 ================= -->
+  <h2 class="sec" id="s11"><span class="num">4.3.14</span> DC/AC Ratiometers + Pure R/L/C + Inductor Pressure Systems</h2>
+  <div class="card card-th">
+    <div class="card-title">DC Ratiometer</div>
+    <p>ระบบแสดงผลระยะไกลอีกแบบ วัดจาก<strong>อัตราส่วนกระแสของขดลวด 2 ชุด</strong> (Coil A = Deflection Coil ต่อกับตัวต้านทานปรับตามอุณหภูมิ/Temperature Bulb, Coil B = Control Coil ต่อกับตัวต้านทานคงที่) — ข้อดีสำคัญคือ<strong>ไม่ไวต่อความผันผวนของแรงดันไฟเลี้ยง</strong> เพราะแรงดันเปลี่ยนมีผลเท่ากันทั้งสองขด อัตราส่วนกระแสจึงไม่เปลี่ยน ใช้วัดอุณหภูมิน้ำมันเครื่อง/เชื้อเพลิง/อากาศภายนอก</p>
+    <p><strong>AC Ratiometer</strong> หลักการเดียวกันแต่ใช้ไฟ 26V AC 400Hz — ใช้คำว่า Impedance แทน Resistance (มีทั้ง Inductance/Capacitance เข้ามาเกี่ยวข้อง) นิยมใช้คู่กับ <strong>Inductor Pressure Transmitter</strong> วัดความดันน้ำมันเครื่อง</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day5/p251_0.png" alt="DC AC ratiometer"><figcaption>Fig.301 — วงจร Ratiometer</figcaption></figure>
+    <figure><img src="../images/day5/p258_0.png" alt="Inductor pressure gauge circuit"><figcaption>Fig.309 — วงจร Inductor Pressure Gauge</figcaption></figure>
+  </div>
+
+  <h3 class="sub">Pure R / Pure L / Pure C (ทบทวน AC พื้นฐาน)</h3>
+  <div class="card card-th">
+    <ul>
+      <li><strong>Pure Resistance:</strong> กระแสกับแรงดันเฟส<strong>ตรงกัน</strong> ตามกฎโอห์มทุกขณะ</li>
+      <li><strong>Pure Inductance:</strong> กระแส<strong>ล้าหลัง (Lag)</strong> แรงดัน 90° ความต้านทานเรียกว่า Reactance (X<sub>L</sub>) แปรผันตามความถี่</li>
+      <li><strong>Pure Capacitance:</strong> กระแส<strong>นำหน้า (Lead)</strong> แรงดัน 90° (ตรงข้ามกับ Inductance) เรียก Capacitive Reactance (X<sub>C</sub>)</li>
+    </ul>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day5/p256_0.png" alt="Pure resistance"><figcaption>Fig.306 — Pure Resistance (เฟสตรงกัน)</figcaption></figure>
+    <figure><img src="../images/day5/p256_1.png" alt="Pure inductance"><figcaption>Fig.307 — Pure Inductance (I ล้าหลัง 90°)</figcaption></figure>
+  </div>
+
+  <div class="card card-note">
+    <div class="card-title">💡 เพิ่มเติม — การชดเชยผลกระทบใน AC Ratiometer</div>
+    <p>วงจร Inductor Pressure Gauge ต้องชดเชย 3 ปัจจัย: (1) แรงดันไฟเลี้ยงเปลี่ยน — ไม่กระทบเพราะเป็น Ratiometer กระทบทั้งสองขดเท่ากัน (2) ความถี่เปลี่ยน — ชดเชยด้วย Capacitor พิเศษที่ตอบสนองผกผันกับขดลวด (3) อุณหภูมิเปลี่ยน — ผลของ Impedance กับผลของ Sensitive Resistor หักล้างกันเอง</p>
+  </div>
+
+  <p style="margin-top:16px;"><strong>Inductor Pressure Transmitter:</strong> ใช้ตัวเบลโลว์ (Bellows) ยืดหดตามความดันของไหล ขยับแกนที่มีอาร์เมเจอร์ 2 ตัววางตั้งฉากกัน 90° เข้า/ออกจากขดลวดสเตเตอร์คู่หนึ่ง — ยิ่งความดันสูง อาร์เมเจอร์ยิ่งเลื่อนเข้าลึกในขดหนึ่ง (เพิ่ม Impedance) และเลื่อนออกจากอีกขด (ลด Impedance) อัตราส่วนกระแสที่เปลี่ยนไปคือค่าความดันที่วัดได้ — ปรับเทียบ (Calibrate) ด้วย Spring Adjuster เท่านั้น ห้ามปรับในสนาม (In-Situ)</p>
+
+  <figure><img src="../images/day5/p259_0.png" alt="Inductor pressure transmitter"><figcaption>Fig.310 — Inductor Pressure Transmitter</figcaption></figure>
+
+  <details class="eng">
+    <summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>Ratiometers (DC or AC) measure the current ratio between two opposing coils, making them insensitive to supply voltage variation. DC ratiometers measure temperature via a variable resistance bulb; AC ratiometers (26V/400Hz) pair with inductor pressure transmitters, compensating for frequency and temperature effects via balancing capacitors and opposing impedance/resistance changes. In pure AC circuits, current is in phase with voltage for resistance, lags by 90° for inductance, and leads by 90° for capacitance.</p></div>
+  </details>
+
+  <div class="card card-note" style="margin-top:40px;">
+    <div class="card-title">✓ จบ Day 5 — ครบทั้ง 5 วัน!</div>
+    <p>ยินดีด้วยครับ อ่านครบทั้งเนื้อหา Module 4 (4.1–4.3) แล้ว ก่อนเข้าห้องสอบจริง แนะนำให้ทำ <a href="../exam/mocktest.html">Mock Test</a> ซ้ำหลายรอบจนคะแนนเกิน 90% อย่างสม่ำเสมอ และย้อนอ่านหัวข้อที่ยังไม่มั่นใจอีกครั้ง</p>
+  </div>
+
+  <div class="daypath">
+    <a class="done" href="day1.html">DAY 1<small>✓ เสร็จแล้ว</small></a>
+    <a class="done" href="day2.html">DAY 2<small>✓ เสร็จแล้ว</small></a>
+    <a class="done" href="day3.html">DAY 3<small>✓ เสร็จแล้ว</small></a>
+    <a class="done" href="day4.html">DAY 4<small>✓ เสร็จแล้ว</small></a>
+    <a class="done" href="day5.html">DAY 5<small>✓ เสร็จแล้ว</small></a>
+  </div>
+
+  <footer>MODULE 4 STUDY HUB · DAY 5/5 · SOURCE: AERO-BILDUNGS GMBH (ARR. APR 2021)</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mock Test | Module 4 — Electronic Fundamentals</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="dot"></span>MOD.4 <small>MOCK TEST</small></div>
+    <div class="nav-links">
+      <a href="../index.html">HOME</a>
+      <a href="mocktest.html" class="active">MOCK TEST</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="page-head">
+    <div class="eyebrow">RANDOMIZED PRACTICE EXAM</div>
+    <h1>Mock <span class="th">Test</span></h1>
+    <p class="subtitle">Questions and answer order are shuffled every time you start — 122 questions covering the full module (Days 1–5: Semiconductors/Diodes, Transistors/Amplifiers, Oscillators/FET/MOSFET, Op-Amps, PCB/Servomechanisms).</p>
+  </div>
+
+  <div id="setup-screen" class="card card-note">
+    <div class="card-title">⚙ SETUP</div>
+    <p style="margin-bottom:14px;">Number of questions:</p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+      <button class="btn ghost" data-n="10">10 Questions</button>
+      <button class="btn ghost" data-n="25">25 Questions</button>
+      <button class="btn ghost" data-n="50">50 Questions</button>
+      <button class="btn ghost" data-n="122">All (122 Questions)</button>
+    </div>
+    <p style="color:var(--text-faint); font-size:12.5px;">Pass mark: 75% · The correct answer and explanation with page reference appear immediately after each question.</p>
+  </div>
+
+  <div id="exam-area" style="display:none;">
+    <div id="exam-score">
+      <span>Answered <span id="answered-count">0</span>/<span id="total-count">0</span></span>
+      <span class="score">Score: <span id="score-val">0</span>/<span id="total-count2">0</span></span>
+    </div>
+    <div id="questions-container"></div>
+    <div style="text-align:center; margin:30px 0;">
+      <button class="btn" id="restart-btn">🔄 New Random Set</button>
+    </div>
+  </div>
+
+  <div id="result-banner" class="card" style="display:none; text-align:center; margin-top:20px;"></div>
+
+  <footer>MODULE 4 STUDY HUB · MOCK TEST ENGINE · QUESTIONS WRITTEN FROM SOURCE CONTENT · NOT OFFICIAL EASA EXAM QUESTIONS</footer>
+</div>
+
+<script>
+let QUESTION_BANK = [];
+let currentSet = [];
+let score = 0;
+let answeredCount = 0;
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+async function loadBank(){
+  const res = await fetch('../data/questions.json');
+  QUESTION_BANK = await res.json();
+}
+
+function buildExam(n){
+  const picked = shuffle(QUESTION_BANK).slice(0, n);
+  currentSet = picked.map(q => {
+    const optIdx = q.options.map((opt,i)=>({opt,i}));
+    const shuffledOpts = shuffle(optIdx);
+    const newAnswerIndex = shuffledOpts.findIndex(o => o.i === q.answer);
+    return {
+      ...q,
+      options: shuffledOpts.map(o=>o.opt),
+      answer: newAnswerIndex
+    };
+  });
+  score = 0; answeredCount = 0;
+  renderExam();
+}
+
+function renderExam(){
+  document.getElementById('setup-screen').style.display='none';
+  document.getElementById('exam-area').style.display='block';
+  document.getElementById('result-banner').style.display='none';
+  document.getElementById('total-count').textContent = currentSet.length;
+  document.getElementById('total-count2').textContent = currentSet.length;
+  document.getElementById('answered-count').textContent = 0;
+  document.getElementById('score-val').textContent = 0;
+
+  const container = document.getElementById('questions-container');
+  container.innerHTML = '';
+  currentSet.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.innerHTML = `
+      <div class="q-num">Question ${qi+1} · Topic ${q.topic} · Page ${q.page}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="opts" id="opts-${qi}"></div>
+      <div class="explain" id="explain-${qi}"></div>
+    `;
+    const optsDiv = card.querySelector(`#opts-${qi}`);
+    q.options.forEach((opt, oi) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt';
+      btn.textContent = opt;
+      btn.onclick = () => selectAnswer(qi, oi);
+      optsDiv.appendChild(btn);
+    });
+    container.appendChild(card);
+  });
+}
+
+function selectAnswer(qi, oi){
+  const q = currentSet[qi];
+  const optsDiv = document.getElementById(`opts-${qi}`);
+  if(optsDiv.dataset.answered) return; // already answered
+  optsDiv.dataset.answered = "1";
+  answeredCount++;
+
+  const buttons = optsDiv.querySelectorAll('.opt');
+  buttons.forEach((b, i) => {
+    b.classList.add('disabled');
+    if(i === q.answer) b.classList.add('correct');
+    else if(i === oi) b.classList.add('wrong');
+  });
+
+  if(oi === q.answer) score++;
+
+  const exDiv = document.getElementById(`explain-${qi}`);
+  exDiv.textContent = 'ℹ️ ' + q.explain;
+  exDiv.classList.add('show');
+
+  document.getElementById('answered-count').textContent = answeredCount;
+  document.getElementById('score-val').textContent = score;
+
+  if(answeredCount === currentSet.length){
+    showResult();
+  }
+}
+
+function showResult(){
+  const pct = Math.round((score/currentSet.length)*100);
+  const pass = pct >= 75;
+  const banner = document.getElementById('result-banner');
+  banner.style.display = 'block';
+  banner.style.borderLeft = `4px solid ${pass ? 'var(--green)' : 'var(--red)'}`;
+  banner.innerHTML = `
+    <div style="font-family:var(--font-head); font-size:24px; color:${pass?'var(--green)':'var(--red)'}; margin-bottom:6px;">
+      ${pass ? '✓ PASS' : '✗ NOT YET PASSING'} — ${score}/${currentSet.length} (${pct}%)
+    </div>
+    <p style="color:var(--text-dim);">Pass mark: 75% · ${pass ? 'Well done — try a larger set, or review the topics you were less sure about.' : 'Review the Day 1 topics you missed, then try a new random set.'}</p>
+  `;
+  banner.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+document.querySelectorAll('#setup-screen button').forEach(btn=>{
+  btn.addEventListener('click', async ()=>{
+    if(QUESTION_BANK.length===0) await loadBank();
+    const n = parseInt(btn.dataset.n);
+    buildExam(Math.min(n, QUESTION_BANK.length));
+  });
+});
+
+document.getElementById('restart-btn').addEventListener('click', ()=>{
+  document.getElementById('exam-area').style.display='none';
+  document.getElementById('result-banner').style.display='none';
+  document.getElementById('setup-screen').style.display='block';
+});
+</script>
+
+</body>
+</html>

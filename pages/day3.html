@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 3 — Oscillator และ FET/MOSFET | Module 4</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="dot"></span>MOD.4 <small>DAY 3 / 5</small></div>
+    <div class="nav-links">
+      <a href="../index.html">HOME</a>
+      <a href="../exam/mocktest.html">MOCK TEST</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="page-head">
+    <div class="eyebrow">4.1.3.13 – 4.1.3.16 · หน้า 102–134</div>
+    <h1>Oscillator <span class="th">และ FET/MOSFET</span></h1>
+    <p class="subtitle">Oscillators (RC/Colpitts/Crystal), Multivibrators (Monostable/Bistable/Astable + 555 Timer), Field Effect Transistor (JFET), MOSFET</p>
+  </div>
+
+  <div class="daypath">
+    <a class="done" href="day1.html">DAY 1<small>สารกึ่งตัวนำ/ไดโอด</small></a>
+    <a class="done" href="day2.html">DAY 2<small>ทรานซิสเตอร์</small></a>
+    <a class="active" href="day3.html">DAY 3<small>Oscillator/FET</small></a>
+    <a href="day4.html">DAY 4<small>Op-Amp</small></a>
+    <a href="day5.html">DAY 5<small>PCB/Servo</small></a>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">// สารบัญวันนี้ (4 หัวข้อหลัก)</div>
+    <ol>
+      <li><a href="#s1">4.1.3.13 Oscillators (RC / Colpitts / Crystal)</a></li>
+      <li><a href="#s2">4.1.3.14 Multivibrators (Mono/Bi/Astable + 555 Timer)</a></li>
+      <li><a href="#s3">4.1.3.15 Field Effect Transistor (JFET)</a></li>
+      <li><a href="#s4">4.1.3.16 MOSFET (D-MOSFET / E-MOSFET)</a></li>
+    </ol>
+  </div>
+
+  <!-- ================= S1 ================= -->
+  <h2 class="sec" id="s1"><span class="num">4.1.3.13</span> Oscillators</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p><strong>Oscillator</strong> คือวงจรที่ผลิตสัญญาณเอาต์พุตที่เปลี่ยนแปลงตามเวลาได้เอง<strong>โดยไม่ต้องมีสัญญาณอินพุตภายนอก</strong> — ใช้เพียงไฟเลี้ยง DC คงที่ วงจรพื้นฐานประกอบด้วยวงจรขยาย (Amplifier) + วงจร Positive Feedback ที่ให้เฟส 0° แปลงพลังงาน DC เป็น AC</p>
+    <p><strong>เงื่อนไขการแกว่งกวัด (Oscillation) ที่ต่อเนื่อง:</strong></p>
+    <ul>
+      <li>Phase-shift รอบวงลูป Feedback ต้องเป็น <strong>0°</strong></li>
+      <li>Loop Gain (A<sub>cl</sub>) ต้อง<strong>เท่ากับ 1 พอดี (Unity)</strong></li>
+    </ul>
+    <div class="formula">A<sub>cl</sub> = A<sub>v</sub> × B &nbsp;&nbsp;(A<sub>v</sub>=เกนวงจรขยาย, B=อัตราลดทอนของ Feedback)</div>
+    <p>ถ้า Loop Gain &gt; 1 สัญญาณจะเข้าสู่ Saturation ทั้งสองด้าน เกิดสัญญาณเพี้ยน; ถ้า &lt; 1 สัญญาณจะค่อยๆ หายไป <strong>ตอนเริ่มสตาร์ท (Start-up)</strong> ต้องการ Loop Gain &gt;1 ชั่วคราวเพื่อให้สัญญาณ "โต" ขึ้นมาก่อน จากสัญญาณรบกวนความร้อน (Thermal Noise) หรือ transient ตอนเปิดไฟ แล้วค่อยลดกลับมาที่ 1 พอดีเพื่อรักษาระดับ</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day3/fig103-basic-oscillator.png" alt="Basic oscillator"><figcaption>Fig.103 — วงจร Oscillator พื้นฐาน</figcaption></figure>
+    <figure><img src="../images/day3/fig105-conditions-oscillation.png" alt="Conditions for oscillation"><figcaption>Fig.105 — เงื่อนไขการแกว่งกวัด</figcaption></figure>
+    <figure><img src="../images/day3/fig106-startup-oscillation.png" alt="Start-up oscillation"><figcaption>Fig.106 — ช่วง Start-up (Gain&gt;1 ชั่วคราว)</figcaption></figure>
+  </div>
+
+  <h3 class="sub">RC Oscillator</h3>
+  <div class="card card-th">
+    <p>ใช้เครือข่าย R-C สามชุดสร้าง Phase Lag รวม 180° บวกกับ Common-Emitter Amplifier ที่กลับเฟส 180° อยู่แล้ว → รวมเป็น <strong>360° (=0° ในทางปฏิบัติ)</strong> ให้สัญญาณไซน์ที่เอาต์พุต Gain ของวงจรขยายต้องพอดีหักล้าง Attenuation ของเครือข่าย RC</p>
+  </div>
+  <figure><img src="../images/day3/fig107-rc-oscillator.png" alt="RC oscillator"><figcaption>Fig.107 — วงจร RC Oscillator</figcaption></figure>
+
+  <h3 class="sub">Colpitts Oscillator</h3>
+  <div class="card card-th">
+    <p>ใช้เครือข่าย <strong>LC (ตัวเหนี่ยวนำ + ตัวเก็บประจุ)</strong> สร้างเฟสชิฟต์แทน RC — ตัวเก็บประจุ C3, C4 ต่ออนุกรมกันทำหน้าที่กรองความถี่ ให้ผ่านเฉพาะความถี่ที่ต้องการ</p>
+    <div class="formula">C<sub>T</sub> = (C3 × C4)/(C3 + C4) &nbsp;&nbsp;|&nbsp;&nbsp; F<sub>OSC</sub> ≈ 1/(2π√(L×C<sub>T</sub>))</div>
+    <p>รูปแบบอื่นที่คล้ายกัน: <strong>Hartley Oscillator</strong> และ <strong>Clapp Oscillator</strong> (ใช้ตัวเหนี่ยวนำ/ตัวเก็บประจุจัดเรียงต่างกัน) วงจร Oscillator เหล่านี้สร้างด้วย Op-Amp ก็ได้เช่นกัน</p>
+  </div>
+  <figure><img src="../images/day3/fig109-colpitts-oscillator.png" alt="Colpitts oscillator"><figcaption>Fig.109 — วงจร Colpitts Oscillator</figcaption></figure>
+
+  <h3 class="sub">Crystal Oscillator</h3>
+  <div class="card card-th">
+    <p>ใช้ผลึกควอตซ์ (Quartz Crystal) เป็นวงจรถังเรโซแนนซ์ (Tank) — ให้ความเสถียรของความถี่สูงกว่า Oscillator แบบอื่นมาก อาศัย <strong>ปรากฏการณ์ Piezo-electric</strong>: เมื่อมีแรงกลสั่นสะเทือนที่ผลึก จะเกิดแรงดันไฟฟ้าตามความถี่การสั่น และในทางกลับกัน เมื่อป้อนไฟ AC ผลึกจะสั่นตามความถี่สัญญาณ</p>
+    <p>ตัวเก็บประจุปรับจูน C<sub>C</sub> ใช้ "ดึง" ความถี่เรโซแนนซ์ของผลึกให้ขยับขึ้น/ลงเล็กน้อยเพื่อ Fine-Tune</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day3/fig110-crystal-oscillator-symbol.png" alt="Crystal oscillator symbol"><figcaption>Fig.110 — สัญลักษณ์ Crystal Oscillator</figcaption></figure>
+    <figure><img src="../images/day3/fig111-series-resonant-crystal.png" alt="Series resonant crystal oscillator"><figcaption>Fig.111 — วงจร Series Resonant Crystal</figcaption></figure>
+  </div>
+
+  <details class="eng">
+    <summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>An oscillator combines an amplifier with a positive-feedback network to sustain a repetitive output with no external input, requiring 0° loop phase-shift and unity loop gain. RC oscillators use resistor-capacitor lag networks; Colpitts oscillators use an LC tank formed by two series capacitors and an inductor; crystal oscillators use the piezoelectric effect in quartz for superior frequency stability, fine-tuned via a small tuning capacitor.</p></div>
+  </details>
+
+  <div class="card card-note">
+    <div class="card-title">💡 เพิ่มเติม</div>
+    <p>สูตร F<sub>OSC</sub> ≈ 1/(2π√LC) เป็นสูตรความถี่เรโซแนนซ์พื้นฐานที่ใช้ซ้ำในหลายวงจร (Colpitts, Hartley, Class C Tank Circuit) ควรจำให้แม่น เพราะข้อสอบชอบให้คำนวณความถี่จากค่า L, C ที่กำหนด</p>
+  </div>
+
+  <!-- ================= S2 ================= -->
+  <h2 class="sec" id="s2"><span class="num">4.1.3.14</span> Multivibrators</h2>
+  <div class="card card-th">
+    <p>Multivibrator คือวงจรดิจิทัลที่ใช้ Feedback สร้างสถานะเสถียร (Stable State) ได้ 0, 1, หรือ 2 สถานะ แบ่งเป็น 3 ชนิด:</p>
+    <ul>
+      <li><strong>Monostable (One-Shot)</strong> — เสถียร 1 สถานะ</li>
+      <li><strong>Bistable (Flip-Flop)</strong> — เสถียร 2 สถานะ</li>
+      <li><strong>Astable</strong> — ไม่มีสถานะเสถียรเลย (แกว่งตลอดเวลา)</li>
+    </ul>
+  </div>
+
+  <h3 class="sub">Monostable Multivibrator (One-Shot)</h3>
+  <div class="card card-th">
+    <p>อยู่ในสถานะเสถียรตามค่าเริ่มต้น เมื่อมี<strong>สัญญาณกระตุ้น (Trigger)</strong> จะเปลี่ยนไปสถานะไม่เสถียรชั่วคราว แล้วกลับสู่สถานะเดิมเองหลังเวลาที่กำหนด (Time-out) — ความกว้างพัลส์เอาต์พุตถูกกำหนดโดยค่าคงที่เวลา RC</p>
+    <div class="formula">t = 0.693 × C1 × R1 &nbsp;&nbsp;(ระยะเวลาสถานะไม่เสถียร)</div>
+    <p>มี 2 แบบ: <strong>Non-Retriggerable</strong> (ไม่ตอบสนอง Trigger ซ้ำจนกว่าจะ Time-out) และ <strong>Re-Triggerable</strong> (Trigger ซ้ำได้ก่อน Time-out เพื่อขยายความกว้างพัลส์)</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day3/fig112-monostable-transistors.png" alt="Monostable from transistors"><figcaption>Fig.112 — Monostable จากทรานซิสเตอร์</figcaption></figure>
+    <figure><img src="../images/day3/fig113-monostable-waveforms.png" alt="Monostable waveforms"><figcaption>Fig.113 — รูปคลื่น Monostable</figcaption></figure>
+    <figure><img src="../images/day3/fig116-non-retriggerable.png" alt="Non-retriggerable"><figcaption>Fig.116 — Non-Retriggerable</figcaption></figure>
+    <figure><img src="../images/day3/fig117-retriggerable.png" alt="Retriggerable"><figcaption>Fig.117 — Re-Triggerable (ขยายพัลส์)</figcaption></figure>
+  </div>
+
+  <div class="card card-note">
+    <div class="card-title">💡 เพิ่มเติม — Schmitt Trigger</div>
+    <p>ใช้คุณสมบัติ <strong>Hysteresis</strong> ป้องกันการสวิตช์เพี้ยน (Erratic Switching) เมื่อสัญญาณกระตุ้น "แกว่ง" อยู่ใกล้ระดับสวิตช์พอดี — สัญลักษณ์วงจรรูปตัว S เล็กๆ ในกล่องลอจิกบอกว่าใช้ Schmitt Action</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day3/fig118-erratic-switching.png" alt="Erratic switching"><figcaption>Fig.118 — การสวิตช์เพี้ยนแบบไม่มี Hysteresis</figcaption></figure>
+    <figure><img src="../images/day3/fig119-schmitt-symbol.png" alt="Schmitt trigger symbol"><figcaption>Fig.119 — สัญลักษณ์ Schmitt Trigger</figcaption></figure>
+  </div>
+
+  <h3 class="sub">555 Timer (Monostable Mode)</h3>
+  <div class="card card-th">
+    <p>IC 555 Timer ใช้ Comparator คู่กับ Voltage Divider (3 × 5kΩ) ให้ระดับ Trigger ที่ 1/3 V<sub>CC</sub> และ Threshold ที่ 2/3 V<sub>CC</sub> เมื่อขา Trigger (2) ตกลงต่ำกว่า 1/3V<sub>CC</sub> จะ "Set" SR Latch ทำให้เอาต์พุต (ขา 3) เป็น High และทรานซิสเตอร์ Discharge ดับ ปล่อยให้ C1 ชาร์จผ่าน R1 จนถึง 2/3V<sub>CC</sub> จึง "Reset" กลับสู่ Low</p>
+    <div class="formula">t<sub>w</sub> = 1.1 × R1 × C1 &nbsp;&nbsp;(ความกว้างพัลส์ของ 555 Monostable)</div>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day3/fig121-555-timer-ic.png" alt="555 timer IC"><figcaption>Fig.121 — โครงสร้างภายใน 555 Timer</figcaption></figure>
+    <figure><img src="../images/day3/fig122-555-functional-circuit.png" alt="555 functional circuit"><figcaption>Fig.122 — วงจรฟังก์ชันของ 555</figcaption></figure>
+    <figure><img src="../images/day3/fig123-555-monostable-operation.png" alt="555 monostable operation"><figcaption>Fig.123 — 555 ต่อเป็น Monostable</figcaption></figure>
+  </div>
+
+  <h3 class="sub">Bistable Multivibrator (Flip-Flop)</h3>
+  <div class="card card-th">
+    <p>มี 2 สถานะเสถียร — เปลี่ยนสถานะเมื่อมี Trigger เท่านั้น (ไม่กลับเองเหมือน Monostable) ตัวอย่างวงจรพื้นฐานคือ <strong>SR Latch</strong> ที่สร้างจาก NOR Gate 2 ตัวไขว้กัน (Cross-coupled) หรือทรานซิสเตอร์ 2 ตัวที่ Feedback ไขว้ Collector-Base กัน — ใช้เป็นหน่วยความจำ 1 บิตพื้นฐาน</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day3/fig127-bistable-transistors.png" alt="Bistable from transistors"><figcaption>Fig.127 — Bistable จากทรานซิสเตอร์</figcaption></figure>
+    <figure><img src="../images/day3/fig128-sr-latch.png" alt="SR latch"><figcaption>Fig.128 — SR Latch (NOR Gate ไขว้)</figcaption></figure>
+  </div>
+
+  <h3 class="sub">Astable Multivibrator</h3>
+  <div class="card card-th">
+    <p>ไม่มีสถานะเสถียรเลย — แกว่งกวัดระหว่างสองสถานะกึ่งเสถียรตลอดเวลาด้วยตัวเอง (ไม่ต้องมี Trigger ภายนอก) ใช้ทรานซิสเตอร์ 2 ตัวเป็นวงจรกลับสัญญาณ (Inverter) คู่ที่ Coupled กันด้วยตัวเก็บประจุ C1, C2 สลับกันชาร์จ/คายประจุผ่าน R1, R2 กำหนดเวลาแต่ละสถานะ</p>
+    <div class="formula">t1 = 0.693×C1×R1 &nbsp;|&nbsp; t2 = 0.693×C2×R2 &nbsp;|&nbsp; f = 1/(t1+t2)</div>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day3/fig129-astable-transistors.png" alt="Astable from transistors"><figcaption>Fig.129 — Astable จากทรานซิสเตอร์</figcaption></figure>
+    <figure><img src="../images/day3/fig130-astable-waveform.png" alt="Astable waveform"><figcaption>Fig.130 — รูปคลื่น Astable</figcaption></figure>
+  </div>
+
+  <details class="eng">
+    <summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>Multivibrators use feedback to create zero, one, or two stable states. A monostable ("one-shot") outputs a single pulse of width t=0.693RC in response to a trigger; the 555 timer in monostable mode uses tw=1.1R1C1. A bistable (flip-flop/SR latch) holds either of two states until triggered. An astable circuit has no stable state, free-running between two semi-stable states at frequency f=1/(t1+t2).</p></div>
+  </details>
+
+  <!-- ================= S3 ================= -->
+  <h2 class="sec" id="s3"><span class="num">4.1.3.15</span> Field Effect Transistor (JFET)</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>FET เป็นทรานซิสเตอร์ที่ควบคุมกระแสด้วย<strong>สนามไฟฟ้า</strong> ต่างจาก BJT ที่เป็นอุปกรณ์ควบคุมด้วยกระแส (Current-Controlled) — <strong>FET เป็นอุปกรณ์ควบคุมด้วยแรงดัน (Voltage-Controlled)</strong> ที่ขา Gate และมี <strong>Input Resistance สูงกว่า BJT มาก</strong></p>
+    <p>ขาของ JFET เรียกว่า <strong>Gate (G), Drain (D), Source (S)</strong> — เทียบเท่า Base/Collector/Emitter ของ BJT ตามลำดับ (แนวคิด) JFET มี 2 ชนิด: <strong>n-channel</strong> และ <strong>p-channel</strong> รอยต่อ Gate-Channel ต้องเป็น <strong>Reverse Bias เสมอ</strong></p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day3/fig131-jfet-structure.png" alt="JFET structure"><figcaption>Fig.131 — โครงสร้าง JFET</figcaption></figure>
+    <figure><img src="../images/day3/fig132-jfet-biased-conduction.png" alt="JFET biased for conduction"><figcaption>Fig.132 — JFET ไบอัสให้นำกระแส</figcaption></figure>
+    <figure><img src="../images/day3/fig134-jfet-symbols.png" alt="JFET symbols"><figcaption>Fig.134 — สัญลักษณ์ n-channel / p-channel</figcaption></figure>
+  </div>
+
+  <h3 class="sub">คุณสมบัติ (Characteristics)</h3>
+  <div class="card card-th">
+    <p>เมื่อ V<sub>GS</sub>=0V (ลัดวงจร Gate-Source) และค่อยๆ เพิ่ม V<sub>DS</sub>: ช่วงแรก I<sub>D</sub> เพิ่มตามสัดส่วน (<strong>Ohmic Region</strong>, ทำตามกฎโอห์ม) จนถึงจุด <strong>Pinch-off Voltage (V<sub>P</sub>)</strong> ที่ I<sub>D</sub> เริ่มคงที่ (<strong>Constant Current Region</strong>) ค่าคงที่นี้เรียก <strong>I<sub>DSS</sub></strong> (ค่ากระแส Drain สูงสุดที่เป็นไปได้ เมื่อ V<sub>GS</sub>=0V) ถ้า V<sub>DS</sub> สูงเกินไปจะเกิด <strong>Breakdown</strong> ทำลายอุปกรณ์ — JFET ต้องทำงานเฉพาะช่วง Constant Current Region เท่านั้น</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day3/fig135-jfet-vgs0-vds.png" alt="JFET VGS0 VDS"><figcaption>Fig.135 — ทดสอบ V<sub>GS</sub>=0V, ปรับ V<sub>DS</sub></figcaption></figure>
+    <figure><img src="../images/day3/fig136-drain-characteristic-curve.png" alt="Drain characteristic curve"><figcaption>Fig.136 — กราฟคุณสมบัติ Drain</figcaption></figure>
+  </div>
+
+  <div class="card card-th">
+    <p><strong>V<sub>GS</sub> ควบคุม I<sub>D</sub>:</strong> เมื่อเพิ่มค่าลบของ V<sub>GS</sub> มากขึ้น กระแส I<sub>D</sub> จะยิ่งลดลง จนถึงค่า <strong>Cut-off Voltage (V<sub>GS(off)</sub>)</strong> ที่ I<sub>D</sub>≈0 (Depletion Region กว้างจนปิดช่องสัญญาณสนิท) — ค่า V<sub>GS(off)</sub> และ V<sub>P</sub> มีขนาดเท่ากันแต่ขั้วตรงข้าม (Datasheet จะให้มาแค่ค่าเดียว)</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day3/fig137a-curves-increasing-vgg.png" alt="Curves increasing VGG"><figcaption>Fig.137 — เส้นโค้งหลายค่า V<sub>GS</sub></figcaption></figure>
+    <figure><img src="../images/day3/fig138-jfet-cutoff.png" alt="JFET at cutoff"><figcaption>Fig.138 — JFET ที่ Cut-off</figcaption></figure>
+  </div>
+
+  <h3 class="sub">Input Resistance / Self-Biasing</h3>
+  <div class="card card-th">
+    <div class="formula">R<sub>IN</sub> = |V<sub>GS</sub> / I<sub>GSS</sub>|</div>
+    <p>เพราะ Gate-Source เป็น Reverse Bias เสมอ Input Resistance จึงสูงมาก (I<sub>GSS</sub> ระดับ pico-Amp) — นี่คือข้อได้เปรียบหลักของ JFET เหนือ BJT แต่มี <strong>Input Capacitance สูงกว่า</strong> BJT เพราะ Depletion Region ทำตัวเป็นคาปาซิเตอร์</p>
+    <p><strong>Self-Biasing:</strong> ใช้ R<sub>S</sub> ที่ขา Source สร้างไบอัสลบให้ Gate โดยไม่ต้องมีแหล่งจ่ายแยก — V<sub>G</sub>≈0V (ผ่าน R<sub>G</sub>) ในขณะที่กระแส I<sub>D</sub> ไหลผ่าน R<sub>S</sub> ทำให้ Source มีแรงดันบวกกว่า Gate</p>
+    <div class="formula">n-channel: V<sub>GS</sub> = −I<sub>D</sub>×R<sub>S</sub> &nbsp;&nbsp;|&nbsp;&nbsp; V<sub>DS</sub> = V<sub>DD</sub> − I<sub>D</sub>(R<sub>D</sub>+R<sub>S</sub>)</div>
+  </div>
+  <figure><img src="../images/day3/fig139-self-biasing-jfet.png" alt="Self biasing JFET"><figcaption>Fig.139 — วงจร Self-Bias JFET</figcaption></figure>
+
+  <details class="eng">
+    <summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>The JFET is a voltage-controlled device with very high input resistance, requiring the gate-channel junction to always be reverse biased. As VDS rises from 0V with VGS=0V, drain current rises linearly (ohmic region) then plateaus at the pinch-off voltage (VP), giving a constant current IDSS until breakdown. Increasing negative VGS reduces ID until cut-off (VGS(off), equal in magnitude but opposite polarity to VP). Self-bias uses a source resistor to establish the required negative gate-source bias without a separate supply.</p></div>
+  </details>
+
+  <!-- ================= S4 ================= -->
+  <h2 class="sec" id="s4"><span class="num">4.1.3.16</span> MOSFET</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>MOSFET (Metal-Oxide-Semiconductor FET) ต่างจาก JFET ตรงที่<strong>ไม่มีรอยต่อ P-N</strong> — ขา Gate ถูกแยกฉนวนจากช่องสัญญาณด้วยชั้น <strong>Silicon Dioxide (SiO2)</strong> ทำให้ Input Resistance สูงกว่า JFET อีก (เกือบเป็น Infinite) MOSFET มี 2 ชนิดหลัก: <strong>Depletion MOSFET (D-MOSFET)</strong> และ <strong>Enhancement MOSFET (E-MOSFET)</strong></p>
+  </div>
+
+  <h3 class="sub">D-MOSFET (Depletion MOSFET)</h3>
+  <div class="card card-th">
+    <p>มีช่องสัญญาณ (Channel) ทางกายภาพเชื่อม Drain-Source อยู่แล้วตั้งแต่การผลิต ทำงานได้ 2 โหมด เพราะ Gate แยกฉนวนจึงจ่ายแรงดันบวกหรือลบก็ได้:</p>
+    <ul>
+      <li><strong>Depletion Mode (V<sub>GS</sub> เป็นลบ):</strong> ประจุลบที่ Gate ผลักอิเล็กตรอนออกจากช่องสัญญาณ ลดการนำไฟฟ้า — เหมือนหลักการ JFET</li>
+      <li><strong>Enhancement Mode (V<sub>GS</sub> เป็นบวก):</strong> ดึงอิเล็กตรอนเพิ่มเข้าช่องสัญญาณ เพิ่มการนำไฟฟ้า — เป็นสิ่งที่ JFET ทำไม่ได้ (เพราะจะกลาย Forward Bias และเสียหาย)</li>
+    </ul>
+    <div class="formula">Self-Bias ที่ V<sub>GS</sub>≈0V: I<sub>D</sub>=I<sub>DSS</sub> &nbsp;&nbsp;|&nbsp;&nbsp; V<sub>DS</sub> = V<sub>DD</sub> − (I<sub>DSS</sub>×R<sub>D</sub>)</div>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day3/fig140-dmosfet-structure.png" alt="D-MOSFET structure"><figcaption>Fig.140 — โครงสร้าง D-MOSFET</figcaption></figure>
+    <figure><img src="../images/day3/fig141-depletion-mode.png" alt="Depletion mode"><figcaption>Fig.141 — Depletion Mode</figcaption></figure>
+    <figure><img src="../images/day3/fig142-enhancement-mode.png" alt="Enhancement mode"><figcaption>Fig.142 — Enhancement Mode</figcaption></figure>
+    <figure><img src="../images/day3/fig143-dmosfet-symbols.png" alt="D-MOSFET symbols"><figcaption>Fig.143 — สัญลักษณ์ D-MOSFET</figcaption></figure>
+  </div>
+
+  <h3 class="sub">E-MOSFET (Enhancement MOSFET)</h3>
+  <div class="card card-th">
+    <p>ทำงานเฉพาะ <strong>Enhancement Mode เท่านั้น</strong> — ไม่มีช่องสัญญาณทางกายภาพเลยตั้งแต่ต้น (สาร Substrate เต็มไปจนถึงชั้น SiO2) ต้องจ่าย V<sub>GS</sub> เกินค่า <strong>Threshold (V<sub>GS(th)</sub>)</strong> ก่อน จึงจะ "เหนี่ยวนำ" ให้เกิดช่องสัญญาณชั่วคราวจากชั้นประจุลบบางๆ ใต้ SiO2 — ถ้า V<sub>GS</sub> ต่ำกว่า Threshold จะไม่มีช่องสัญญาณเลย (ไม่นำกระแส)</p>
+    <div class="formula">Voltage Divider Bias: V<sub>GS</sub> = [R2/(R1+R2)] × V<sub>DD</sub> &nbsp;&nbsp;|&nbsp;&nbsp; V<sub>DS</sub> = V<sub>DD</sub> − (I<sub>D</sub>×R<sub>D</sub>)</div>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day3/fig145-emosfet-construction.png" alt="E-MOSFET construction"><figcaption>Fig.145 — โครงสร้าง E-MOSFET</figcaption></figure>
+    <figure><img src="../images/day3/fig146-induced-channel.png" alt="Induced channel"><figcaption>Fig.146 — ช่องสัญญาณที่ถูกเหนี่ยวนำ</figcaption></figure>
+    <figure><img src="../images/day3/fig147-emosfet-symbols.png" alt="E-MOSFET symbols"><figcaption>Fig.147 — สัญลักษณ์ E-MOSFET (เส้นประ = ไม่มีช่องสัญญาณถาวร)</figcaption></figure>
+    <figure><img src="../images/day3/fig148-self-biasing-emosfet.png" alt="Self biasing E-MOSFET"><figcaption>Fig.148 — วงจรไบอัส E-MOSFET</figcaption></figure>
+  </div>
+
+  <div class="card card-note">
+    <div class="card-title">💡 เพิ่มเติม — ข้อควรระวัง MOSFET</div>
+    <p>เพราะ Gate แยกฉนวนสมบูรณ์ Input Resistance จึงสูงมาก (แทบไม่มีกระแสรั่วเลย ระดับ pico-Amp) แต่นี่ก็ทำให้เกิด<strong>ประจุไฟฟ้าสถิตสะสมที่ Gate ได้ง่าย</strong> และอาจทำให้ MOSFET เสียหายจาก <strong>ESD (Electro-Static Discharge)</strong> ต้องมีมาตรการป้องกันไฟฟ้าสถิตเมื่อจับต้อง MOSFET เสมอ (สายรัดข้อมือกราวด์, แผ่นรองกันไฟฟ้าสถิต ฯลฯ)</p>
+  </div>
+
+  <details class="eng">
+    <summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>The MOSFET has no P-N junction; the gate is insulated from the channel by a SiO2 layer, giving extremely high input resistance. D-MOSFETs have a physical channel and can operate in either depletion mode (negative VGS reduces conduction) or enhancement mode (positive VGS increases conduction). E-MOSFETs have no physical channel and conduct only once VGS exceeds a threshold voltage, inducing a channel. Because the insulated gate has almost no leakage path, static charge can build up and damage the device — ESD precautions are required when handling MOSFETs.</p></div>
+  </details>
+
+  <div class="card card-note" style="margin-top:40px;">
+    <div class="card-title">✓ จบ Day 3</div>
+    <p>ครบ 4 หัวข้อของ 4.1.3.13–4.1.3.16 แล้ว (Oscillator, Multivibrator, JFET, MOSFET) ต่อไป Day 4 จะเป็นวงจรรวม (Integrated Circuits) เน้น Operational Amplifier ทั้งหมด</p>
+  </div>
+
+  <div class="daypath">
+    <a class="done" href="day1.html">DAY 1<small>✓ เสร็จแล้ว</small></a>
+    <a class="done" href="day2.html">DAY 2<small>✓ เสร็จแล้ว</small></a>
+    <a class="done" href="day3.html">DAY 3<small>✓ เสร็จแล้ว</small></a>
+    <a href="day4.html">DAY 4<small>ไปต่อ →</small></a>
+  </div>
+
+  <footer>MODULE 4 STUDY HUB · DAY 3/5 · SOURCE: AERO-BILDUNGS GMBH (ARR. APR 2021)</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,1710 @@
+[
+ {
+  "id": 1,
+  "topic": "4.1.1.1",
+  "q": "What happens to the resistance of an intrinsic semiconductor as its temperature rises?",
+  "options": [
+   "Resistance increases (Positive Temp. Coefficient)",
+   "Resistance decreases (Negative Temp. Coefficient)",
+   "Resistance stays constant",
+   "Changes randomly, depends on humidity"
+  ],
+  "answer": 1,
+  "explain": "Intrinsic semiconductors have a Negative Temperature Coefficient — resistance falls as temperature rises, the opposite of most metals.",
+  "page": 9
+ },
+ {
+  "id": 2,
+  "topic": "4.1.1.1",
+  "q": "Which direction does 'Conventional Current Flow' travel — the convention used for circuit analysis?",
+  "options": [
+   "Negative to Positive",
+   "Positive to Negative",
+   "Always circular",
+   "No fixed direction"
+  ],
+  "answer": 1,
+  "explain": "Conventional current flow is defined as positive to negative, and is the convention used when analysing electrical circuits (opposite to actual electron flow).",
+  "page": 9
+ },
+ {
+  "id": 3,
+  "topic": "4.1.1.1",
+  "q": "Silicon and Germanium belong to which group of elements, and why?",
+  "options": [
+   "Group 3, because they have 3 valence electrons",
+   "Group 4, because they have 4 valence electrons",
+   "Group 5, because they have 5 valence electrons",
+   "Group 2, because they have 2 valence electrons"
+  ],
+  "answer": 1,
+  "explain": "Silicon and Germanium are Group 4 materials because they have 4 electrons in their outer (valence) shell.",
+  "page": 10
+ },
+ {
+  "id": 4,
+  "topic": "4.1.1.2",
+  "q": "Doping with a Group 5 element (e.g. Phosphorus) produces which type of semiconductor, and what is the majority carrier?",
+  "options": [
+   "P-Type, majority carrier is holes",
+   "N-Type, majority carrier is electrons",
+   "P-Type, majority carrier is electrons",
+   "N-Type, majority carrier is holes"
+  ],
+  "answer": 1,
+  "explain": "Group 5 elements have 5 valence electrons, providing one extra 'donor electron' — this creates N-Type material with electrons as the majority carrier.",
+  "page": 13
+ },
+ {
+  "id": 5,
+  "topic": "4.1.1.2",
+  "q": "Which of the following are Group 3 elements used to dope a P-Type semiconductor?",
+  "options": [
+   "Phosphorus and Arsenic",
+   "Indium, Aluminum and Boron",
+   "Silicon and Germanium",
+   "Gallium Arsenide"
+  ],
+  "answer": 1,
+  "explain": "Group 3 elements (3 valence electrons) used to create P-Type material include Indium, Aluminum, and Boron, creating an extra 'acceptor' hole.",
+  "page": 15
+ },
+ {
+  "id": 6,
+  "topic": "4.1.2.1",
+  "q": "What forms at a P-N junction under static conditions (no applied power)?",
+  "options": [
+   "Maximum current flow immediately",
+   "A Depletion Region that blocks current flow",
+   "The junction temperature rises immediately",
+   "The diode is destroyed immediately"
+  ],
+  "answer": 1,
+  "explain": "Under static conditions a Depletion Region (barrier) forms at the P-N junction, which opposes the flow of majority carriers.",
+  "page": 17
+ },
+ {
+  "id": 7,
+  "topic": "4.1.2.1",
+  "q": "What is the approximate forward barrier potential of a Silicon diode?",
+  "options": [
+   "0.2 – 0.3 V",
+   "0.6 – 0.7 V",
+   "1.5 – 2.0 V",
+   "3.0 – 5.0 V"
+  ],
+  "answer": 1,
+  "explain": "The barrier potential of Silicon is about 0.6–0.7V, while Germanium is about 0.2–0.3V.",
+  "page": 18
+ },
+ {
+  "id": 8,
+  "topic": "4.1.2.2",
+  "q": "What is the terminal connected to the P-type material of a diode called?",
+  "options": [
+   "Cathode",
+   "Anode",
+   "Gate",
+   "Base"
+  ],
+  "answer": 1,
+  "explain": "The Anode connects to the P-type region; the Cathode connects to the N-type region (marked with a band).",
+  "page": 19
+ },
+ {
+  "id": 9,
+  "topic": "4.1.2.2",
+  "q": "When does 'Avalanche Breakdown' occur?",
+  "options": [
+   "When forward bias exceeds a set value",
+   "When reverse bias exceeds the diode's limit",
+   "When temperature drops very low",
+   "When no power is applied to the diode"
+  ],
+  "answer": 1,
+  "explain": "Avalanche Breakdown occurs when reverse bias exceeds the diode's limit — an accelerated electron collides with atoms, freeing more electrons in a chain reaction, causing a rapid rise in reverse current.",
+  "page": 21
+ },
+ {
+  "id": 10,
+  "topic": "4.1.2.2",
+  "q": "Three Silicon diodes are connected in series with a 10V supply and a 10kΩ resistor. What voltage is dropped across the resistor?",
+  "options": [
+   "10 V",
+   "7.9 V",
+   "2.1 V",
+   "5.0 V"
+  ],
+  "answer": 1,
+  "explain": "Total diode drop = 3 × 0.7V = 2.1V, leaving 10V − 2.1V = 7.9V across the resistor (per Kirchhoff's Voltage Law).",
+  "page": 21
+ },
+ {
+  "id": 11,
+  "topic": "4.1.2.3",
+  "q": "Which formula gives the average output voltage of a Half-Wave Rectifier?",
+  "options": [
+   "V_AV = 0.636 × V_max",
+   "V_AV = 0.318 × V_max",
+   "V_AV = 0.707 × V_max",
+   "V_AV = 1.41 × V_max"
+  ],
+  "answer": 1,
+  "explain": "V_AV = V_max/π ≈ 0.318 × V_max for a Half-Wave Rectifier (Full-Wave uses 0.636 × V_max).",
+  "page": 22
+ },
+ {
+  "id": 12,
+  "topic": "4.1.2.3",
+  "q": "How does the output frequency of a Half-Wave Rectifier compare to the input frequency?",
+  "options": [
+   "Twice the input frequency",
+   "Equal to the input frequency",
+   "Half the input frequency",
+   "No relationship at all"
+  ],
+  "answer": 1,
+  "explain": "The Half-Wave output frequency equals the input frequency, since the time period of each passed half-cycle stays the same as the input signal.",
+  "page": 22
+ },
+ {
+  "id": 13,
+  "topic": "4.1.2.4",
+  "q": "Why is Full-Wave Rectification more efficient than Half-Wave Rectification?",
+  "options": [
+   "It uses fewer diodes",
+   "It converts the full cycle (both positive and negative halves) to DC",
+   "It doesn't need a capacitor",
+   "It operates at a lower voltage"
+  ],
+  "answer": 1,
+  "explain": "Full-Wave Rectification converts both the positive and negative half-cycles into DC, using the full input energy — unlike Half-Wave, which discards the negative half-cycle.",
+  "page": 24
+ },
+ {
+  "id": 14,
+  "topic": "4.1.2.4",
+  "q": "What effect does adding a capacitor across the load in a Full-Wave Rectifier circuit have?",
+  "options": [
+   "Increases ripple",
+   "Reduces ripple, making the DC output more stable",
+   "Converts AC to 3-phase power",
+   "Has no effect at all"
+  ],
+  "answer": 1,
+  "explain": "The capacitor charges at the peak and discharges slowly, reducing ripple and stabilising the DC output voltage.",
+  "page": 26
+ },
+ {
+  "id": 15,
+  "topic": "4.1.2.5",
+  "q": "How does an 'Open Circuit' faulty diode read on a resistance test?",
+  "options": [
+   "Very low resistance both directions",
+   "Very high resistance both directions (Forward and Reverse)",
+   "Low when forward, high when reverse (normal)",
+   "Cannot be measured at all"
+  ],
+  "answer": 1,
+  "explain": "An open-circuit faulty diode reads very high resistance (or OL) in both the forward and reverse directions — this is the most common diode fault.",
+  "page": 28
+ },
+ {
+  "id": 16,
+  "topic": "4.1.2.5",
+  "q": "When testing a healthy Silicon diode with a DMM diode-test function in forward bias, what reading should you expect?",
+  "options": [
+   "0V",
+   "0.6 – 0.9 V",
+   "2.5 V or OL",
+   "5.0 V"
+  ],
+  "answer": 1,
+  "explain": "A healthy Silicon diode under forward bias with a DMM diode test should read about 0.6–0.9V (typically 0.7V).",
+  "page": 28
+ },
+ {
+  "id": 17,
+  "topic": "4.1.2.6",
+  "q": "Which material is used to make LEDs that emit Infra-Red (IR) light?",
+  "options": [
+   "Silicon (Si)",
+   "Gallium Arsenide (GaAs)",
+   "Germanium (Ge)",
+   "Zinc Oxide (ZnO)"
+  ],
+  "answer": 1,
+  "explain": "Gallium Arsenide (GaAs) is used to produce LEDs that emit infra-red radiation; GaAsP produces red/yellow light, and GaP produces red/green light.",
+  "page": 32
+ },
+ {
+  "id": 18,
+  "topic": "4.1.2.7",
+  "q": "In what condition is a Zener Diode designed to normally operate?",
+  "options": [
+   "Forward Bias only",
+   "Reverse Bias (an intentional breakdown state)",
+   "No applied power",
+   "Constantly switching between forward and reverse"
+  ],
+  "answer": 1,
+  "explain": "A Zener Diode is designed to operate in intentional Reverse Breakdown, in order to hold a stable, fixed output voltage (voltage regulation).",
+  "page": 33
+ },
+ {
+  "id": 19,
+  "topic": "4.1.2.7",
+  "q": "You need a stable 20V output from a 50V supply, with the Zener dissipating 4W. What is the current through the Zener diode (I_Z)?",
+  "options": [
+   "0.1 A",
+   "0.2 A",
+   "2.0 A",
+   "4.0 A"
+  ],
+  "answer": 1,
+  "explain": "I_Z = P/V_Z = 4W/20V = 0.2A (200mA).",
+  "page": 35
+ },
+ {
+  "id": 20,
+  "topic": "4.1.2.7",
+  "q": "Continuing the example above (I_Z = 0.2A, 30V dropped across the series resistor R_S), what is the value of R_S?",
+  "options": [
+   "50 Ω",
+   "100 Ω",
+   "150 Ω",
+   "300 Ω"
+  ],
+  "answer": 2,
+  "explain": "R_S = V_drop / I_Z = 30V / 0.2A = 150Ω.",
+  "page": 35
+ },
+ {
+  "id": 21,
+  "topic": "4.1.2.8",
+  "q": "What is the main advantage of a Schottky Diode compared to a standard P-N diode?",
+  "options": [
+   "Withstands much higher reverse voltage",
+   "Switches faster, due to the absence of minority carriers",
+   "Produces light when forward biased",
+   "Acts as a variable capacitor"
+  ],
+  "answer": 1,
+  "explain": "The Schottky Diode conducts using majority carriers (electrons) only, giving a small depletion region and very fast switching — ideal for high-speed logic circuits.",
+  "page": 37
+ },
+ {
+  "id": 22,
+  "topic": "4.1.2.9",
+  "q": "In what condition does a Varactor Diode operate, and what is its special property?",
+  "options": [
+   "Forward bias, acts as a variable resistor",
+   "Reverse bias, acts as a variable capacitor",
+   "No power applied, acts as a light sensor",
+   "Forward bias, generates light"
+  ],
+  "answer": 1,
+  "explain": "The Varactor Diode operates in reverse bias; the P-N junction capacitance varies with the width of the depletion region, making it useful in frequency-tuning circuits.",
+  "page": 37
+ },
+ {
+  "id": 23,
+  "topic": "4.1.2.10",
+  "q": "A Photo-Diode operates in reverse bias. What does its leakage current depend on?",
+  "options": [
+   "The frequency of the power supply",
+   "The intensity of incident light (Irradiance)",
+   "Only the circuit resistance",
+   "The number of operating cycles"
+  ],
+  "answer": 1,
+  "explain": "Reverse-bias leakage current in a Photo-Diode rises with light intensity (Irradiance, mW/cm²); with no light present, only a small 'dark current' flows.",
+  "page": 38
+ },
+ {
+  "id": 24,
+  "topic": "4.1.2.11",
+  "q": "How does a Varistor's (VDR's) resistance change as voltage increases, and what is it commonly used for?",
+  "options": [
+   "Resistance increases, used to filter frequencies",
+   "Resistance decreases, used to absorb voltage transients/spikes",
+   "Resistance stays constant, used to limit current",
+   "Resistance is always zero, used as a switch"
+  ],
+  "answer": 1,
+  "explain": "A Varistor's resistance falls as applied voltage rises, making it well suited as a Transient Voltage Suppressor to protect circuits from voltage spikes.",
+  "page": 40
+ },
+ {
+  "id": 25,
+  "topic": "4.1.2.12",
+  "q": "What circuit types can a Photo-Conductive Cell (LDR) be used in, and why?",
+  "options": [
+   "AC only, because it has no polarity",
+   "DC only, because it is a semiconductor",
+   "Both AC and DC, because it has no P-N junction",
+   "Neither — it cannot be used in either"
+  ],
+  "answer": 2,
+  "explain": "An LDR has no P-N junction, so it has no directional (polarity) behaviour like a diode, and can be used in both AC and DC circuits.",
+  "page": 42
+ },
+ {
+  "id": 26,
+  "topic": "4.1.2.13",
+  "q": "When does an SCR (Thyristor) turn off?",
+  "options": [
+   "Only when the gate signal is removed",
+   "When the anode-cathode current falls below the holding current",
+   "When forward bias voltage is increased",
+   "An SCR never turns off"
+  ],
+  "answer": 1,
+  "explain": "An SCR continues conducting even after the gate signal is removed; it only turns off once the main current falls below the holding current, or reverse bias/power removal occurs.",
+  "page": 44
+ },
+ {
+  "id": 27,
+  "topic": "4.1.2.13",
+  "q": "What semiconductor layer structure makes up an SCR?",
+  "options": [
+   "Two layers, N-P",
+   "Four layers, P-N-P-N",
+   "Three layers, N-P-N",
+   "Three layers, P-N-P"
+  ],
+  "answer": 1,
+  "explain": "The SCR is built from four alternating semiconductor layers, P-N-P-N, equivalent to an NPN transistor interconnected with a PNP transistor.",
+  "page": 44
+ },
+ {
+  "id": 28,
+  "topic": "4.1.2.14",
+  "q": "What is the key difference between a Triac and an SCR?",
+  "options": [
+   "Triac conducts one direction only; SCR conducts both directions",
+   "Triac conducts current bi-directionally; SCR conducts one direction only",
+   "They both work identically in every way",
+   "Triac has no gate terminal, but SCR does"
+  ],
+  "answer": 1,
+  "explain": "A Triac combines two thyristors connected in anti-parallel, allowing bi-directional current flow — unlike the SCR, which conducts in one direction only.",
+  "page": 46
+ },
+ {
+  "id": 29,
+  "topic": "4.1.2.15",
+  "q": "What clearly distinguishes a Diac from a Triac and an SCR?",
+  "options": [
+   "A Diac has no gate terminal and begins conducting at its Break-over Potential",
+   "A Diac has 4 terminals",
+   "A Diac conducts in one direction only",
+   "A Diac always requires a higher supply voltage than a Triac"
+  ],
+  "answer": 0,
+  "explain": "The Diac is a gateless device that begins conducting on its own once the voltage across it exceeds its break-over potential — it's often paired with a Triac in dimmer circuits.",
+  "page": 47
+ },
+ {
+  "id": 30,
+  "topic": "4.1.1.1",
+  "q": "What is a 'Hole' in a semiconductor?",
+  "options": [
+   "A negatively charged particle that moves freely",
+   "The space left behind after an electron departs, behaving as a positive charge",
+   "An atom carrying no charge at all",
+   "The insulating layer between P and N regions"
+  ],
+  "answer": 1,
+  "explain": "A hole is not a real particle — it is the space left behind by a departed electron, and behaves as if it carries a positive charge, moving opposite to electron flow.",
+  "page": 9
+ },
+ {
+  "id": 31,
+  "topic": "4.1.2.1",
+  "q": "What happens once forward bias applied to a P-N junction exceeds the barrier potential?",
+  "options": [
+   "The depletion region widens further, blocking current",
+   "Electrons and holes flow across the junction, producing large current flow",
+   "The diode is destroyed instantly",
+   "Current can only flow in the reverse direction"
+  ],
+  "answer": 1,
+  "explain": "Once forward bias overcomes the barrier potential, electrons (from the N-type) and holes (from the P-type) are attracted across the junction and combine, producing a large current flow.",
+  "page": 18
+ },
+ {
+  "id": 32,
+  "topic": "4.1.2.4",
+  "q": "What is the formula for the output voltage of a loaded Full-Wave Rectifier, relative to peak voltage V_p?",
+  "options": [
+   "V_out = 0.318 × V_p",
+   "V_out = 0.636 × V_p",
+   "V_out = 0.707 × V_p",
+   "V_out = 1.41 × V_p"
+  ],
+  "answer": 2,
+  "explain": "For a loaded Full-Wave Rectifier: V_out = 0.707 × V_p (RMS value); without a load, V_out = 1.41 × V_rms.",
+  "page": 26
+ },
+ {
+  "id": 33,
+  "topic": "4.1.2.2",
+  "q": "What does Peak Inverse Voltage (PIV) refer to in a rectifier circuit?",
+  "options": [
+   "The average DC output voltage",
+   "The maximum reverse-bias voltage the diode must withstand",
+   "The forward-bias voltage drop across the diode",
+   "The maximum frequency of the AC input signal"
+  ],
+  "answer": 1,
+  "explain": "PIV is the maximum reverse voltage (occurring at the peak of the negative half-cycle) that the diode must be able to withstand without damage.",
+  "page": 23
+ },
+ {
+  "id": 34,
+  "topic": "4.1.1.2",
+  "q": "What is the 'Majority Carrier' in a P-Type Semiconductor?",
+  "options": [
+   "Electrons",
+   "Holes",
+   "Protons",
+   "Neutrons"
+  ],
+  "answer": 1,
+  "explain": "In a P-Type Semiconductor, holes are the majority carrier; electrons are the minority carrier, arising from intrinsic leakage.",
+  "page": 15
+ },
+ {
+  "id": 35,
+  "topic": "4.1.2.5",
+  "q": "When testing a diode with an ohmmeter, what reverse-to-forward resistance ratio indicates the diode is functioning normally?",
+  "options": [
+   "About 1:1",
+   "Less than 2:1",
+   "Greater than approximately 10:1",
+   "Must equal exactly 0"
+  ],
+  "answer": 2,
+  "explain": "If the reverse-to-forward resistance ratio is greater than roughly 10:1, the diode is considered capable of functioning normally as a rectifier.",
+  "page": 30
+ },
+ {
+  "id": 36,
+  "topic": "4.1.3.1",
+  "q": "For an NPN transistor to be switched 'on', what condition must the Base-Emitter junction meet?",
+  "options": [
+   "Reverse biased with at least 0.7V",
+   "Forward biased with at least 0.7V (silicon)",
+   "Held at exactly 0V",
+   "Reverse biased with at least 5V"
+  ],
+  "answer": 1,
+  "explain": "The Base-Emitter junction must be forward biased with at least 0.7V (for silicon) for the transistor to conduct — much like a standard diode junction.",
+  "page": 53
+ },
+ {
+  "id": 37,
+  "topic": "4.1.3.1",
+  "q": "What is the relationship between Collector current (IC), Base current (IB), and the current gain B?",
+  "options": [
+   "IC = B + IB",
+   "IC = B × IB",
+   "IC = B / IB",
+   "IC = B − IB"
+  ],
+  "answer": 1,
+  "explain": "B (or hFE) is defined as IC/IB, so Collector current equals B multiplied by Base current: IC = B × IB.",
+  "page": 54
+ },
+ {
+  "id": 38,
+  "topic": "4.1.3.2",
+  "q": "In a PNP transistor, how must the Emitter voltage compare to the Base voltage for forward bias?",
+  "options": [
+   "Emitter must be lower than Base",
+   "Emitter must be higher than Base",
+   "Emitter and Base must be equal",
+   "Emitter voltage is irrelevant"
+  ],
+  "answer": 1,
+  "explain": "In a PNP transistor, the Emitter must be at a higher voltage than the Base (opposite to the NPN transistor, where the Base is higher than the Emitter).",
+  "page": 56
+ },
+ {
+  "id": 39,
+  "topic": "4.1.3.3",
+  "q": "An amplifier has an input of 0.2V and an output of 5V. What is the voltage gain expressed in dB?",
+  "options": [
+   "10 dB",
+   "20 dB",
+   "27.95 dB",
+   "50 dB"
+  ],
+  "answer": 2,
+  "explain": "Gain ratio = 5V/0.2V = 25. In dB: 20×log10(25) = 27.95dB.",
+  "page": 59
+ },
+ {
+  "id": 40,
+  "topic": "4.1.3.3",
+  "q": "When combining gains from a multi-stage (cascaded) amplifier, how are the individual stage gains in dB combined to find the total?",
+  "options": [
+   "Multiplied together",
+   "Added together",
+   "Averaged",
+   "Subtracted from each other"
+  ],
+  "answer": 1,
+  "explain": "While gain ratios multiply, dB values (being logarithmic) simply add: AV(total)(dB) = AV1(dB) + AV2(dB) + ...",
+  "page": 60
+ },
+ {
+  "id": 41,
+  "topic": "4.1.3.4",
+  "q": "What is the purpose of the potential divider network (R1, R2) in a transistor voltage amplifier?",
+  "options": [
+   "To amplify the output signal",
+   "To set the DC bias voltage at the Base without requiring separate supplies",
+   "To block the AC signal entirely",
+   "To provide reverse bias to the Collector"
+  ],
+  "answer": 1,
+  "explain": "The R1/R2 potential divider network sets the Base bias voltage (VB) from a single supply rail, avoiding the need for separate Base and Collector supplies.",
+  "page": 62
+ },
+ {
+  "id": 42,
+  "topic": "4.1.3.4",
+  "q": "What is the main purpose of the Emitter resistor (RE) in a biased transistor amplifier?",
+  "options": [
+   "To increase the Collector voltage",
+   "To provide temperature stabilization and prevent thermal runaway",
+   "To reduce the Base current to zero",
+   "To short the AC signal to ground"
+  ],
+  "answer": 1,
+  "explain": "The Emitter resistor RE provides temperature stabilization, preventing thermal runaway that could otherwise destroy the transistor.",
+  "page": 64
+ },
+ {
+  "id": 43,
+  "topic": "4.1.3.4",
+  "q": "A transistor is biased with VCC=30V, RL=220Ω, RE=100Ω. What is the saturation Collector current, IC(SAT)?",
+  "options": [
+   "30 mA",
+   "93.8 mA",
+   "136 mA",
+   "220 mA"
+  ],
+  "answer": 1,
+  "explain": "IC(SAT) = VCC/(RL+RE) = 30V/(220Ω+100Ω) = 93.8mA.",
+  "page": 67
+ },
+ {
+  "id": 44,
+  "topic": "4.1.3.4",
+  "q": "What is the Q-point (Quiescent point) of a transistor amplifier?",
+  "options": [
+   "The point where the transistor is destroyed",
+   "The fixed DC operating point (IC, VCE) set by the bias conditions",
+   "The maximum AC signal frequency",
+   "The point where B becomes infinite"
+  ],
+  "answer": 1,
+  "explain": "The Q-point defines the DC operating values of IC and VCE for a given Base current, found at the intersection of the DC load-line and the selected IB curve.",
+  "page": 66
+ },
+ {
+  "id": 45,
+  "topic": "4.1.3.4",
+  "q": "What causes 'clipping' of the output signal in a transistor voltage amplifier?",
+  "options": [
+   "Too small an AC input signal",
+   "The Q-point swinging into the Saturation or Cut-off regions",
+   "A short-circuited input capacitor",
+   "The Emitter resistor being too large"
+  ],
+  "answer": 1,
+  "explain": "If the AC signal swing drives the amplifier into Saturation or Cut-off, the output signal peaks get 'clipped' (flattened) rather than following the input faithfully.",
+  "page": 72
+ },
+ {
+  "id": 46,
+  "topic": "4.1.3.5",
+  "q": "When a transistor is used as a switch operating in the Saturation region, what is it equivalent to?",
+  "options": [
+   "An open circuit between Collector and Emitter",
+   "A closed (short) circuit between Collector and Emitter",
+   "A variable resistor",
+   "A perfect insulator"
+  ],
+  "answer": 1,
+  "explain": "In Saturation, both junctions are forward biased and the transistor behaves as a closed switch, with a very small VCE(SAT) voltage drop (assumed ≈0V for analysis).",
+  "page": 73
+ },
+ {
+  "id": 47,
+  "topic": "4.1.3.7",
+  "q": "What effect does adding a Bypass Capacitor (CE) across the Emitter resistor have on a Common-Emitter amplifier's voltage gain?",
+  "options": [
+   "It has no effect on gain",
+   "It significantly increases the voltage gain",
+   "It significantly decreases the voltage gain",
+   "It reverses the phase of the gain"
+  ],
+  "answer": 1,
+  "explain": "With the bypass capacitor connected, RE is effectively removed from the gain equation (Gain = RL/re instead of RL/(re+RE)), dramatically increasing voltage gain.",
+  "page": 77
+ },
+ {
+  "id": 48,
+  "topic": "4.1.3.7",
+  "q": "What is the characteristic output phase relationship of a Common-Emitter amplifier compared to its input?",
+  "options": [
+   "In phase (0°)",
+   "90° phase shift",
+   "180° phase shift (inverted)",
+   "270° phase shift"
+  ],
+  "answer": 2,
+  "explain": "The Common-Emitter amplifier characteristically inverts the signal, producing a 180° phase difference between input and output.",
+  "page": 79
+ },
+ {
+  "id": 49,
+  "topic": "4.1.3.8",
+  "q": "Why is the Common-Collector amplifier also known as an 'Emitter-Follower'?",
+  "options": [
+   "Because its voltage gain is very high",
+   "Because the output at the Emitter closely follows (matches) the input at the Base, in phase, with gain ≈1",
+   "Because it operates only at high frequencies",
+   "Because it inverts the input signal exactly"
+  ],
+  "answer": 1,
+  "explain": "With voltage gain approximately 1 and the output in phase with the input, the emitter output signal essentially 'follows' the base input signal — hence the name Emitter-Follower.",
+  "page": 81
+ },
+ {
+  "id": 50,
+  "topic": "4.1.3.9",
+  "q": "What is the primary benefit of using a Darlington Pair configuration?",
+  "options": [
+   "It reduces the overall current gain",
+   "It dramatically increases input resistance by multiplying the current gains (β1×β2) of two transistors",
+   "It eliminates the need for a power supply",
+   "It converts DC to AC"
+  ],
+  "answer": 1,
+  "explain": "The Darlington pair cascades two emitter-followers, multiplying their current gains (β1×β2) to achieve much higher input resistance than a single transistor stage.",
+  "page": 83
+ },
+ {
+  "id": 51,
+  "topic": "4.1.3.10",
+  "q": "What is the approximate current gain of a Common-Base amplifier?",
+  "options": [
+   "Very high, over 1000",
+   "Unity (approximately 1)",
+   "Zero",
+   "Negative"
+  ],
+  "answer": 1,
+  "explain": "The Common-Base amplifier has a current gain of approximately 1 (unity), since the Collector current is approximately equal to the Emitter current (the input current).",
+  "page": 85
+ },
+ {
+  "id": 52,
+  "topic": "4.1.3.12",
+  "q": "What is the maximum theoretical efficiency of a Class A amplifier?",
+  "options": [
+   "25%",
+   "50%",
+   "78.5%",
+   "100%"
+  ],
+  "answer": 0,
+  "explain": "The maximum theoretical efficiency of a Class A amplifier, achieved with a centered Q-point, is 25%.",
+  "page": 90
+ },
+ {
+  "id": 53,
+  "topic": "4.1.3.12",
+  "q": "A Class B (push-pull) amplifier conducts for approximately how many degrees of the input cycle per transistor?",
+  "options": [
+   "360°",
+   "270°",
+   "180°",
+   "90°"
+  ],
+  "answer": 2,
+  "explain": "In Class B operation, each transistor conducts for approximately 180° (half the cycle), with the complementary transistor handling the other half.",
+  "page": 91
+ },
+ {
+  "id": 54,
+  "topic": "4.1.3.12",
+  "q": "What causes 'crossover distortion' in a Class B push-pull amplifier?",
+  "options": [
+   "Excessive negative feedback",
+   "Both transistors being off simultaneously near the zero-crossing point, since the input must exceed ±0.7V before either conducts",
+   "The Q-point being centered",
+   "Using an NPN and PNP transistor pair"
+  ],
+  "answer": 1,
+  "explain": "With no DC bias at the base, both transistors remain off until the input signal exceeds ±VBE (0.7V), creating a brief 'dead zone' at the signal crossover that distorts the output.",
+  "page": 93
+ },
+ {
+  "id": 55,
+  "topic": "4.1.3.12",
+  "q": "Why is a Class C amplifier limited to tuned RF (radio frequency) applications rather than general linear amplification?",
+  "options": [
+   "It has too low a gain to be useful elsewhere",
+   "It conducts for less than 180° of the cycle, producing a severely distorted output that requires a resonant tank circuit to reconstruct a sine wave",
+   "It only works with DC signals",
+   "It cannot be built using transistors"
+  ],
+  "answer": 1,
+  "explain": "Class C conducts for less than 180° of the input cycle, producing short current pulses; a parallel resonant tank circuit is required to convert these pulses back into a continuous sinusoidal output.",
+  "page": 98
+ },
+ {
+  "id": 56,
+  "topic": "4.1.3.12",
+  "q": "What is the key difference between positive and negative feedback in an amplifier?",
+  "options": [
+   "Positive feedback is in-phase and can sustain oscillation; negative feedback is anti-phase and stabilizes the output",
+   "Positive feedback always destroys the amplifier; negative feedback always improves gain infinitely",
+   "There is no practical difference between them",
+   "Positive feedback only works with DC signals"
+  ],
+  "answer": 0,
+  "explain": "Positive feedback (in-phase, no delay) reinforces the output signal and can sustain oscillation; negative feedback (anti-phase, 180° shifted) opposes the input, providing stability — heavily used in op-amp circuits.",
+  "page": 100
+ },
+ {
+  "id": 57,
+  "topic": "4.1.3.13",
+  "q": "What are the two main conditions required to sustain continuous oscillation in an oscillator circuit?",
+  "options": [
+   "Loop phase-shift must be 90°, loop gain must be 2",
+   "Loop phase-shift must be 0°, loop gain must be exactly 1 (unity)",
+   "Loop phase-shift must be 180°, loop gain must be 0",
+   "There are no specific conditions required"
+  ],
+  "answer": 1,
+  "explain": "For sustained oscillation, the feedback loop phase-shift must be 0° and the loop gain (Acl = Av × B) must equal exactly 1 (unity).",
+  "page": 103
+ },
+ {
+  "id": 58,
+  "topic": "4.1.3.13",
+  "q": "In an RC oscillator using a Common-Emitter amplifier stage, why are three RC 'lag' networks typically used in the feedback path?",
+  "options": [
+   "To provide a total of 90° phase lag, matching the amplifier",
+   "To provide 180° of phase lag, which combined with the amplifier's own 180° inversion gives a full 360° (effectively 0°) loop shift",
+   "To reduce the oscillation frequency to zero",
+   "To increase the amplifier's voltage gain"
+  ],
+  "answer": 1,
+  "explain": "Three RC lag networks provide 180° total phase lag; combined with the Common-Emitter amplifier's inherent 180° inversion, the total loop shift is 360° — equivalent to 0° for oscillation purposes.",
+  "page": 105
+ },
+ {
+  "id": 59,
+  "topic": "4.1.3.13",
+  "q": "What physical property of quartz allows it to be used in a Crystal Oscillator?",
+  "options": [
+   "High electrical resistance",
+   "The Piezo-electric effect — mechanical stress produces a voltage, and an applied voltage causes mechanical vibration at a matching frequency",
+   "High thermal conductivity",
+   "Magnetic permeability"
+  ],
+  "answer": 1,
+  "explain": "Quartz exhibits the piezoelectric effect: mechanical stress generates a voltage matching the vibration frequency, and conversely an applied AC voltage causes the crystal to vibrate at that frequency — giving excellent frequency stability.",
+  "page": 106
+ },
+ {
+  "id": 60,
+  "topic": "4.1.3.14",
+  "q": "What is another common name for a Monostable Multivibrator?",
+  "options": [
+   "Flip-flop",
+   "One-shot",
+   "Astable",
+   "Schmitt trigger"
+  ],
+  "answer": 1,
+  "explain": "A Monostable Multivibrator is commonly called a 'One-shot' because it produces a single output pulse in response to a trigger, then returns to its stable state.",
+  "page": 108
+ },
+ {
+  "id": 61,
+  "topic": "4.1.3.14",
+  "q": "What formula gives the duration of the unstable state in a basic transistor Monostable Multivibrator?",
+  "options": [
+   "t = R × C",
+   "t = 0.693 × C1 × R1",
+   "t = 1.1 × C1 × R1",
+   "t = 2π√(LC)"
+  ],
+  "answer": 1,
+  "explain": "The duration of the unstable state is t = 0.693 × C1 × R1, derived from the RC charging time constant needed to reach the switching threshold.",
+  "page": 110
+ },
+ {
+  "id": 62,
+  "topic": "4.1.3.14",
+  "q": "What formula gives the output pulse width of a 555 Timer configured in Monostable mode?",
+  "options": [
+   "tw = 0.693 × R1 × C1",
+   "tw = 1.1 × R1 × C1",
+   "tw = 2 × R1 × C1",
+   "tw = R1 / C1"
+  ],
+  "answer": 1,
+  "explain": "For a 555 Timer in monostable mode, the pulse width is tw = 1.1 × R1 × C1, based on the timer's internal 1/3 to 2/3 VCC trigger/threshold levels.",
+  "page": 116
+ },
+ {
+  "id": 63,
+  "topic": "4.1.3.14",
+  "q": "How many stable states does a Bistable Multivibrator (flip-flop) have?",
+  "options": [
+   "Zero",
+   "One",
+   "Two",
+   "Continuously variable"
+  ],
+  "answer": 2,
+  "explain": "A Bistable Multivibrator (flip-flop) has two stable states, remaining in either state until triggered to switch to the other.",
+  "page": 118
+ },
+ {
+  "id": 64,
+  "topic": "4.1.3.14",
+  "q": "How many stable states does an Astable Multivibrator have?",
+  "options": [
+   "Zero — it free-runs between two semi-stable states",
+   "One",
+   "Two",
+   "Three"
+  ],
+  "answer": 0,
+  "explain": "An Astable Multivibrator has no stable state at all; it continuously oscillates (free-runs) between two semi-stable states, generating a continuous square-wave-like output.",
+  "page": 119
+ },
+ {
+  "id": 65,
+  "topic": "4.1.3.14",
+  "q": "What characteristic does a Schmitt Trigger use to prevent erratic switching from a noisy input signal?",
+  "options": [
+   "High-pass filtering",
+   "Hysteresis (two separate threshold levels)",
+   "Amplitude limiting",
+   "Frequency division"
+  ],
+  "answer": 1,
+  "explain": "A Schmitt Trigger uses hysteresis — two separate threshold levels — so a noisy signal hovering near one threshold does not cause repeated erratic switching; it must cross to the opposite threshold to switch back.",
+  "page": 113
+ },
+ {
+  "id": 66,
+  "topic": "4.1.3.15",
+  "q": "Is the Field Effect Transistor (FET) a voltage-controlled or current-controlled device?",
+  "options": [
+   "Current-controlled, like the BJT",
+   "Voltage-controlled — the Gate voltage controls current flow through the channel",
+   "Neither; it is controlled by temperature only",
+   "Power-controlled"
+  ],
+  "answer": 1,
+  "explain": "Unlike the BJT (a current-controlled device), the FET is voltage-controlled: the voltage applied at the Gate terminal controls the current flow through the channel.",
+  "page": 122
+ },
+ {
+  "id": 67,
+  "topic": "4.1.3.15",
+  "q": "In a JFET, what condition must always be maintained at the Gate-Source junction?",
+  "options": [
+   "It must always be forward biased",
+   "It must always be reverse biased",
+   "It must be held at exactly 0V at all times",
+   "It must alternate between forward and reverse bias"
+  ],
+  "answer": 1,
+  "explain": "The JFET must always operate with the Gate-Source p-n junction reverse biased; this is what gives the JFET its very high input resistance.",
+  "page": 123
+ },
+ {
+  "id": 68,
+  "topic": "4.1.3.15",
+  "q": "What is the 'Pinch-off Voltage' (VP) of a JFET?",
+  "options": [
+   "The Gate voltage that destroys the JFET",
+   "The value of VDS (at VGS=0V) at which Drain current ID becomes constant",
+   "The maximum allowable Source current",
+   "The voltage at which the JFET switches from n-channel to p-channel"
+  ],
+  "answer": 1,
+  "explain": "The Pinch-off Voltage (VP) is the value of VDS, measured with VGS=0V, at which the Drain current levels off and becomes constant (entering the constant-current region).",
+  "page": 125
+ },
+ {
+  "id": 69,
+  "topic": "4.1.3.15",
+  "q": "What does IDSS represent on a JFET datasheet?",
+  "options": [
+   "The Gate leakage current",
+   "The maximum Drain current achievable, measured with VGS=0V (Drain-to-Source with Gate Shorted)",
+   "The minimum Source voltage",
+   "The Drain-Source capacitance"
+  ],
+  "answer": 1,
+  "explain": "IDSS (Drain-to-Source with Gate Shorted) is the maximum possible Drain current a specific JFET can produce, measured with VGS held at 0V.",
+  "page": 125
+ },
+ {
+  "id": 70,
+  "topic": "4.1.3.15",
+  "q": "Why does a JFET have a much higher input resistance than a comparable BJT?",
+  "options": [
+   "It uses a different semiconductor material entirely",
+   "Because the Gate-Source junction operates reverse biased, unlike the BJT's forward-biased Base-Emitter junction",
+   "It has no Gate terminal at all",
+   "It requires no power supply"
+  ],
+  "answer": 1,
+  "explain": "Because the JFET's Gate-Source junction is always reverse biased (unlike the BJT's forward-biased B-E junction), only a tiny reverse leakage current flows, giving very high input resistance.",
+  "page": 126
+ },
+ {
+  "id": 71,
+  "topic": "4.1.3.16",
+  "q": "What is the key structural difference between a MOSFET and a JFET?",
+  "options": [
+   "The MOSFET has no P-N junction; its Gate is insulated from the channel by a layer of Silicon Dioxide (SiO2)",
+   "The MOSFET has two Gate terminals instead of one",
+   "The MOSFET cannot be used as an amplifier",
+   "The MOSFET only works with DC signals"
+  ],
+  "answer": 0,
+  "explain": "Unlike the JFET's P-N junction gate structure, the MOSFET's Gate is completely insulated from the channel by a SiO2 layer, giving it an even higher input resistance than the JFET.",
+  "page": 129
+ },
+ {
+  "id": 72,
+  "topic": "4.1.3.16",
+  "q": "A Depletion MOSFET (D-MOSFET) can operate in which two modes?",
+  "options": [
+   "Forward and reverse mode only",
+   "Depletion mode (negative VGS) and Enhancement mode (positive VGS)",
+   "AC mode and DC mode",
+   "High-power and low-power mode"
+  ],
+  "answer": 1,
+  "explain": "Because its Gate is insulated, a D-MOSFET can be biased with either polarity: negative VGS reduces channel conduction (Depletion mode), while positive VGS increases it (Enhancement mode) — something a JFET cannot do.",
+  "page": 130
+ },
+ {
+  "id": 73,
+  "topic": "4.1.3.16",
+  "q": "How does an Enhancement MOSFET (E-MOSFET) differ from a D-MOSFET in terms of channel structure?",
+  "options": [
+   "The E-MOSFET has no physical channel at all until a sufficient Gate voltage induces one",
+   "The E-MOSFET has two physical channels",
+   "The E-MOSFET's channel is made of copper",
+   "There is no structural difference"
+  ],
+  "answer": 0,
+  "explain": "The E-MOSFET has no physical channel built in; it only conducts once the Gate-Source voltage exceeds a threshold value (VGS(th)), inducing a temporary conductive channel.",
+  "page": 132
+ },
+ {
+  "id": 74,
+  "topic": "4.1.3.16",
+  "q": "Why must MOSFETs be handled with special Electro-Static Discharge (ESD) precautions?",
+  "options": [
+   "Because they are extremely heavy",
+   "Because the insulated Gate's very high input resistance allows static charge to accumulate and potentially damage the device",
+   "Because they generate their own static electricity",
+   "Because they require liquid cooling"
+  ],
+  "answer": 1,
+  "explain": "The insulated Gate structure gives extremely high input resistance with almost no leakage path, allowing static charge to build up on the Gate — which can damage the thin oxide layer if not handled with ESD precautions.",
+  "page": 134
+ },
+ {
+  "id": 75,
+  "topic": "4.1.4.1",
+  "q": "What are the two input terminals of a standard operational amplifier called?",
+  "options": [
+   "Positive and Negative supply",
+   "Inverting (-) and Non-Inverting (+)",
+   "Source and Drain",
+   "Anode and Cathode"
+  ],
+  "answer": 1,
+  "explain": "An op-amp has an Inverting input (labelled '-') and a Non-Inverting input (labelled '+'), plus a single output terminal.",
+  "page": 135
+ },
+ {
+  "id": 76,
+  "topic": "4.1.4.1",
+  "q": "Which of the following describes the characteristics of an IDEAL op-amp?",
+  "options": [
+   "Infinite gain, infinite bandwidth, infinite input impedance",
+   "Zero gain, zero bandwidth, zero input impedance",
+   "Finite gain only, with no bandwidth limitation",
+   "Infinite output impedance and zero input impedance"
+  ],
+  "answer": 0,
+  "explain": "The ideal op-amp has infinite voltage gain, infinite bandwidth, and infinite input impedance (behaving like an open circuit that doesn't load the driving source).",
+  "page": 135
+ },
+ {
+  "id": 77,
+  "topic": "4.1.4.1",
+  "q": "What is the purpose of Common-Mode Rejection in a differential amplifier?",
+  "options": [
+   "To amplify noise signals more than the desired signal",
+   "To cancel out unwanted signals (noise) that appear identically on both inputs, while still amplifying the desired differential signal",
+   "To increase the output impedance",
+   "To convert AC signals to DC"
+  ],
+  "answer": 1,
+  "explain": "Common-mode rejection cancels out unwanted signals (such as 50Hz mains interference) that appear with the same phase, frequency, and amplitude on both inputs, while the desired signal is still amplified.",
+  "page": 145
+ },
+ {
+  "id": 78,
+  "topic": "4.1.4.1",
+  "q": "A differential amplifier has a differential-mode gain of 2000 and a common-mode gain of 0.2. What is the CMRR?",
+  "options": [
+   "400",
+   "2200",
+   "10,000",
+   "1800"
+  ],
+  "answer": 2,
+  "explain": "CMRR = Av[d]/Av[cm] = 2000/0.2 = 10,000.",
+  "page": 146
+ },
+ {
+  "id": 79,
+  "topic": "4.1.4.2",
+  "q": "What causes the Input Offset Voltage (VOS) of a practical op-amp?",
+  "options": [
+   "A deliberate design feature to improve gain",
+   "A slight mismatch in the Base-Emitter voltages of the differential input stage transistors",
+   "Excessive input impedance",
+   "The use of negative feedback"
+  ],
+  "answer": 1,
+  "explain": "Input Offset Voltage arises primarily from a slight mismatch of the Base-Emitter voltages of the differential input stage's matched transistor pair.",
+  "page": 150
+ },
+ {
+  "id": 80,
+  "topic": "4.1.4.2",
+  "q": "What does 'Slew Rate' measure in an operational amplifier?",
+  "options": [
+   "The DC gain at zero frequency",
+   "The maximum rate of change of the output voltage, in Volts per microsecond (V/μs)",
+   "The input offset current",
+   "The number of transistors inside the IC"
+  ],
+  "answer": 1,
+  "explain": "Slew Rate is the maximum rate at which an op-amp's output voltage can change, expressed in V/μs; if the input changes faster than this, the output becomes distorted.",
+  "page": 155
+ },
+ {
+  "id": 81,
+  "topic": "4.1.4.2",
+  "q": "An op-amp output changes from -9V to +9V in 1μs. What is the Slew Rate?",
+  "options": [
+   "9 V/μs",
+   "18 V/μs",
+   "1 V/μs",
+   "81 V/μs"
+  ],
+  "answer": 1,
+  "explain": "Slew Rate = ΔVOUT/Δt = (9V - (-9V))/1μs = 18V/μs.",
+  "page": 156
+ },
+ {
+  "id": 82,
+  "topic": "4.1.4.2",
+  "q": "Why is negative feedback essential for using an op-amp as a linear amplifier?",
+  "options": [
+   "Because the open-loop gain is so high (often >100,000) that even a tiny input voltage difference drives the output into saturation",
+   "Because op-amps cannot function without any feedback at all",
+   "Because negative feedback increases the open-loop gain further",
+   "Because it eliminates the need for a power supply"
+  ],
+  "answer": 0,
+  "explain": "With open-loop gain often exceeding 100,000, even a 1mV input difference would drive the output far beyond its supply rails into saturation; negative feedback sets a precise, controlled, stable gain instead.",
+  "page": 158
+ },
+ {
+  "id": 83,
+  "topic": "4.1.4.3",
+  "q": "What is the closed-loop gain formula for a Non-Inverting amplifier, in terms of the feedback resistor Rf and input resistor Ri?",
+  "options": [
+   "Acl = -Rf/Ri",
+   "Acl = Rf/Ri + 1",
+   "Acl = Ri/Rf",
+   "Acl = Rf × Ri"
+  ],
+  "answer": 1,
+  "explain": "The closed-loop gain of a Non-Inverting amplifier is Acl(NI) = Rf/Ri + 1, determined entirely by the external resistor values.",
+  "page": 161
+ },
+ {
+  "id": 84,
+  "topic": "4.1.4.3",
+  "q": "A Non-Inverting amplifier has Rf=100kΩ and Ri=4.7kΩ. What is the closed-loop gain?",
+  "options": [
+   "21.3",
+   "22.3",
+   "100",
+   "4.7"
+  ],
+  "answer": 1,
+  "explain": "Acl(NI) = Rf/Ri + 1 = 100kΩ/4.7kΩ + 1 = 21.3 + 1 = 22.3.",
+  "page": 161
+ },
+ {
+  "id": 85,
+  "topic": "4.1.4.4",
+  "q": "What is the closed-loop voltage gain of a Voltage-Follower (unity-gain buffer) configuration?",
+  "options": [
+   "0",
+   "1",
+   "Infinite",
+   "Equal to the open-loop gain"
+  ],
+  "answer": 1,
+  "explain": "The Voltage-Follower is a special case of the non-inverting amplifier with the output fed directly back to the inverting input (B=1), giving a closed-loop gain of exactly 1.",
+  "page": 162
+ },
+ {
+  "id": 86,
+  "topic": "4.1.4.4",
+  "q": "What is the main advantage of a Voltage-Follower, making it useful as a buffer amplifier?",
+  "options": [
+   "Very high voltage gain",
+   "Very high input impedance and very low output impedance",
+   "Zero power consumption",
+   "Ability to operate without a power supply"
+  ],
+  "answer": 1,
+  "explain": "The voltage-follower's very high input impedance and very low output impedance make it an ideal buffer for interfacing high-impedance sources with low-impedance loads.",
+  "page": 162
+ },
+ {
+  "id": 87,
+  "topic": "4.1.4.5",
+  "q": "In an Inverting amplifier, what is meant by 'Virtual Ground' at the inverting input?",
+  "options": [
+   "The inverting input is physically connected to ground",
+   "The inverting input sits at approximately 0V even though it is not physically grounded, due to the op-amp's high gain and the non-inverting input being grounded",
+   "The output is grounded",
+   "The power supply is disconnected"
+  ],
+  "answer": 1,
+  "explain": "Because the non-inverting input is grounded and the op-amp's high gain forces a negligible differential input voltage, the inverting input sits at approximately 0V — a 'virtual ground' — despite not being physically connected to ground.",
+  "page": 163
+ },
+ {
+  "id": 88,
+  "topic": "4.1.4.5",
+  "q": "What is the closed-loop gain formula for an Inverting amplifier?",
+  "options": [
+   "Acl(I) = Rf/Ri",
+   "Acl(I) = -Rf/Ri",
+   "Acl(I) = Ri/Rf",
+   "Acl(I) = Rf + Ri"
+  ],
+  "answer": 1,
+  "explain": "The Inverting amplifier's closed-loop gain is Acl(I) = -Rf/Ri; the negative sign indicates the output is inverted (180° out of phase) relative to the input.",
+  "page": 163
+ },
+ {
+  "id": 89,
+  "topic": "4.1.4.5",
+  "q": "You need an Inverting amplifier with a gain of -100 and Ri=2.2kΩ. What value of Rf is required?",
+  "options": [
+   "22kΩ",
+   "220kΩ",
+   "2.2kΩ",
+   "2.2MΩ"
+  ],
+  "answer": 1,
+  "explain": "Rf = -Acl(I) × Ri = -(-100) × 2.2kΩ = 220kΩ.",
+  "page": 164
+ },
+ {
+  "id": 90,
+  "topic": "4.1.4.6",
+  "q": "In a Non-Inverting amplifier, what happens if the feedback resistor (Rf) develops an open circuit?",
+  "options": [
+   "The gain becomes exactly 1",
+   "The op-amp operates at its very high open-loop gain, driving the output into saturation and severe clipping",
+   "The output signal disappears entirely",
+   "Nothing changes"
+  ],
+  "answer": 1,
+  "explain": "With Rf open, the negative feedback path is broken, so the op-amp operates near its open-loop gain — a tiny input difference drives the output into saturation, causing severe clipping.",
+  "page": 170
+ },
+ {
+  "id": 91,
+  "topic": "4.1.4.6",
+  "q": "In a Non-Inverting amplifier, what happens if the input resistor (Ri) develops an open circuit?",
+  "options": [
+   "The amplifier produces no output at all",
+   "The amplifier behaves like a Voltage-Follower, with gain approximately 1",
+   "The gain becomes infinite",
+   "The op-amp is destroyed"
+  ],
+  "answer": 1,
+  "explain": "With Ri open (effectively infinite), Acl(NI) = Rf/Ri + 1 = Rf/∞ + 1 = 1 — the amplifier behaves exactly like a voltage-follower.",
+  "page": 170
+ },
+ {
+  "id": 92,
+  "topic": "4.1.4.7",
+  "q": "In what configuration must an op-amp be connected to function as a Comparator?",
+  "options": [
+   "Closed-loop, with negative feedback",
+   "Open-loop (no feedback), comparing an input voltage against a reference",
+   "With both inputs shorted together",
+   "With the output disconnected"
+  ],
+  "answer": 1,
+  "explain": "Comparators use the op-amp open-loop; the very high open-loop gain means even a tiny voltage difference between the inputs drives the output fully to one saturation limit or the other.",
+  "page": 173
+ },
+ {
+  "id": 93,
+  "topic": "4.1.4.7",
+  "q": "What application can a Zero-Level Detector (comparator with inverting input grounded) be used for?",
+  "options": [
+   "Amplifying small DC signals linearly",
+   "Converting a sine wave into a square wave (squaring circuit)",
+   "Reducing noise in audio signals",
+   "Charging a battery"
+  ],
+  "answer": 1,
+  "explain": "Because the output saturates fully positive or negative as the sine wave input crosses 0V, a zero-level detector can be used as a squaring circuit to convert a sine wave into a square wave.",
+  "page": 173
+ },
+ {
+  "id": 94,
+  "topic": "4.1.4.8",
+  "q": "In a summing amplifier with three equal input resistors and an equal feedback resistor, what is the output voltage relationship?",
+  "options": [
+   "VOUT equals the average of the input voltages",
+   "VOUT equals the negative sum of all the input voltages: -(VIN1+VIN2+VIN3)",
+   "VOUT equals the product of the input voltages",
+   "VOUT is always zero regardless of the inputs"
+  ],
+  "answer": 1,
+  "explain": "With all resistors equal (R1=R2=Rf=R), the summing amplifier output is VOUT = -(VIN1+VIN2+VIN3), the negative sum of the input voltages.",
+  "page": 177
+ },
+ {
+  "id": 95,
+  "topic": "4.1.4.8",
+  "q": "In a Binary-Weighted Digital-to-Analogue (DA) converter, which input resistor value corresponds to the Most Significant Bit (MSB)?",
+  "options": [
+   "The largest resistor value",
+   "The smallest resistor value, since it produces the highest current contribution",
+   "All resistors are equal for the MSB",
+   "The resistor value has no relationship to bit significance"
+  ],
+  "answer": 1,
+  "explain": "The smallest-value resistor produces the highest current when active, giving the greatest contribution to the summed output — this represents the Most Significant Bit (MSB).",
+  "page": 179
+ },
+ {
+  "id": 96,
+  "topic": "4.1.4.9",
+  "q": "What feedback element is used in an Op-Amp Integrator circuit, in place of the usual feedback resistor?",
+  "options": [
+   "An inductor",
+   "A capacitor",
+   "A second op-amp",
+   "A diode"
+  ],
+  "answer": 1,
+  "explain": "The integrator uses a capacitor as the feedback element (instead of a resistor), which — combined with virtual ground — produces a linearly ramping output rather than exponential RC charging.",
+  "page": 182
+ },
+ {
+  "id": 97,
+  "topic": "4.1.4.9",
+  "q": "Why does the Op-Amp integrator produce a LINEAR ramp output rather than the usual EXPONENTIAL capacitor charging curve?",
+  "options": [
+   "Because the capacitor is charged with a constant current, due to the input resistor being held across a constant virtual-ground voltage",
+   "Because the op-amp actively straightens the exponential curve digitally",
+   "Because integrators only work with square-wave inputs",
+   "Because there is no capacitor involved"
+  ],
+  "answer": 0,
+  "explain": "Since the inverting input is held at virtual ground, a constant input voltage produces a constant current through Ri, which charges the feedback capacitor at a constant rate — giving a linear rather than exponential ramp.",
+  "page": 183
+ },
+ {
+  "id": 98,
+  "topic": "4.1.4.10",
+  "q": "What does the output of an Op-Amp Differentiator represent, relative to the input signal?",
+  "options": [
+   "The average value of the input",
+   "The rate of change (slope) of the input signal",
+   "The peak value of the input",
+   "The frequency of the input signal"
+  ],
+  "answer": 1,
+  "explain": "The differentiator produces an output proportional to the rate of change (slope) of the input voltage — the mathematical derivative, not the signal's amplitude.",
+  "page": 186
+ },
+ {
+  "id": 99,
+  "topic": "4.1.4.10",
+  "q": "If a triangular waveform is applied to the input of an Op-Amp Differentiator, what shape is the output?",
+  "options": [
+   "A sine wave",
+   "A square wave",
+   "Another triangular wave",
+   "A DC constant"
+  ],
+  "answer": 1,
+  "explain": "Since a triangular wave has a constant (but alternating) slope on its rising and falling edges, differentiating it produces a square wave output.",
+  "page": 187
+ },
+ {
+  "id": 100,
+  "topic": "4.1.4.11",
+  "q": "What key feature distinguishes a Schmitt-Trigger from a standard single-threshold comparator?",
+  "options": [
+   "It uses two separate voltage thresholds (hysteresis) rather than a single switching level, improving noise immunity",
+   "It has no output terminal",
+   "It only works with AC signals",
+   "It requires a crystal oscillator"
+  ],
+  "answer": 0,
+  "explain": "A Schmitt-Trigger uses hysteresis — two threshold levels rather than one — so the output only changes state once the input crosses the opposite threshold, preventing erratic switching from noise.",
+  "page": 189
+ },
+ {
+  "id": 101,
+  "topic": "4.1.4.12",
+  "q": "What is the standard DC supply voltage for TTL (Transistor-Transistor Logic) devices?",
+  "options": [
+   "+3.3V",
+   "+5V",
+   "+12V",
+   "+15V"
+  ],
+  "answer": 1,
+  "explain": "TTL logic devices use a standard +5V DC supply voltage.",
+  "page": 190
+ },
+ {
+  "id": 102,
+  "topic": "4.1.4.12",
+  "q": "CMOS logic devices are commonly available in which two supply voltage categories?",
+  "options": [
+   "+5V and +3.3V (low-voltage CMOS)",
+   "+9V and +12V",
+   "+1.5V and +24V",
+   "+5V only, with no other options"
+  ],
+  "answer": 0,
+  "explain": "CMOS devices are available in standard +5V and low-voltage +3.3V variants.",
+  "page": 190
+ },
+ {
+  "id": 103,
+  "topic": "4.2.2.3",
+  "q": "What is a key disadvantage of Tag Raster Boards?",
+  "options": [
+   "They cannot be reused",
+   "Mechanical instability and low adhesion of the tags, requiring careful desoldering",
+   "They cannot be used for test setups",
+   "They are far more expensive than PCBs"
+  ],
+  "answer": 1,
+  "explain": "Tag raster boards suffer from mechanical instability and low tag adhesion; excessive force during desoldering can disconnect the tags from the board.",
+  "page": 195
+ },
+ {
+  "id": 104,
+  "topic": "4.2.3",
+  "q": "What is the key difference between the Subtractive and Additive techniques of PCB production?",
+  "options": [
+   "Subtractive starts with a fully copper-coated board and etches away unwanted copper; Additive starts with bare board and plates copper only where needed",
+   "They are identical processes with different names",
+   "Additive is used only for single-sided boards",
+   "Subtractive uses no chemicals at all"
+  ],
+  "answer": 0,
+  "explain": "The Subtractive technique starts with copper-coated plates and etches away everything except the desired pattern; the Additive technique starts with bare (uncoated) board and plates copper only onto the exposed circuit pattern.",
+  "page": 200
+ },
+ {
+  "id": 105,
+  "topic": "4.2.3",
+  "q": "What is the difference between an 'unsupported' and a 'plated-through' (supported) hole in a PCB?",
+  "options": [
+   "Unsupported holes are always larger in diameter",
+   "A plated-through hole has copper lining the walls, providing electrical continuity between both sides of the board; an unsupported hole does not",
+   "There is no functional difference between them",
+   "Plated-through holes cannot hold components"
+  ],
+  "answer": 1,
+  "explain": "Plated-through (supported) holes have copper-lined walls creating a continuous electrical path between both sides of the board; unsupported holes are simply drilled through with no electrical connection.",
+  "page": 201
+ },
+ {
+  "id": 106,
+  "topic": "4.2.3",
+  "q": "Why must extra care be taken when repairing components on a Multi-Layer circuit board?",
+  "options": [
+   "Multi-layer boards cannot be repaired at all",
+   "Internal conductor planes can act as heat sinks, absorbing applied heat and potentially causing hidden damage without outward signs",
+   "Multi-layer boards have no copper at all",
+   "They are always flexible and prone to cracking"
+  ],
+  "answer": 1,
+  "explain": "Internal planes in a multi-layer board can absorb heat applied during soldering/desoldering, preventing proper joint melting and potentially causing internal damage with no visible external sign.",
+  "page": 203
+ },
+ {
+  "id": 107,
+  "topic": "4.3.1",
+  "q": "What are the two key words that define what a servo system does?",
+  "options": [
+   "Amplify and filter",
+   "Move and (with) great accuracy",
+   "Store and retrieve",
+   "Convert and rectify"
+  ],
+  "answer": 1,
+  "explain": "A servo system uses a weak control signal to 'move' large loads to a desired position with 'great accuracy' — these are the defining characteristics.",
+  "page": 207
+ },
+ {
+  "id": 108,
+  "topic": "4.3.1",
+  "q": "In the five control-loop variables (w, x, xw, y, z), what does 'z' represent?",
+  "options": [
+   "The command variable (desired value)",
+   "The controlled/feedback variable",
+   "The error/deviation signal",
+   "The disturbance variable representing outside disruptive influences"
+  ],
+  "answer": 3,
+  "explain": "The disturbance variable 'z' represents all external disturbing influences that adversely affect the intended control function.",
+  "page": 208
+ },
+ {
+  "id": 109,
+  "topic": "4.3.2",
+  "q": "What is the primary disadvantage of an Open Loop control system compared to a Closed Loop system?",
+  "options": [
+   "It is always more expensive to build",
+   "There is no means of precisely correcting for variations in load, friction, supply voltage, or amplifier gain, since there is no feedback",
+   "It requires more power to operate",
+   "It cannot be used with electric motors"
+  ],
+  "answer": 1,
+  "explain": "Without feedback, an open-loop system cannot compensate for variations in load, friction, supply voltage, or amplifier gain over time and temperature — making it unsuitable for precise control.",
+  "page": 209
+ },
+ {
+  "id": 110,
+  "topic": "4.3.2",
+  "q": "In a classic closed-loop servo system using synchros, why is the Control Transformer (CT) referred to as the 'Error Detector'?",
+  "options": [
+   "Because it generates the original control signal",
+   "Because it detects the difference (error) between the commanded position (from the CX) and the current output position",
+   "Because it stores error codes in memory",
+   "Because it converts AC to DC"
+  ],
+  "answer": 1,
+  "explain": "The CT compares its own rotor position (linked to the output/load) with the signal from the CX (commanded position), generating an error signal proportional to any misalignment.",
+  "page": 212
+ },
+ {
+  "id": 111,
+  "topic": "4.3.2",
+  "q": "What is 'Viscous Friction' damping, and how does it differ from 'Coulomb Friction'?",
+  "options": [
+   "Viscous friction is constant regardless of speed; Coulomb friction varies with speed",
+   "Viscous friction is a force proportional to velocity (removes positional error); Coulomb friction is a constant force independent of speed (causes a positional error)",
+   "They are the same type of friction",
+   "Neither type is used in servo systems"
+  ],
+  "answer": 1,
+  "explain": "Viscous friction is proportional to velocity and does not leave a persistent positional error, unlike Coulomb friction, which is a constant force independent of speed and does cause positional error.",
+  "page": 215
+ },
+ {
+  "id": 112,
+  "topic": "4.3.3",
+  "q": "Why is a servo motor's rotor deliberately designed with relatively high resistance, unlike a standard 2-phase induction motor?",
+  "options": [
+   "To reduce manufacturing cost only",
+   "To give the motor a 'negative' torque-speed characteristic, providing natural braking (damping) when the control voltage is reduced to zero",
+   "To increase the motor's maximum speed",
+   "To make the motor lighter in weight"
+  ],
+  "answer": 1,
+  "explain": "The high-resistance rotor gives the servo motor a 'negative' combined torque-speed characteristic — when control voltage drops to zero, any residual speed produces a braking torque, similar to viscous friction damping.",
+  "page": 218
+ },
+ {
+  "id": 113,
+  "topic": "4.3.5",
+  "q": "What type of power supply does the Desynn system use, and what is its typical accuracy?",
+  "options": [
+   "AC power, accurate to ±0.1%",
+   "DC power (12V or 24V), accurate to approximately ±2.5%",
+   "Pneumatic power, accurate to ±10%",
+   "Battery power only, accurate to ±5%"
+  ],
+  "answer": 1,
+  "explain": "The Desynn system uses DC power (12V or 24V) and achieves an accuracy of approximately ±2.5% — modest by modern standards but adequate for its typical applications.",
+  "page": 225
+ },
+ {
+  "id": 114,
+  "topic": "4.3.6",
+  "q": "What electrical principle do AC Synchro systems operate on?",
+  "options": [
+   "The transformer principle, with the rotor as primary and the stator as secondary windings",
+   "Simple resistive voltage division, like the Desynn system",
+   "Piezoelectric effect",
+   "Radioactive decay timing"
+  ],
+  "answer": 0,
+  "explain": "AC synchros operate on the transformer principle: the single-phase rotor acts as the primary winding, and the three-phase stator acts as the secondary, with induced voltage depending on relative angular position.",
+  "page": 230
+ },
+ {
+  "id": 115,
+  "topic": "4.3.9",
+  "q": "In standard synchro type-designation codes, what do the letters 'C' and 'T' (as the first letter) indicate?",
+  "options": [
+   "Capacitor and Transistor",
+   "Control and Torque",
+   "Current and Temperature",
+   "Ceramic and Titanium"
+  ],
+  "answer": 1,
+  "explain": "The first letter classifies the synchro as either 'C' for Control or 'T' for Torque, followed by additional letters (D=Differential, R=Receiver, T=Transformer, X=Transmitter) identifying its function.",
+  "page": 242
+ },
+ {
+  "id": 116,
+  "topic": "4.3.8",
+  "q": "What does a Resolver Synchro convert an angular (polar) position into?",
+  "options": [
+   "A single DC voltage proportional to angle",
+   "Two signal voltages proportional to the sine and cosine of the angle (Cartesian X, Y coordinates)",
+   "A binary digital code directly",
+   "A frequency-modulated signal only"
+  ],
+  "answer": 1,
+  "explain": "A resolver converts angular position into Cartesian-coordinate voltages: X = 0P·sinθ and Y = 0P·cosθ, useful for analogue computers performing flight-path calculations.",
+  "page": 240
+ },
+ {
+  "id": 117,
+  "topic": "4.3.13",
+  "q": "In an LVDT (Linear Variable Differential Transformer), what is the output voltage U2 when the movable iron core is exactly centered between the two secondary windings?",
+  "options": [
+   "Maximum positive voltage",
+   "Maximum negative voltage",
+   "Approximately 0V, since the two secondary voltages cancel each other out",
+   "Equal to the primary supply voltage"
+  ],
+  "answer": 2,
+  "explain": "With the core centered, the two series-opposed secondary windings (N2, N3) induce equal but opposite-phase voltages that cancel out, giving an output U2 of approximately 0V.",
+  "page": 249
+ },
+ {
+  "id": 118,
+  "topic": "4.3.13",
+  "q": "How does an RVDT (Rotary Variable Differential Transformer) differ from a standard LVDT?",
+  "options": [
+   "It uses a completely different electrical principle",
+   "It operates identically, but the movable iron core rotates about an axis rather than moving in a straight line, measuring angular rather than linear displacement",
+   "It only works with DC power",
+   "It has no secondary windings"
+  ],
+  "answer": 1,
+  "explain": "The RVDT functions identically to the LVDT, but the iron core rotates rather than sliding linearly, allowing it to measure angular position instead of linear displacement.",
+  "page": 250
+ },
+ {
+  "id": 119,
+  "topic": "4.3.12",
+  "q": "What happens to a Proximity Switch's inductance when a steel target moves close to it?",
+  "options": [
+   "Inductance decreases",
+   "Inductance increases, increasing the Inductive Reactance and decreasing the current",
+   "Inductance stays exactly the same",
+   "The sensor stops functioning"
+  ],
+  "answer": 1,
+  "explain": "As a steel target approaches an inductive proximity sensor, the inductance increases; since XL=2πfL, this increases the inductive reactance and decreases the current — a change converted to an output voltage/logic state.",
+  "page": 246
+ },
+ {
+  "id": 120,
+  "topic": "4.3.14",
+  "q": "What is the key advantage of a Ratiometer (DC or AC) over other remote-indicating systems, regarding supply voltage?",
+  "options": [
+   "It requires no power supply at all",
+   "It measures the RATIO of currents in two coils, making the reading largely insensitive to variations in the supply voltage",
+   "It only works with exactly 24V supplies",
+   "It automatically regulates the aircraft's main power bus"
+  ],
+  "answer": 1,
+  "explain": "Because a ratiometer measures the ratio of currents between two coils, a change in supply voltage affects both coils equally, leaving the current ratio (and therefore the indication) unaffected.",
+  "page": 251
+ },
+ {
+  "id": 121,
+  "topic": "4.3.14",
+  "q": "In a purely inductive AC circuit, what is the phase relationship between current and voltage?",
+  "options": [
+   "Current and voltage are exactly in phase",
+   "Current lags voltage by 90°",
+   "Current leads voltage by 90°",
+   "Current and voltage are 180° out of phase"
+  ],
+  "answer": 1,
+  "explain": "In a purely inductive circuit, current always lags behind the applied voltage; with a sine wave, this lag angle is 90°.",
+  "page": 256
+ },
+ {
+  "id": 122,
+  "topic": "4.3.14",
+  "q": "In a purely capacitive AC circuit, what is the phase relationship between current and voltage?",
+  "options": [
+   "Current lags voltage by 90°",
+   "Current and voltage are exactly in phase",
+   "Current leads voltage by 90°",
+   "There is no defined phase relationship"
+  ],
+  "answer": 2,
+  "explain": "In a purely capacitive circuit, current leads the voltage; with a sine wave, this lead angle is 90° — the opposite relationship to a purely inductive circuit.",
+  "page": 257
+ }
+]

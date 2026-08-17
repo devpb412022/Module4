@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 4 — วงจรรวม (Op-Amp) | Module 4</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="dot"></span>MOD.4 <small>DAY 4 / 5</small></div>
+    <div class="nav-links">
+      <a href="../index.html">HOME</a>
+      <a href="../exam/mocktest.html">MOCK TEST</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="page-head">
+    <div class="eyebrow">4.1.4 · หน้า 135–192</div>
+    <h1>วงจรรวม <span class="th">(Op-Amp)</span></h1>
+    <p class="subtitle">Operational Amplifiers — Diff-Amp, CMRR, Slew Rate, Non-Inverting/Inverting/Follower, Troubleshooting, Comparator, Summing/DAC, Integrator, Differentiator, Schmitt-Trigger, IC Technologies</p>
+  </div>
+
+  <div class="daypath">
+    <a class="done" href="day1.html">DAY 1<small>สารกึ่งตัวนำ/ไดโอด</small></a>
+    <a class="done" href="day2.html">DAY 2<small>ทรานซิสเตอร์</small></a>
+    <a class="done" href="day3.html">DAY 3<small>Oscillator/FET</small></a>
+    <a class="active" href="day4.html">DAY 4<small>Op-Amp</small></a>
+    <a href="day5.html">DAY 5<small>PCB/Servo</small></a>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">// สารบัญวันนี้ (12 หัวข้อ)</div>
+    <ol>
+      <li><a href="#s1">4.1.4.1 Operational Amplifiers (โครงสร้าง/Diff-Amp/CMRR)</a></li>
+      <li><a href="#s2">4.1.4.2 Op-Amp Parameters (Offset/Bias/Slew Rate/Feedback)</a></li>
+      <li><a href="#s3">4.1.4.3 Non-Inverting Amplifier</a></li>
+      <li><a href="#s4">4.1.4.4 Voltage Follower</a></li>
+      <li><a href="#s5">4.1.4.5 Inverting Amplifier</a></li>
+      <li><a href="#s6">4.1.4.6 Op-Amp Troubleshooting</a></li>
+      <li><a href="#s7">4.1.4.7 Comparators</a></li>
+      <li><a href="#s8">4.1.4.8 Summing Amplifier + DA Converter</a></li>
+      <li><a href="#s9">4.1.4.9 The Integrator</a></li>
+      <li><a href="#s10">4.1.4.10 The Differentiator</a></li>
+      <li><a href="#s11">4.1.4.11 Schmitt-Trigger</a></li>
+      <li><a href="#s12">4.1.4.12 IC Technologies (TTL/CMOS)</a></li>
+    </ol>
+  </div>
+
+  <!-- ================= S1 ================= -->
+  <h2 class="sec" id="s1"><span class="num">4.1.4.1</span> Operational Amplifiers</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>Op-Amp มีขาอินพุต 2 ขา: <strong>Inverting (-)</strong> และ <strong>Non-Inverting (+)</strong> และเอาต์พุต 1 ขา ต้องใช้ไฟเลี้ยง DC สองขั้ว (บวก/ลบ) แม้บนไดอะแกรมมักไม่วาดสายไฟเลี้ยงไว้ก็ตาม</p>
+    <p><strong>Op-Amp ในอุดมคติ (Ideal):</strong> Gain เป็นอนันต์, Bandwidth เป็นอนันต์, Input Impedance เป็นอนันต์ (เหมือนวงจรเปิด — ไม่โหลดวงจรก่อนหน้า) ในทางปฏิบัติไม่มี Op-Amp ตัวไหนสมบูรณ์แบบขนาดนั้น แต่ IC สมัยใหม่เข้าใกล้อุดมคติมาก คุณสมบัติจริง (Practical): Gain สูงมาก, Output Impedance ต่ำ, Bandwidth กว้าง</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day4/p135_0.png" alt="Op-amp symbol"><figcaption>Fig.149 — สัญลักษณ์ Op-Amp</figcaption></figure>
+    <figure><img src="../images/day4/p135_1.png" alt="Ideal op-amp"><figcaption>Fig.150 — Op-Amp ในอุดมคติ</figcaption></figure>
+  </div>
+
+  <h3 class="sub">Differential Amplifier (แกนในของ Op-Amp)</h3>
+  <div class="card card-th">
+    <p>ภายใน Op-Amp ประกอบด้วยวงจร <strong>Differential Amplifier (Diff-Amp)</strong> หลายชั้นซ้อนกัน ให้ Gain สูงและมีคุณสมบัติ Common-Mode Rejection ทรานซิสเตอร์ 2 ตัวมี Emitter ร่วมกัน มี 3 โหมดการป้อนสัญญาณ:</p>
+    <ul>
+      <li><strong>Single-Ended:</strong> กราวด์อินพุตหนึ่งขา ป้อนสัญญาณอีกขา — เอาต์พุตด้านเดียวกันกลับเฟส อีกด้านไม่กลับเฟส (ทำตัวเป็น Common-Base)</li>
+      <li><strong>Differential (Double-Ended):</strong> ป้อนสัญญาณ 2 ขั้วตรงข้ามเฟสกัน — เอาต์พุตทั้งสองด้านรวมสัญญาณจากทั้งสองอินพุต ได้ Gain สูงสุด</li>
+      <li><strong>Common-Mode:</strong> ป้อนสัญญาณเฟส/ขนาด/ความถี่เดียวกันทั้งสองขา — สัญญาณจะ<strong>หักล้างกันที่เอาต์พุต (Common-Mode Rejection)</strong> ใช้กำจัดสัญญาณรบกวนร่วม เช่น สัญญาณรบกวนจากไฟบ้าน 50Hz</li>
+    </ul>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day4/p137_1.png" alt="Basic differential amplifier"><figcaption>Fig.154 — Differential Amplifier พื้นฐาน</figcaption></figure>
+    <figure><img src="../images/day4/p142_0.png" alt="Differential inputs"><figcaption>Fig.160 — Differential Inputs (Double-Ended)</figcaption></figure>
+    <figure><img src="../images/day4/p144_0.png" alt="Common-mode inputs"><figcaption>Fig.163 — Common-Mode Inputs</figcaption></figure>
+  </div>
+
+  <h3 class="sub">Common-Mode Rejection Ratio (CMRR)</h3>
+  <div class="card card-th">
+    <p>ตัววัดความสามารถในการกำจัดสัญญาณรบกวนร่วม (Common-Mode) เทียบกับการขยายสัญญาณที่ต้องการ (Differential) — ยิ่งค่าสูงยิ่งดี</p>
+    <div class="formula">CMRR = A<sub>v[d]</sub> / A<sub>v[cm]</sub> &nbsp;&nbsp;|&nbsp;&nbsp; CMRR(dB) = 20 log<sub>10</sub>(CMRR)</div>
+    <p><strong>ตัวอย่าง:</strong> A<sub>v[d]</sub>=2000, A<sub>v[cm]</sub>=0.2 → CMRR=2000/0.2=10,000 → 20log₁₀(10,000)=<strong>80dB</strong> หมายความว่าสัญญาณที่ต้องการถูกขยายมากกว่าสัญญาณรบกวนถึง 10,000 เท่า</p>
+  </div>
+
+  <details class="eng">
+    <summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>The op-amp has inverting and non-inverting inputs and one output, requiring dual DC supplies. The ideal op-amp has infinite gain, bandwidth, and input impedance. Internally, cascaded differential amplifier stages provide high gain and common-mode rejection — desired signals (single-ended or differential) are amplified while common-mode noise cancels at the output. CMRR (the ratio of differential to common-mode gain, often expressed in dB) measures this rejection capability.</p></div>
+  </details>
+
+  <!-- ================= S2 ================= -->
+  <h2 class="sec" id="s2"><span class="num">4.1.4.2</span> Op-Amp Parameters</h2>
+  <div class="card card-th">
+    <div class="card-title">พารามิเตอร์สำคัญของ Op-Amp จริง</div>
+    <ul>
+      <li><strong>Input Offset Voltage (V<sub>OS</sub>):</strong> แรงดัน DC เล็กน้อยที่เอาต์พุตแม้ไม่มีอินพุต (เกิดจาก B-E ไม่แมทช์กันสมบูรณ์) ทั่วไป ≤2mV — แก้ด้วย Offset-Null Potentiometer</li>
+      <li><strong>Input Bias Current (I<sub>BIAS</sub>):</strong> ค่าเฉลี่ยกระแส Base ทั้งสองขาอินพุต — I<sub>BIAS</sub>=(I1+I2)/2</li>
+      <li><strong>Input Offset Current (I<sub>OS</sub>):</strong> ผลต่างของกระแส Bias สองขา — I<sub>OS</sub>=|I1−I2| (มักน้อยกว่า I<sub>BIAS</sub> ประมาณ 10 เท่า)</li>
+      <li><strong>Input/Output Impedance:</strong> Input Impedance สูงมาก, Output Impedance ต่ำมาก (ใกล้อุดมคติ)</li>
+      <li><strong>Open-Loop Gain (A<sub>ol</sub>):</strong> Gain ภายในตัว Op-Amp เองโดยไม่มีวงจร Feedback ภายนอก — สูงถึง 200,000 หรือมากกว่า</li>
+    </ul>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day4/p151_0.png" alt="Base-emitter mismatch"><figcaption>Fig.170 — ต้นเหตุ V<sub>OS</sub></figcaption></figure>
+    <figure><img src="../images/day4/p152_0.png" alt="Input bias current"><figcaption>Fig.172 — Input Bias Current</figcaption></figure>
+  </div>
+
+  <h3 class="sub">Slew Rate</h3>
+  <div class="card card-th">
+    <p>อัตราการเปลี่ยนแปลงสูงสุดของแรงดันเอาต์พุตที่ Op-Amp ทำได้ตามเวลา — วัดหน่วย V/μs ถ้าสัญญาณอินพุตเปลี่ยนเร็วเกินกว่า Slew Rate ของ Op-Amp เอาต์พุตจะบิดเบี้ยว (ตามไม่ทัน)</p>
+    <div class="formula">Slew Rate = ΔV<sub>OUT</sub> / Δt</div>
+    <p><strong>ตัวอย่าง:</strong> เอาต์พุตขยับจาก -9V ถึง +9V ใน 1μs → Slew Rate = 18V/(1μs) = <strong>18V/μs</strong></p>
+  </div>
+  <figure><img src="../images/day4/p156_0.png" alt="Step input to measure slew rate"><figcaption>Fig.178 — วัด Slew Rate ด้วยสัญญาณ Step</figcaption></figure>
+
+  <h3 class="sub">เหตุใดต้องใช้ Negative Feedback</h3>
+  <div class="card card-th">
+    <p>Open-Loop Gain ของ Op-Amp สูงมาก (>100,000) — แค่ V<sub>IN</sub>=1mV ก็เพียงพอผลักเอาต์พุตเข้าสู่ Saturation แล้ว (1mV × 100,000 = 100V ซึ่งเกินขีดจำกัดเอาต์พุตจริงเสมอ) ดังนั้นถ้าใช้ Op-Amp แบบ Open-Loop (ไม่มี Feedback) จะใช้ได้แค่งาน Comparator เท่านั้น</p>
+    <p><strong>Negative Feedback</strong> (ป้อนสัญญาณเอาต์พุตกลับเข้า Inverting Input) ช่วย: ควบคุม Gain ให้คงที่แน่นอนตามค่าตัวต้านทานภายนอก (ไม่ขึ้นกับ A<sub>ol</sub> ที่ผันผวนตามตัว IC), เพิ่ม Input Impedance, ลด Output Impedance, และควบคุม Bandwidth</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day4/p158_0.png" alt="Op-amp without feedback"><figcaption>Fig.180 — Op-Amp แบบ Open-Loop</figcaption></figure>
+    <figure><img src="../images/day4/p158_1.png" alt="Effects of negative feedback"><figcaption>Fig.181 — ผลของ Negative Feedback</figcaption></figure>
+  </div>
+
+  <details class="eng">
+    <summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>Key op-amp parameters include input offset voltage (VOS, typically ≤2mV), input bias current, input offset current, and open-loop gain (Aol, often >100,000). Slew rate (V/μs) is the maximum rate the output can change; exceeding it distorts fast signals. Because open-loop gain is so high that even a 1mV input drives the output to saturation, negative feedback is used to set a precise, stable closed-loop gain via external resistors, while also improving input/output impedance and bandwidth control.</p></div>
+  </details>
+
+  <!-- ================= S3 ================= -->
+  <h2 class="sec" id="s3"><span class="num">4.1.4.3</span> Non-Inverting Amplifier</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>ป้อนสัญญาณเข้าที่ Non-Inverting (+), ป้อน Feedback บางส่วนกลับเข้า Inverting (-) ผ่านตัวแบ่งแรงดัน R<sub>i</sub>, R<sub>f</sub> — เพราะ Input Differential Voltage ถูกบังคับให้เล็กมาก (Op-Amp Gain สูงมาก) จึงประมาณได้ว่า V<sub>in</sub> ≈ V<sub>f</sub></p>
+    <div class="formula">A<sub>cl(NI)</sub> = R<sub>f</sub>/R<sub>i</sub> + 1 &nbsp;&nbsp;(ไม่ขึ้นกับ A<sub>ol</sub> ภายในตัว Op-Amp เลย — กำหนดโดย R<sub>f</sub>, R<sub>i</sub> เท่านั้น)</div>
+    <p><strong>ตัวอย่าง:</strong> R<sub>f</sub>=100kΩ, R<sub>i</sub>=4.7kΩ → A<sub>cl</sub>=100k/4.7k+1=<strong>22.3</strong></p>
+    <p><strong>Input/Output Impedance:</strong> Feedback ช่วยเพิ่ม Input Impedance และลด Output Impedance</p>
+    <div class="formula">Z<sub>in(NI)</sub> = (1+A<sub>ol</sub>B)×Z<sub>in</sub> &nbsp;&nbsp;|&nbsp;&nbsp; Z<sub>out(NI)</sub> = Z<sub>out</sub>/(1+A<sub>ol</sub>B)</div>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day4/p160_0.png" alt="Non-inverting amplifier"><figcaption>Fig.182 — วงจร Non-Inverting Amplifier</figcaption></figure>
+    <figure><img src="../images/day4/p160_1.png" alt="Differential input"><figcaption>Fig.183 — V<sub>diff</sub> = V<sub>in</sub> − V<sub>f</sub></figcaption></figure>
+  </div>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>In the non-inverting configuration, negative feedback via a Ri/Rf voltage divider sets the closed-loop gain independent of the op-amp's open-loop gain: Acl(NI) = Rf/Ri + 1. Feedback increases the effective input impedance and decreases the output impedance by a factor of (1+AolB).</p></div>
+  </details>
+
+  <!-- ================= S4 ================= -->
+  <h2 class="sec" id="s4"><span class="num">4.1.4.4</span> Voltage Follower</h2>
+  <div class="card card-th">
+    <p>กรณีพิเศษของ Non-Inverting Amplifier ที่ต่อเอาต์พุตกลับเข้า Inverting Input โดยตรง (ไม่ผ่านตัวต้านทานใดๆ) — B=1 ดังนั้น <strong>Gain = 1 พอดี</strong> จุดเด่นคือ <strong>Input Impedance สูงที่สุด</strong> และ <strong>Output Impedance ต่ำที่สุด</strong> เหมาะเป็น Buffer เชื่อมวงจรที่มี Impedance สูง (แหล่งสัญญาณ) เข้ากับโหลดที่มี Impedance ต่ำ โดยไม่มีการโหลดสัญญาณ</p>
+    <div class="formula">A<sub>cl(VF)</sub> = 1 &nbsp;&nbsp;|&nbsp;&nbsp; Z<sub>in(VF)</sub> = (1+A<sub>ol</sub>)×Z<sub>in</sub> &nbsp;&nbsp;|&nbsp;&nbsp; Z<sub>out(VF)</sub> = Z<sub>out</sub>/(1+A<sub>ol</sub>)</div>
+  </div>
+  <figure><img src="../images/day4/p162_0.png" alt="Voltage follower"><figcaption>Fig.184 — วงจร Voltage-Follower</figcaption></figure>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>The voltage-follower feeds the output directly back to the inverting input (B=1), giving unity gain, maximum input impedance, and minimum output impedance — ideal as a buffer between high-impedance sources and low-impedance loads.</p></div>
+  </details>
+
+  <!-- ================= S5 ================= -->
+  <h2 class="sec" id="s5"><span class="num">4.1.4.5</span> Inverting Amplifier</h2>
+  <div class="card card-th">
+    <p>ป้อนสัญญาณผ่าน R<sub>i</sub> เข้า Inverting Input (-), Non-Inverting (+) ต่อกราวด์ — ใช้แนวคิด <strong>Virtual Ground</strong>: เพราะ Input Impedance ของ Op-Amp เป็นอนันต์ (ไม่มีกระแสไหลเข้า) และ (+) ต่อกราวด์ ทำให้ขา (-) มีแรงดันเท่ากับ 0V เสมือนกราวด์ (แม้ไม่ได้ต่อกราวด์จริง)</p>
+    <p>เพราะไม่มีกระแสไหลเข้า Op-Amp กระแสผ่าน R<sub>i</sub> ต้องเท่ากับกระแสผ่าน R<sub>f</sub> พอดี:</p>
+    <div class="formula">I<sub>in</sub> = V<sub>in</sub>/R<sub>i</sub> &nbsp;=&nbsp; I<sub>f</sub> = −V<sub>out</sub>/R<sub>f</sub> &nbsp;&nbsp;→&nbsp;&nbsp; A<sub>cl(I)</sub> = −R<sub>f</sub>/R<sub>i</sub></div>
+    <p>เครื่องหมายลบบ่งบอกว่าเอาต์พุต<strong>กลับเฟส (Inverted)</strong> Gain ขึ้นกับอัตราส่วนตัวต้านทานเท่านั้น ไม่ขึ้นกับ A<sub>ol</sub></p>
+    <p><strong>ตัวอย่าง:</strong> ต้องการ Gain = -100, R<sub>i</sub>=2.2kΩ → R<sub>f</sub> = 100×2.2kΩ = <strong>220kΩ</strong></p>
+    <div class="formula">Z<sub>in(I)</sub> ≈ R<sub>i</sub> &nbsp;&nbsp;|&nbsp;&nbsp; Z<sub>out(I)</sub> ≈ Z<sub>out</sub> (ของตัว Op-Amp เอง)</div>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day4/p162_1.png" alt="Inverting amplifier"><figcaption>Fig.185 — วงจร Inverting Amplifier</figcaption></figure>
+    <figure><img src="../images/day4/p163_0.png" alt="Virtual ground"><figcaption>Fig.186 — Virtual Ground</figcaption></figure>
+  </div>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>In the inverting configuration, the non-inverting input is grounded, creating a "virtual ground" at the inverting input due to the op-amp's infinite input impedance. Equal currents through Ri and Rf give a closed-loop gain of Acl(I) = -Rf/Ri, independent of Aol, with input impedance approximately Ri and output impedance approximately equal to the op-amp's own Zout.</p></div>
+  </details>
+
+  <!-- ================= S6 ================= -->
+  <h2 class="sec" id="s6"><span class="num">4.1.4.6</span> Op-Amp Troubleshooting</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>Op-Amp เป็น IC ที่ซ่อมภายในไม่ได้ — ถ้าเสียต้องเปลี่ยนทั้งตัว สิ่งที่ตรวจสอบได้คือองค์ประกอบภายนอก: ตัวต้านทาน Feedback/Input, Offset-Null Potentiometer, จุดต่อบนแผ่นวงจร</p>
+    <table style="width:100%; border-collapse:collapse; font-size:13px;">
+      <tr style="border-bottom:1px solid var(--border); color:var(--amber);"><td style="padding:6px 4px;">ฟอลต์</td><td style="padding:6px 4px;">Non-Inverting</td><td style="padding:6px 4px;">Inverting</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 4px;">R<sub>f</sub> ขาด (Open)</td><td colspan="2" style="padding:6px 4px;">Gain กลายเป็น Open-Loop สูงมาก → เอาต์พุต Clip/Saturate ทั้งสองแบบ</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 4px;">R<sub>i</sub> ขาด (Open)</td><td style="padding:6px 4px;">Gain=1 (กลายเป็น Voltage Follower)</td><td style="padding:6px 4px;">ไม่มีเอาต์พุตเลย (สัญญาณเข้าไม่ถึง Op-Amp)</td></tr>
+      <tr><td style="padding:6px 4px;">Offset-Null ผิดปกติ</td><td colspan="2" style="padding:6px 4px;">เอาต์พุต Clip เฉพาะด้านเดียวเมื่อสัญญาณโตขึ้น</td></tr>
+    </table>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day4/p169_0.png" alt="741 null potentiometer"><figcaption>Fig.190 — 741 Op-Amp พร้อม Null Pot</figcaption></figure>
+    <figure><img src="../images/day4/p170_0.png" alt="Open feedback resistor"><figcaption>Fig.192 — R<sub>f</sub> ขาด → Clipping</figcaption></figure>
+  </div>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>Since op-amps are non-repairable ICs, troubleshooting focuses on external components. An open feedback resistor drives the amplifier into open-loop saturation/clipping in either configuration. An open input resistor makes a non-inverting amp behave as a voltage-follower (gain=1), but produces no output at all in an inverting amp. A misadjusted offset-null pot causes one-sided clipping as signal amplitude increases.</p></div>
+  </details>
+
+  <!-- ================= S7 ================= -->
+  <h2 class="sec" id="s7"><span class="num">4.1.4.7</span> Comparators</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>ใช้ Op-Amp แบบ <strong>Open-Loop</strong> (ไม่มี Feedback) เพื่อเปรียบเทียบแรงดัน 2 ค่า — เพราะ Gain สูงมาก แค่ผลต่างอินพุตเล็กน้อยก็ผลักเอาต์พุตเข้า Saturation (บวกสุดหรือลบสุด) ได้ทันที</p>
+    <p><strong>Zero-Level Detector:</strong> Inverting (-) ต่อกราวด์, ป้อนสัญญาณเข้า Non-Inverting (+) — เมื่ออินพุตเป็นบวก เอาต์พุต Saturate สูงสุด, เมื่ออินพุตเป็นลบ เอาต์พุต Saturate ต่ำสุด ใช้แปลงคลื่นไซน์เป็นคลื่นสี่เหลี่ยมได้ (Squaring Circuit)</p>
+    <p><strong>Non-Zero Level Detector:</strong> ต่อแรงดันอ้างอิง (V<sub>REF</sub>) เข้า Inverting Input แทนกราวด์ — มักสร้าง V<sub>REF</sub> จาก Voltage Divider:</p>
+    <div class="formula">V<sub>REF</sub> = [R2/(R1+R2)] × (+V)</div>
+    <p><strong>ตัวอย่าง:</strong> R1=8.2kΩ, R2=1kΩ, +V=15V → V<sub>REF</sub>=1k/9.2k×15V=<strong>1.63V</strong> — เมื่ออินพุตเกิน 1.63V เอาต์พุตสวิตช์ไป +12V ทันที ต่ำกว่า 1.63V สวิตช์กลับไป -12V</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day4/p173_1.png" alt="Zero level detector"><figcaption>Fig.197 — Zero-Level Detector</figcaption></figure>
+    <figure><img src="../images/day4/p174_0.png" alt="Non-zero level detection"><figcaption>Fig.198 — Non-Zero Level Detection</figcaption></figure>
+    <figure><img src="../images/day4/p174_2.png" alt="Comparator waveforms"><figcaption>Fig.200 — รูปคลื่นเอาต์พุตเทียบอินพุต</figcaption></figure>
+  </div>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>Comparators use the op-amp open-loop, exploiting its huge gain so a tiny input difference drives the output to saturation. A zero-level detector (inverting input grounded) can convert a sine wave to a square wave. A non-zero level detector references a voltage set by a divider network (VREF = R2/(R1+R2)×V); the output switches states whenever the input crosses VREF.</p></div>
+  </details>
+
+  <!-- ================= S8 ================= -->
+  <h2 class="sec" id="s8"><span class="num">4.1.4.8</span> Summing Amplifier + DA Converter</h2>
+  <div class="card card-th">
+    <div class="card-title">Two-Input Summing Amplifier</div>
+    <p>ดัดแปลงจาก Inverting Amplifier ให้มีอินพุตหลายขา — เพราะ Virtual Ground และไม่มีกระแสไหลเข้า Op-Amp กระแสจากทุกอินพุตจะไหลรวมกันผ่าน R<sub>f</sub> ตัวเดียว</p>
+    <div class="formula">ถ้า R1=R2=R<sub>f</sub>: V<sub>OUT</sub> = −(V<sub>IN1</sub> + V<sub>IN2</sub> + ...)</div>
+    <p><strong>ตัวอย่าง:</strong> V<sub>IN1</sub>=3V, V<sub>IN2</sub>=1V, V<sub>IN3</sub>=8V (R เท่ากันหมด) → V<sub>OUT</sub> = -(3+1+8) = <strong>-12V</strong></p>
+    <p><strong>Gain มากกว่า 1:</strong> ถ้า R<sub>f</sub> ใหญ่กว่าตัวต้านทานอินพุต (R):</p>
+    <div class="formula">V<sub>OUT</sub> = −(R<sub>f</sub>/R) × (V<sub>IN1</sub> + V<sub>IN2</sub> + ...)</div>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day4/p177_0.png" alt="Two input summing amplifier"><figcaption>Fig.201 — Two-Input Summing Amplifier</figcaption></figure>
+    <figure><img src="../images/day4/p178_0.png" alt="Summing amplifier N inputs"><figcaption>Fig.202 — Summing Amplifier แบบ N อินพุต</figcaption></figure>
+  </div>
+
+  <h3 class="sub">Digital-to-Analogue (DA) Converter</h3>
+  <div class="card card-th">
+    <p>ประยุกต์วงจร Summing Amplifier แบบ <strong>Binary-Weighted</strong> — แต่ละบิตดิจิทัลต่อผ่านตัวต้านทานค่าต่างกัน (R, 2R, 4R, 8R...) โดยตัวต้านทานค่าน้อยที่สุด (R) แทนบิตนัยสำคัญสูงสุด (MSB), ตัวต้านทานค่ามากที่สุดแทนบิตนัยสำคัญต่ำสุด (LSB) — กระแสรวมจากทุกอินพุตที่ "1" ไหลผ่าน R<sub>f</sub> ตัวเดียว ให้เอาต์พุตแบบขั้นบันได (Staircase) ตามค่าเลขฐานสอง</p>
+    <p><strong>ข้อเสีย:</strong> ต้องการตัวต้านทานหลายค่าที่แม่นยำมาก (ความคลาดเคลื่อนต่ำกว่า 0.5%) ยิ่งจำนวนบิตมาก ยิ่งผลิตยากและแพง</p>
+  </div>
+  <figure><img src="../images/day4/p179_0.png" alt="4-bit DA converter"><figcaption>Fig.203 — DA Converter 4 บิต แบบ Binary-Weighted</figcaption></figure>
+
+  <details class="eng">
+    <summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>A summing amplifier extends the inverting configuration with multiple input resistors; with equal resistors the output is the negative sum of the inputs, or scaled by Rf/R for gain greater than unity. A binary-weighted DAC uses resistor values in a 1:2:4:8 ratio per bit (smallest resistor = MSB) so the summed current through Rf produces a staircase output proportional to the binary input — though this requires very tight resistor tolerances.</p></div>
+  </details>
+
+  <!-- ================= S9 ================= -->
+  <h2 class="sec" id="s9"><span class="num">4.1.4.9</span> The Integrator</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>วงจรจำลองการอินทิเกรตทางคณิตศาสตร์ — ใช้<strong>ตัวเก็บประจุเป็น Feedback Element</strong> แทนตัวต้านทาน (สลับตำแหน่งจาก Inverting Amplifier ปกติ)</p>
+    <p>เพราะ Virtual Ground ที่ Inverting Input, กระแสผ่าน R<sub>i</sub> คงที่เมื่อ V<sub>in</sub> คงที่ (I<sub>in</sub>=V<sub>in</sub>/R<sub>i</sub>) และไหลผ่านตัวเก็บประจุทั้งหมด (I<sub>C</sub>=I<sub>in</sub>) — กระแสคงที่ทำให้ตัวเก็บประจุชาร์จแบบ<strong>เชิงเส้น (Linear)</strong> ไม่ใช่แบบ Exponential เหมือนวงจร RC ทั่วไป ผลคือเอาต์พุตเป็น "ทางลาดลง" (Negative Ramp) เมื่ออินพุตเป็นค่าคงที่บวก</p>
+    <div class="formula">ΔV<sub>OUT</sub>/Δt = −V<sub>in</sub> / (R<sub>i</sub> × C)</div>
+    <p><strong>ตัวอย่าง:</strong> V<sub>in</sub>=5V, R<sub>i</sub>=10kΩ, C=0.01μF → อัตราการเปลี่ยน = -5V/(10k×0.01μF) = <strong>-50mV/μs</strong> — ถ้าพัลส์กว้าง 100μs เอาต์พุตจะลดลง 5V จากจุดเริ่มต้น</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day4/p182_0.png" alt="Ideal integrator"><figcaption>Fig.204 — วงจร Integrator ในอุดมคติ</figcaption></figure>
+    <figure><img src="../images/day4/p183_1.png" alt="Negative ramp voltage"><figcaption>Fig.206 — เอาต์พุตแบบ Negative Ramp</figcaption></figure>
+  </div>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>The op-amp integrator uses a capacitor as the feedback element. Because the inverting input is at virtual ground, a constant input voltage produces constant input current, which charges the capacitor linearly rather than exponentially — producing a negative-going output ramp whose slope is -Vin/(Ri×C).</p></div>
+  </details>
+
+  <!-- ================= S10 ================= -->
+  <h2 class="sec" id="s10"><span class="num">4.1.4.10</span> The Differentiator</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>วงจรจำลองการหาอนุพันธ์ทางคณิตศาสตร์ (อัตราการเปลี่ยนแปลงชั่วขณะ) — สลับตำแหน่งจาก Integrator: <strong>ตัวเก็บประจุเป็นอินพุต, ตัวต้านทานเป็น Feedback</strong> เอาต์พุตแปรผันตาม<strong>ความชันของสัญญาณอินพุต</strong> ไม่ใช่ขนาดสัญญาณ</p>
+    <div class="formula">V<sub>OUT</sub> = −(V<sub>C</sub>/t) × R<sub>f</sub> × C &nbsp;&nbsp;(ค่าคงที่สัดส่วนคือ R<sub>f</sub>×C)</div>
+    <p><strong>ผลลัพธ์ที่น่าสนใจ:</strong> อินพุตคลื่นสามเหลี่ยม (Triangular) → เอาต์พุตคลื่นสี่เหลี่ยม (Square Wave), อินพุตไซน์ → เอาต์พุตโคไซน์ (ตามกฎอนุพันธ์ทางคณิตศาสตร์), อินพุตคลื่นสี่เหลี่ยม → เอาต์พุตเป็นพัลส์แหลม ("Tyre-Tread")</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day4/p186_0.png" alt="Ramp input differentiator"><figcaption>Fig.209 — อินพุตทางลาด (Ramp)</figcaption></figure>
+    <figure><img src="../images/day4/p186_1.png" alt="Differentiator output"><figcaption>Fig.210 — เอาต์พุต Differentiator</figcaption></figure>
+    <figure><img src="../images/day4/p188_0.png" alt="Differentiation of sine wave"><figcaption>Fig.211 — Sine → Cosine</figcaption></figure>
+    <figure><img src="../images/day4/p188_1.png" alt="Differentiation of square wave"><figcaption>Fig.212 — Square Wave → พัลส์แหลม</figcaption></figure>
+  </div>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>The differentiator swaps the integrator's components — capacitor as input, resistor as feedback — producing an output proportional to the input's rate of change (Vout = -(VC/t)×Rf×C). A triangular input yields a square-wave output; a sine input yields a cosine; a square-wave input yields sharp "tyre-tread" spikes.</p></div>
+  </details>
+
+  <!-- ================= S11 ================= -->
+  <h2 class="sec" id="s11"><span class="num">4.1.4.11</span> Schmitt-Trigger</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>Schmitt Trigger คือ Comparator ที่มีคุณสมบัติ <strong>Hysteresis</strong> — มีเกณฑ์สวิตช์ 2 ระดับ (สูง/ต่ำ) แทนที่จะมีระดับเดียว: เมื่ออินพุตต่ำกว่าค่า Threshold ล่าง เอาต์พุตเป็น High; เมื่ออินพุตสูงกว่า Threshold บน เอาต์พุตเป็น Low; ระหว่างสองค่านี้ เอาต์พุต<strong>คงค่าเดิมไว้ (มีความจำ)</strong></p>
+    <p>ข้อดีเหนือ Comparator ธรรมดา (มีเกณฑ์เดียว): สัญญาณรบกวน (Noise) ที่แกว่งอยู่ใกล้ระดับสวิตช์จะไม่ทำให้เอาต์พุตกระพริบสลับไปมา (Erratic Switching) เพราะต้องข้ามเกณฑ์อีกฝั่งก่อนถึงจะสวิตช์กลับได้ ตั้งชื่อตาม Otto H. Schmitt ผู้คิดค้น — ปรับระดับ Threshold ได้ผ่านค่า R1, R2 ในวงจร Op-Amp</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day4/p189_0.png" alt="Schmitt trigger circuit"><figcaption>Fig.213 — วงจร Schmitt-Trigger</figcaption></figure>
+    <figure><img src="../images/day4/p189_1.png" alt="Schmitt trigger characteristic curve"><figcaption>Fig.214 — กราฟ Hysteresis</figcaption></figure>
+  </div>
+  <details class="eng"><summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>A Schmitt trigger is a comparator with hysteresis, using two threshold levels rather than one: below the lower threshold the output is high, above the upper threshold it is low, and between them it retains its previous value. This prevents erratic output switching from a noisy signal hovering near a single threshold. Threshold levels are set by R1 and R2.</p></div>
+  </details>
+
+  <!-- ================= S12 ================= -->
+  <h2 class="sec" id="s12"><span class="num">4.1.4.12</span> IC Technologies (TTL / CMOS)</h2>
+  <div class="card card-th">
+    <div class="card-title">คำอธิบายภาษาไทย</div>
+    <p>เทคโนโลยีวงจรลอจิกหลัก 2 แบบ:</p>
+    <ul>
+      <li><strong>TTL (Transistor-Transistor Logic):</strong> ไฟเลี้ยงมาตรฐาน <strong>+5V</strong></li>
+      <li><strong>CMOS (Complementary Metal-Oxide Semiconductor):</strong> มีทั้งรุ่น <strong>+5V</strong> และ <strong>+3.3V (Low-Voltage CMOS)</strong></li>
+    </ul>
+    <p>พารามิเตอร์สำคัญที่ต้องพิจารณาเมื่อออกแบบ/เลือกใช้ IC: แรงดันไฟเลี้ยง DC, ภูมิคุ้มกันสัญญาณรบกวน (Noise Immunity), การกระจายกำลังไฟฟ้า (Power Dissipation), Propagation Delay, Speed-Power Product, Loading/Fan-out</p>
+    <p><strong>ระดับลอจิก (Logic Levels)</strong> มี 4 ค่า: V<sub>IL</sub> (แรงดันเข้า=Low), V<sub>IH</sub> (แรงดันเข้า=High), V<sub>OL</sub> (แรงดันออก=Low), V<sub>OH</sub> (แรงดันออก=High) — สำหรับ CMOS +5V: ช่วง Low ยอมรับได้ 0-1.5V, ช่วง High ยอมรับได้ 3.5-5V ส่วนช่วงกลาง (1.5V-3.5V) เป็น<strong>ช่วงต้องห้าม (Undefined Region)</strong> ที่ผลลัพธ์ไม่แน่นอน</p>
+  </div>
+  <div class="grid">
+    <figure><img src="../images/day4/p190_0.png" alt="Vcc and ground connections"><figcaption>Fig.215 — การต่อ V<sub>CC</sub>/Ground ใน IC</figcaption></figure>
+    <figure><img src="../images/day4/p191_0.png" alt="Valid logic levels CMOS"><figcaption>Fig.216 — ระดับลอจิกที่ใช้ได้ (CMOS +5V)</figcaption></figure>
+  </div>
+
+  <div class="card card-note">
+    <div class="card-title">💡 เพิ่มเติม</div>
+    <p>ค่า V<sub>OH(min)</sub> จะสูงกว่า V<sub>IH(min)</sub> เสมอ และ V<sub>OL(max)</sub> จะต่ำกว่า V<sub>IL(max)</sub> เสมอ — เผื่อ<strong>ระยะขอบเขตปลอดภัย (Noise Margin)</strong> ป้องกันสัญญาณรบกวนทำให้อ่านค่าลอจิกผิดพลาดระหว่างทาง</p>
+  </div>
+
+  <details class="eng">
+    <summary>ORIGINAL ENGLISH TEXT (SUMMARY)</summary>
+    <div class="card"><p>TTL uses a standard +5V supply; CMOS is available in +5V and low-voltage +3.3V variants. Four logic-level parameters (VIL, VIH, VOL, VOH) define valid low/high ranges, with an undefined "forbidden" region between them causing unpredictable behavior. Output levels are always set with margin relative to input thresholds (VOH(min) > VIH(min); VOL(max) < VIL(max)) to provide noise immunity.</p></div>
+  </details>
+
+  <div class="card card-note" style="margin-top:40px;">
+    <div class="card-title">✓ จบ Day 4</div>
+    <p>ครบ 12 หัวข้อของ 4.1.4 (Op-Amp) แล้ว — เนื้อหาวันนี้เป็นแกนสำคัญของวงจรอนาล็อกสมัยใหม่ ควรฝึกคำนวณ Gain ของ Non-Inverting/Inverting/Summing ให้คล่องก่อนไป Day 5 (แผ่นวงจรพิมพ์และเซอร์โวกลไก)</p>
+  </div>
+
+  <div class="daypath">
+    <a class="done" href="day1.html">DAY 1<small>✓ เสร็จแล้ว</small></a>
+    <a class="done" href="day2.html">DAY 2<small>✓ เสร็จแล้ว</small></a>
+    <a class="done" href="day3.html">DAY 3<small>✓ เสร็จแล้ว</small></a>
+    <a class="done" href="day4.html">DAY 4<small>✓ เสร็จแล้ว</small></a>
+    <a href="day5.html">DAY 5<small>ไปต่อ →</small></a>
+  </div>
+
+  <footer>MODULE 4 STUDY HUB · DAY 4/5 · SOURCE: AERO-BILDUNGS GMBH (ARR. APR 2021)</footer>
+</div>
+</body>
+</html>
